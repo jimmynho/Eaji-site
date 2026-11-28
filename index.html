@@ -274,6 +274,14 @@ select.field{appearance:none;}
 .cm-del{border:none;background:transparent;cursor:pointer;font-size:12px;padding:0 4px;opacity:.7;}
 .cm-del:hover{opacity:1;}
 .comment-line b{color:var(--text);}
+.cm-acts{display:flex;align-items:center;gap:14px;margin-top:3px;}
+.cm-acts button{border:none;background:transparent;cursor:pointer;padding:2px 0;font-size:11px;font-weight:600;color:var(--muted);font-family:inherit;}
+.cm-acts .cm-like.liked{color:var(--coral);}
+.cm-replies{margin:6px 0 0 18px;padding-left:10px;border-left:2px solid var(--line);}
+.cm-replies:empty{display:none;}
+.cm-replying{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:6px 10px;border-radius:9px;background:var(--surface2);font-size:12px;color:var(--muted);}
+.cm-replying b{color:var(--text);}
+.cm-replying button{border:none;background:transparent;cursor:pointer;font-size:13px;color:var(--muted);padding:0 2px;}
 .comment-input-row{display:flex;gap:8px;margin-top:8px;}
 .comment-input-row input{flex:1;margin-bottom:0;padding:9px 12px;font-size:12px;}
 .comment-send{background:var(--teal);color:#0A2320;border:none;border-radius:9px;padding:0 14px;font-weight:700;
@@ -2363,7 +2371,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.11.26a';
+const APP_VERSION = '2026.11.28a';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -4078,8 +4086,7 @@ async function toggleComments(contentId, btn) {
   const listEl = inCard(btn, `comments-list-${contentId}`);
   try {
     const data = await apiCall(`/api/content/${contentId}/comments`);
-    listEl.innerHTML = (data.comments || []).map(c =>
-      `<div class="comment-line" translate="no"><b>${escapeHtml(c.creator_name)}</b> ${escapeHtml(c.text)}${commentDelBtn(contentId, c)}</div>`).join('')
+    listEl.innerHTML = commentsListHtml(contentId, data.comments || [])
       || '<div class="comment-line comment-empty" style="color:var(--muted);">Aucun commentaire pour le moment.</div>';
   } catch (e) {
     listEl.innerHTML = `<div class="comment-line" style="color:var(--coral);">${escapeHtml(e.message)}</div>`;
@@ -4098,7 +4105,8 @@ async function deleteComment(contentId, commentId, btn) {
   const line = btn.closest('.comment-line');
   const card = line && line.closest('.feed-card');
   const countEl = card && card.querySelector('.comment-count');
-  if (countEl && /^\d+$/.test(countEl.textContent.trim())) countEl.textContent = Math.max(0, Number(countEl.textContent.trim()) - 1);
+  const removed = line ? 1 + line.querySelectorAll('.comment-line').length : 1; // un commentaire part avec ses réponses
+  if (countEl && /^\d+$/.test(countEl.textContent.trim())) countEl.textContent = Math.max(0, Number(countEl.textContent.trim()) - removed);
   if (line) line.remove();
   showToast(i18nT('Commentaire supprimé.'));
 }
@@ -4108,8 +4116,9 @@ async function postComment(contentId, btn) {
   const text = input.value.trim();
   if (!text) return;
   let posted;
+  const parentId = input.dataset.parent || '';
   try {
-    posted = await apiCall(`/api/content/${contentId}/comments`, { method: 'POST', body: { text } });
+    posted = await apiCall(`/api/content/${contentId}/comments`, { method: 'POST', body: parentId ? { text, parentId } : { text } });
   } catch (e) {
     return showToast(e.message);
   }
@@ -4117,9 +4126,100 @@ async function postComment(contentId, btn) {
   const listEl = inCard(btn, `comments-list-${contentId}`);
   const myName = document.getElementById('prof-name').value || 'Moi';
   if (listEl.querySelector('.comment-empty')) listEl.innerHTML = '';
-  listEl.insertAdjacentHTML('beforeend', `<div class="comment-line" translate="no"><b>${escapeHtml(myName)}</b> ${escapeHtml(text)}${commentDelBtn(contentId, { id: posted && posted.commentId, creator_id: CREATOR_ID })}</div>`);
+  commentInsertPosted(listEl, contentId, posted, text, myName, input);
   const countEl = listEl.closest('.feed-card').querySelector('.comment-count');
   countEl.textContent = (parseInt(countEl.textContent) || 0) + 1;
+}
+
+// ==== Commentaires : « J'aime » et « Répondre » sur chaque commentaire ====
+// Les réponses se rangent sous le commentaire principal (un seul niveau, comme sur les autres réseaux).
+function commentLineHtml(contentId, c, isReply, repliesHtml = '') {
+  const n = Number(c.like_count || 0);
+  const acts = c.id ? `<div class="cm-acts"><button class="cm-like${c.liked_by_me ? ' liked' : ''}" onclick="commentLike(this)">${c.liked_by_me ? '❤️' : '🤍'} <span class="cm-n" data-n="${n}">${n > 0 ? escapeHtml(kfmt(n)) : ''}</span> ${escapeHtml(i18nT("J'aime"))}</button>`
+    + `<button class="cm-rep" onclick="commentReply('${escapeHtml(String(contentId))}', this)">${escapeHtml(i18nT('Répondre'))}</button></div>` : '';
+  return `<div class="comment-line${isReply ? ' cm-reply-line' : ''}" data-cm="${escapeHtml(String(c.id || ''))}" data-name="${escapeHtml(String(c.creator_name || ''))}" translate="no">`
+    + `<b>${escapeHtml(c.creator_name)}</b> ${escapeHtml(c.text)}${commentDelBtn(contentId, c)}${acts}${isReply ? '' : `<div class="cm-replies">${repliesHtml}</div>`}</div>`;
+}
+function commentsListHtml(contentId, list) {
+  const ids = new Set(list.map((c) => String(c.id)));
+  const tops = list.filter((c) => !c.parent_id || !ids.has(String(c.parent_id)));
+  const kids = {};
+  list.forEach((c) => { if (c.parent_id && ids.has(String(c.parent_id))) (kids[c.parent_id] = kids[c.parent_id] || []).push(c); });
+  return tops.map((c) => commentLineHtml(contentId, c, false, (kids[c.id] || []).map((r) => commentLineHtml(contentId, r, true)).join(''))).join('');
+}
+// Le champ d'écriture qui va avec ce commentaire (carte du fil ou plein écran).
+function commentInputFor(contentId, el) {
+  if (el && el.closest && el.closest('#reel-cm')) return document.getElementById('reel-cm-input');
+  return inCard(el, `comment-input-${contentId}`);
+}
+function commentReply(contentId, btn) {
+  if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi pour commenter.'));
+  const line = btn.closest('.comment-line');
+  const input = commentInputFor(contentId, btn);
+  if (!line || !input) return;
+  const top = line.classList.contains('cm-reply-line') ? (line.parentElement.closest('.comment-line') || line) : line;
+  commentReplyCancel(input);
+  input.dataset.parent = line.dataset.cm;
+  input.dataset.parentTop = top.dataset.cm;
+  const name = line.dataset.name || '';
+  const bar = document.createElement('div');
+  bar.className = 'cm-replying';
+  bar.setAttribute('translate', 'no');
+  bar.innerHTML = `<span>↩️ ${escapeHtml(i18nT('Réponse à'))} <b>${escapeHtml(name)}</b></span><button title="${escapeHtml(i18nT('Annuler'))}" aria-label="${escapeHtml(i18nT('Annuler'))}">✕</button>`;
+  bar.querySelector('button').onclick = () => commentReplyCancel(input);
+  const row = input.closest('.comment-input-row');
+  row.parentNode.insertBefore(bar, row);
+  // Réponse à une réponse : on rappelle à qui on parle.
+  if (line !== top && name && !input.value.trim()) input.value = '@' + name + ' ';
+  input.focus();
+  try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) { /* champ sans sélection */ }
+}
+function commentReplyCancel(input) {
+  if (!input) return;
+  delete input.dataset.parent;
+  delete input.dataset.parentTop;
+  const row = input.closest('.comment-input-row');
+  const prev = row && row.previousElementSibling;
+  if (prev && prev.classList.contains('cm-replying')) prev.remove();
+}
+// Place le commentaire qu'on vient d'envoyer : sous le commentaire principal si c'est une réponse.
+function commentInsertPosted(listEl, contentId, posted, text, myName, input) {
+  const c = { id: posted && posted.commentId, creator_id: CREATOR_ID, creator_name: myName, text, like_count: 0 };
+  const topId = input.dataset.parentTop || (posted && posted.parentId) || '';
+  let box = null;
+  if (topId) listEl.querySelectorAll('.comment-line').forEach((l) => { if (!box && l.dataset.cm === topId) box = l.querySelector(':scope > .cm-replies'); });
+  commentReplyCancel(input);
+  if (box) {
+    box.insertAdjacentHTML('beforeend', commentLineHtml(contentId, c, true));
+    const added = box.lastElementChild;
+    if (added && added.scrollIntoView) added.scrollIntoView({ block: 'nearest' });
+  } else {
+    listEl.insertAdjacentHTML('beforeend', commentLineHtml(contentId, c, false));
+  }
+}
+async function commentLike(btn) {
+  if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi pour faire cette action.'));
+  const line = btn.closest('.comment-line');
+  const id = line && line.dataset.cm;
+  if (!id || btn.dataset.busy) return;
+  const wasLiked = btn.classList.contains('liked');
+  const nEl = btn.querySelector('.cm-n');
+  const show = (liked, n) => {
+    btn.classList.toggle('liked', liked);
+    btn.firstChild.nodeValue = liked ? '❤️ ' : '🤍 ';
+    nEl.textContent = n > 0 ? kfmt(n) : '';
+    nEl.dataset.n = String(n);
+  };
+  const before = parseInt(nEl.dataset.n || '0', 10) || 0;
+  show(!wasLiked, Math.max(0, before + (wasLiked ? -1 : 1)));
+  btn.dataset.busy = '1';
+  try {
+    const r = await apiCall(`/api/comments/${id}/like`, { method: wasLiked ? 'DELETE' : 'POST' });
+    if (r && typeof r.likeCount === 'number') show(!!r.liked, r.likeCount);
+  } catch (e) {
+    show(wasLiked, before);
+    showToast(e.message);
+  } finally { delete btn.dataset.busy; }
 }
 
 async function reportContent(contentId) {
@@ -14271,13 +14371,13 @@ async function reelComments(i) {
   box.style.display = 'flex';
   try {
     const d = await apiCall(`/api/content/${x.id}/comments`);
-    list.innerHTML = (d.comments || []).map((c) => `<div class="comment-line" translate="no"><b>${escapeHtml(c.creator_name)}</b> ${escapeHtml(c.text)}${commentDelBtn(x.id, c)}</div>`).join('')
+    list.innerHTML = commentsListHtml(x.id, d.comments || [])
       || `<div class="comment-line comment-empty" style="color:#aaa;">${escapeHtml(i18nT('Aucun commentaire pour le moment.'))}</div>`;
     list.scrollTop = list.scrollHeight;
   } catch (e) { list.innerHTML = `<div class="comment-line" style="color:var(--coral);">${escapeHtml(e.message)}</div>`; }
   if (CREATOR_TOKEN) setTimeout(() => document.getElementById('reel-cm-input').focus(), 80);
 }
-function closeReelComments() { document.getElementById('reel-cm').style.display = 'none'; REEL_CM = null; }
+function closeReelComments() { document.getElementById('reel-cm').style.display = 'none'; REEL_CM = null; commentReplyCancel(document.getElementById('reel-cm-input')); }
 async function reelPostComment() {
   if (REEL_CM === null || !REEL) return;
   if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi pour commenter.'));
@@ -14285,13 +14385,15 @@ async function reelPostComment() {
   const input = document.getElementById('reel-cm-input');
   const text = input.value.trim();
   if (!text) return;
-  try { await apiCall(`/api/content/${x.id}/comments`, { method: 'POST', body: { text } }); }
+  const parentId = input.dataset.parent || '';
+  let posted;
+  try { posted = await apiCall(`/api/content/${x.id}/comments`, { method: 'POST', body: parentId ? { text, parentId } : { text } }); }
   catch (e) { return showToast(e.message); }
   input.value = '';
   const list = document.getElementById('reel-cm-list');
   if (list.querySelector('.comment-empty')) list.innerHTML = '';
-  list.insertAdjacentHTML('beforeend', `<div class="comment-line" translate="no"><b>${escapeHtml(document.getElementById('prof-name').value || i18nT('Moi'))}</b> ${escapeHtml(text)}</div>`);
-  list.scrollTop = list.scrollHeight;
+  commentInsertPosted(list, x.id, posted, text, document.getElementById('prof-name').value || i18nT('Moi'), input);
+  if (!parentId) list.scrollTop = list.scrollHeight;
   x.comments += 1;
   const n = document.querySelector(`#reel-scroll .reel-slide[data-i="${REEL_CM}"] .reel-act[data-kind="comment"] .n`);
   if (n) n.textContent = kfmt(x.comments);
