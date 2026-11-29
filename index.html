@@ -170,6 +170,15 @@ select.field{appearance:none;}
 .comments-box.open{display:block;}
 .gift-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:none;}
 .gift-box.open{display:block;}
+.support-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:none;}
+.support-box.open{display:block;}
+.support-note{font-size:12px;color:var(--muted);margin:0 0 8px;}
+.lt-money-row{display:flex;gap:8px;margin-bottom:10px;}
+.lt-money{flex:1;border:1px solid var(--line);background:var(--surface2,rgba(255,255,255,.04));color:var(--text);border-radius:14px;padding:10px 8px;cursor:pointer;text-align:center;font-family:inherit;font-size:14px;font-weight:700;}
+.lt-money small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px;}
+.lt-money.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;}
+.lt-price-note{font-size:12px;color:var(--muted);margin:-4px 0 10px;}
+.live-ticket{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;background:rgba(228,174,58,.2);font-weight:700;}
 .dm-bubble{max-width:75%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.45;}
 .dm-bubble.me{align-self:flex-end;background:var(--gold);color:#1A1206;}
 .dm-bubble.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);}
@@ -240,6 +249,7 @@ select.field{appearance:none;}
 .cs-bars div{flex:1;min-height:2px;border-radius:3px 3px 0 0;background:var(--gold);}
 .cs-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);}
 /* Appli du Play Store : pas d'achats numériques en attendant Google Play Billing (règle de Google). */
+.play-store .support-box,.play-store .feed-action[onclick^="openPostSupport"],.play-store #ltype-money,.play-store .live-ticket-price,
 .play-store .play-hide,.play-store .plan-row,.play-store .live-gift-row,.play-store .gift-box,.play-store .earn-actions,.play-store .feed-action[onclick^="openGift"]{display:none!important;}
 .delacc-list{margin:0 0 10px;padding-left:18px;font-size:13px;color:var(--muted);}
 .delacc-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:4px 0 10px;}
@@ -2371,7 +2381,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.11.28a';
+const APP_VERSION = '2026.11.29a';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -3845,6 +3855,10 @@ function feedCardHtml(item) {
         <button class="feed-action" onclick="openGift('${id}', this)" ${item.creator_monetized === false || item.creator_earns === false ? 'style="display:none;"' : ''}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v9H4v-9M2 7h20v5H2V7zM12 22V7M12 7C8 7 7 4.5 7 3.5A2.5 2.5 0 0 1 12 3M12 7c4 0 5-2.5 5-3.5A2.5 2.5 0 0 0 12 3"/></svg>
           Cadeau
+        </button>
+        <button class="feed-action" onclick="openPostSupport('${id}', this)" ${item.creator_monetized === false ? 'style="display:none;"' : ''}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>
+          Soutenir
         </button>`}
       </div>
       <div class="gift-box" id="gift-${id}">
@@ -3854,6 +3868,14 @@ function feedCardHtml(item) {
         <div class="gift-custom"><input class="field" id="gift-amount-${id}" inputmode="decimal" placeholder="Autre montant en $ (ex : 3,50)">
           <button class="mini-btn" onclick="sendCustomGift('${id}', this)">Offrir</button></div>
         <p class="avatar-edit-label" id="gift-status-${id}" style="margin:4px 0 4px;"></p>
+      </div>
+      <div class="support-box" id="support-${id}">
+        <p class="support-note">💛 Soutiens cette publication : l'argent va dans le solde de son auteur.</p>
+        <div class="chip-row">
+          ${(PRICING ? PRICING.giftAmounts : [1, 2, 5, 10, 20, 50]).map(a => `<div class="chip" onclick="sendPostSupport(this,'${id}',${a})">${escapeHtml(priceLabel(a).split(' (')[0])}</div>`).join('')}
+        </div>
+        <div class="gift-custom"><input class="field" id="support-amount-${id}" inputmode="decimal" placeholder="Autre montant en $ (ex : 3,50)">
+          <button class="mini-btn" onclick="sendCustomPostSupport('${id}', this)">Soutenir</button></div>
       </div>
       <div class="comments-box" id="comments-${id}">
         <div class="comments-list" id="comments-list-${id}"></div>
@@ -6546,6 +6568,23 @@ async function sendGift(chip, contentId, toCreatorId, amount) {
   startPayment('cadeau', { targetId: contentId, amount, ...(repostId ? { repostId } : {}) });
 }
 
+// ==== Soutien en argent à une publication (même partage que le cadeau, ouvert à tous les créateurs) ====
+function openPostSupport(contentId, btn) {
+  const box = inCard(btn, `support-${contentId}`);
+  if (box) box.classList.toggle('open');
+}
+function sendPostSupport(chip, contentId, amount) {
+  const repostId = repostIdFrom(chip);
+  startPayment('soutien', { targetId: contentId, amount, ...(repostId ? { repostId } : {}) });
+}
+function sendCustomPostSupport(contentId, btn) {
+  const input = inCard(btn, `support-amount-${contentId}`);
+  const amount = parseFloat(String(input.value).replace(',', '.'));
+  if (!(amount >= (PRICING?.giftMin || 0.5))) return showToast(`Montant minimum : ${PRICING?.giftMin || 0.5} $.`);
+  const repostId = repostIdFrom(btn);
+  startPayment('soutien', { targetId: contentId, amount, ...(repostId ? { repostId } : {}) });
+}
+
 // ==== Espace publicitaire ====
 let selectedAdTier = null;
 function selectAdTier(el, tier) {
@@ -6713,6 +6752,7 @@ function payWaiting(text) {
       closePaymentSheet();
       showToast('✅ Paiement reçu : ' + p.description);
       loadFeed(); if (typeof loadRealData === 'function') loadRealData().catch(() => {});
+      livePaidEnter(p);
     } else if (p.gatewayStatus === 'FAILED') {
       stopPayPolling();
       document.getElementById('pay-wait').style.display = 'none';
@@ -6785,9 +6825,11 @@ async function payWithBalance() {
     const d = await apiCall(`/api/payments/${CURRENT_PAYMENT.id}/pay-with-balance`, { method: 'POST' });
     MY_BALANCE = d.balance;
   } catch (e) { status.style.color = 'var(--coral)'; status.textContent = e.message; return; }
+  const paidNow = CURRENT_PAYMENT;
   closePaymentSheet();
   showToast('Payé avec ton solde ✓');
   loadFeed();
+  livePaidEnter(paidNow);
 }
 
 async function payWithEarnings() {
@@ -6797,9 +6839,11 @@ async function payWithEarnings() {
   try { await apiCall(`/api/payments/${CURRENT_PAYMENT.id}/pay-with-earnings`, { method: 'POST' }); }
   catch (e) { status.style.color = 'var(--coral)'; status.textContent = e.message; btn.disabled = false; return; }
   btn.disabled = false;
+  const paidNow = CURRENT_PAYMENT;
   closePaymentSheet();
   showToast(i18nT('Payé avec tes gains ✓'));
   loadFeed();
+  livePaidEnter(paidNow);
 }
 
 async function cancelPayment() {
@@ -7558,7 +7602,7 @@ function stopLiveTimers() {
 }
 
 // ---------- Créateur ----------
-async function startLiveBroadcast(type, title) {
+async function startLiveBroadcast(type, title, ticketPrice) {
   type = type || 'video';
   const statusEl = document.getElementById('live-status-text');
   let stream;
@@ -7569,7 +7613,7 @@ async function startLiveBroadcast(type, title) {
     return;
   }
   let session;
-  try { session = await apiCall('/api/live/start', { method: 'POST', body: { type, title: title || undefined } }); }
+  try { session = await apiCall('/api/live/start', { method: 'POST', body: { type, title: title || undefined, ...(ticketPrice ? { ticketPrice } : {}) } }); }
   catch (e) { stream.getTracks().forEach(t => t.stop()); statusEl.textContent = e.message; return; }
   currentLiveSessionId = session.liveSessionId;
   LIVE = { id: session.liveSessionId, role: 'host', stream, pcs: {}, guests: {}, timers: [], lastEvent: 0, ice: await iceConfig(), type, title: title || null, startedAt: Date.now() };
@@ -7581,6 +7625,10 @@ async function startLiveBroadcast(type, title) {
   liveEl('live-status').textContent = '🔴 Tu es en direct. Partage ton live : tes abonnés le voient dans Découvrir.';
   if (type === 'podcast') livePodcastStart(LIVE);
   statusEl.textContent = '🔴 En direct maintenant.';
+  if (ticketPrice) {
+    LIVE.ticketPrice = ticketPrice;
+    liveEl('live-status').textContent = `🎟️ ${i18nT('Live payant')} : ${priceLabel(ticketPrice).split(' (')[0]}. ${i18nT('Les spectateurs achètent leur billet pour entrer ; les cadeaux restent possibles.')}`;
+  }
   document.getElementById('live-btn').textContent = 'Revenir au live';
   LIVE.timers.push(setInterval(hostTick, 2000), setInterval(pollLiveEvents, 2000), setInterval(hostGuestsTick, 2000));
   hostTick(); pollLiveEvents(); hostGuestsTick();
@@ -7627,7 +7675,16 @@ async function openLive(liveId, creatorName) {
   if (LIVE) await closeLive();
   let j;
   try { j = await apiCall(`/api/live/${liveId}/join`, { method: 'POST' }); }
-  catch (e) { return showToast(e.message); }
+  catch (e) {
+    // Live payant : on achète le billet, puis on entre tout seul dès que le paiement est reçu.
+    if (e.code === 'billet_requis') {
+      if (PLAY_APP) return showToast(i18nT("Ce live est payant. Les achats ne sont pas encore disponibles dans cette version de l'application."));
+      LIVE_TICKET_WAIT = { id: liveId, name: creatorName || e.creatorName || '' };
+      showToast('🎟️ ' + e.message);
+      return startPayment('billet_live', { targetId: liveId });
+    }
+    return showToast(e.message);
+  }
   LIVE = { id: liveId, role: 'viewer', pc: null, timers: [], lastEvent: 0, monetized: j.monetized, ice: await iceConfig(), type: j.liveType || 'video', title: j.title || null };
   openLiveOverlay('viewer', creatorName || j.creatorName);
   liveApplyType(LIVE.type);
@@ -7747,6 +7804,15 @@ async function closeLive() {
   loadLives();
 }
 
+// Billet acheté : on ouvre le live qui l'attendait.
+let LIVE_TICKET_WAIT = null;
+function livePaidEnter(p) {
+  if (!p || p.purpose !== 'billet_live' || !LIVE_TICKET_WAIT || p.targetId !== LIVE_TICKET_WAIT.id) return;
+  const w = LIVE_TICKET_WAIT;
+  LIVE_TICKET_WAIT = null;
+  setTimeout(() => openLive(w.id, w.name), 300);
+}
+
 // Bandeau « En direct » dans Découvrir.
 async function loadLives() {
   const strip = document.getElementById('live-strip');
@@ -7759,7 +7825,7 @@ async function loadLives() {
       <button class="live-chip" onclick="openLive('${escapeHtml(l.id)}', this.dataset.name)" data-name="${escapeHtml(l.creator_name)}">
         <span class="live-dot"></span>
         <span class="live-avatar" ${l.creator_photo ? `style="background-image:url('${escapeHtml(l.creator_photo)}');color:transparent;"` : ''}>${escapeHtml((l.creator_name || '?')[0])}</span>
-        <span><b>${escapeHtml(l.creator_name)}</b><br><small>${l.live_type === 'audio' ? '🎙️ ' : l.live_type === 'podcast' ? '🎧 ' : ''}${l.viewers} spectateur(s)</small></span>
+        <span><b>${escapeHtml(l.creator_name)}</b><br><small>${l.live_type === 'audio' ? '🎙️ ' : l.live_type === 'podcast' ? '🎧 ' : ''}${l.viewers} spectateur(s)${Number(l.ticket_price) > 0 ? ` <span class="live-ticket">🎟️${l.has_ticket ? ' ✓' : `<span class="live-ticket-price"> ${escapeHtml(priceLabel(Number(l.ticket_price)).split(' (')[0])}</span>`}</span>` : ''}</small></span>
       </button>`).join('');
   } catch (e) { strip.style.display = 'none'; }
 }
@@ -10414,8 +10480,18 @@ async function startLiveTestType(type, title) {
 
 // ==== Types de live : vidéo, audio, podcast ====
 let LT_MODE = 'live';
+let LT_PAID = false;
+function ltMoneyPick(m) {
+  LT_PAID = m === 'paid';
+  document.querySelectorAll('#ltype-money .lt-money').forEach((b) => b.classList.toggle('sel', b.dataset.m === m));
+  document.getElementById('ltype-price-box').style.display = LT_PAID ? 'block' : 'none';
+  if (LT_PAID) setTimeout(() => document.getElementById('ltype-price').focus(), 50);
+}
 function openLiveTypes(mode) {
   LT_MODE = mode;
+  // Gratuit (cadeaux) ou payant (billet d'entrée) : seulement pour un vrai live, pas pour l'essai.
+  document.getElementById('ltype-money').style.display = mode === 'test' || PLAY_APP ? 'none' : 'block';
+  ltMoneyPick('free');
   document.getElementById('ltype-head').textContent = i18nT(mode === 'test' ? "Quel live veux-tu essayer ?" : 'Quel live veux-tu faire ?');
   document.getElementById('ltype-pod').style.display = 'none';
   document.querySelectorAll('#live-type-sheet .ltype').forEach((b) => b.classList.remove('sel'));
@@ -10434,9 +10510,18 @@ function liveTypePick(t) {
 function liveTypeGo(t) {
   const title = t === 'podcast' ? document.getElementById('ltype-pod-title').value.trim().slice(0, 120) : '';
   if (t === 'podcast' && !title) return showToast(i18nT("Donne un titre à ton épisode."));
+  let ticketPrice = null;
+  if (LT_MODE !== 'test' && LT_PAID && !PLAY_APP) {
+    ticketPrice = parseFloat(String(document.getElementById('ltype-price').value).replace(',', '.'));
+    const lo = PRICING?.salePriceMin || 0.5, hi = PRICING?.salePriceMax || 500;
+    if (!(ticketPrice >= lo && ticketPrice <= hi)) {
+      document.querySelectorAll('#live-type-sheet .ltype').forEach((b) => b.classList.remove('sel'));
+      return showToast(`${i18nT('Indique le prix du billet')} (${lo} $ – ${hi} $).`);
+    }
+  }
   closeLiveTypes();
   if (LT_MODE === 'test') startLiveTestType(t, title);
-  else startLiveBroadcast(t, title);
+  else startLiveBroadcast(t, title, ticketPrice);
 }
 function liveTypeTitle(type, title) {
   return type === 'audio' ? '🎙️ ' + i18nT('Live audio') : type === 'podcast' ? '🎧 ' + (title || i18nT('Live podcast')) : i18nT('Mon live');
@@ -14926,7 +15011,7 @@ async function cancelAccountDeletion() {
 // Appli du Play Store : les achats numériques sont bloqués (même par un autre chemin), sans renvoyer ailleurs.
 if (PLAY_APP) {
   const noBuy = () => { showToast(i18nT("Les achats ne sont pas encore disponibles dans cette version de l'application.")); };
-  ['startPayment', 'reopenPayment', 'buyPremium', 'unlockContent', 'openGift', 'sendGift', 'sendCustomGift', 'sendLiveGift', 'sendCustomLiveGift',
+  ['startPayment', 'reopenPayment', 'buyPremium', 'unlockContent', 'openGift', 'sendGift', 'sendCustomGift', 'sendLiveGift', 'sendCustomLiveGift', 'openPostSupport', 'sendPostSupport', 'sendCustomPostSupport',
     'giftFromEarnings', 'walletDeposit', 'donate', 'subscribeAd', 'createBusinessAd', 'advBuy', 'payWithEarnings', 'payWithBalance', 'payMobileMoney', 'payCinetPay', 'payByCard']
     .forEach((n) => { if (typeof window[n] === 'function') window[n] = noBuy; });
 }
@@ -15517,6 +15602,16 @@ if (PLAY_APP) {
 <div class="lt-sheet" id="live-type-sheet" onclick="if (event.target === this) closeLiveTypes()">
   <div class="lt-card">
     <div class="lt-card-head"><b id="ltype-head">Quel live veux-tu faire ?</b><button class="mini-btn" onclick="closeLiveTypes()">✕</button></div>
+    <div id="ltype-money" style="display:none;">
+      <div class="lt-money-row">
+        <button class="lt-money sel" data-m="free" onclick="ltMoneyPick('free')">🎁 Live gratuit<small>Tu reçois des cadeaux</small></button>
+        <button class="lt-money" data-m="paid" onclick="ltMoneyPick('paid')">🎟️ Live payant<small>Billet d'entrée</small></button>
+      </div>
+      <div id="ltype-price-box" style="display:none;">
+        <input class="field" id="ltype-price" inputmode="decimal" placeholder="Prix du billet en $ (ex : 2)">
+        <p class="lt-price-note">Les spectateurs achètent un billet pour entrer. Les cadeaux restent possibles pendant le live. Choisis ensuite le type de live.</p>
+      </div>
+    </div>
     <button class="ltype" data-t="video" onclick="liveTypePick('video')"><span>🎥</span><div><b>Live vidéo</b><small>Caméra et micro. Filtres, éclairage, retouche, effets, zoom, texte, fond, flash et caméra avant / arrière. Invités en vidéo.</small></div></button>
     <button class="ltype" data-t="audio" onclick="liveTypePick('audio')"><span>🎙️</span><div><b>Live audio</b><small>Micro seulement : ta photo à l'écran avec les ondes de ta voix. Les invités prennent la parole (micro), sans caméra.</small></div></button>
     <button class="ltype" data-t="podcast" onclick="liveTypePick('podcast')"><span>🎧</span><div><b>Live podcast</b><small>Une émission audio avec un titre, un chronomètre et des co-animateurs. Elle est enregistrée : à la fin, tu peux la publier comme podcast.</small></div></button>

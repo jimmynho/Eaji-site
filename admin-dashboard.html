@@ -2191,8 +2191,8 @@ async function removeContent(btn){
 
 // ==== Paiements manuels, retraits, revenus ====
 const PURPOSES = { montage_mois: 'Abonnement Eajimmy AI 1 mois', montage_trimestre: 'Abonnement Eajimmy AI 3 mois', montage_annee: 'Abonnement Eajimmy AI 1 an', premium_essai: 'Essai Premium 1 mois', pub_essai: 'Essai espace publicitaire 1 mois', premium_mois: 'Premium 1 mois', premium_trimestre: 'Premium 3 mois', premium_annee: 'Premium 1 an', entreprise_essai: 'Essai Entreprise 1 mois', entreprise_mois: 'Entreprise 1 mois', entreprise_annee: 'Entreprise 1 an', video: 'Vidéo payante', achat: 'Achat de contenu',
-  cadeau: 'Cadeau', cadeau_live: 'Cadeau en live', don: 'Don à Eaji', annonce: 'Publicité', depot: 'Dépôt portefeuille' };
-const SOURCES = { montage: 'Abonnements Eajimmy AI', premium: 'Abonnements premium', entreprise: 'Comptes Entreprise', video: 'Vidéos payantes (40 %)', vente: 'Ventes de contenus (40 %)', cadeau: 'Cadeaux (40 %)',
+  cadeau: 'Cadeau', cadeau_live: 'Cadeau en live', soutien: 'Soutien à une publication', billet_live: 'Billet de live payant', don: 'Don à Eaji', annonce: 'Publicité', depot: 'Dépôt portefeuille' };
+const SOURCES = { montage: 'Abonnements Eajimmy AI', premium: 'Abonnements premium', entreprise: 'Comptes Entreprise', video: 'Vidéos payantes (40 %)', vente: 'Ventes de contenus (40 %)', cadeau: 'Cadeaux (40 %)', soutien: 'Soutiens aux publications (40 %)', billet_live: 'Billets de lives payants (40 %)',
   don: 'Dons', publicite: 'Publicité des entreprises', frais_retrait: 'Frais de retrait (15 %)',
   frais_depot: 'Frais de dépôt (2 %)', frais_retrait_portefeuille: 'Frais de retrait portefeuille (4 %)' };
 const STATES = { en_attente: ['wait', 'En attente'], confirme: ['ok', 'Confirmé'], refuse: ['danger', 'Refusé'], annule: ['danger', 'Annulé'], paye: ['ok', 'Payé'] };
