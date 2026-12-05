@@ -2269,6 +2269,12 @@ window.eajiLoader = (function () {
       </div>
 
       <div class="settings-block">
+        <div class="section-title">Adresse e-mail</div>
+        <p class="feed-type" style="margin:-6px 0 4px;">Adresse actuelle : <b id="cur-email" translate="no">&ndash;</b></p>
+        <p class="feed-type" style="margin:0;font-size:12px;">Tes codes de connexion arrivent &agrave; cette adresse.</p>
+      </div>
+
+      <div class="settings-block">
         <div class="section-title">Num&eacute;ro de t&eacute;l&eacute;phone</div>
         <p class="feed-type" style="margin:-6px 0 12px;">Num&eacute;ro actuel : <b id="cur-phone">&ndash;</b></p>
         <div class="phone-row">
@@ -2409,7 +2415,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.05b';
+const APP_VERSION = '2026.12.05c';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -5028,6 +5034,7 @@ async function loadProfile() {
   fillCurrencySelect(document.getElementById('prof-currency'), p.countryCode || MY_COUNTRY, MY_CURRENCY);
   if (p.primaryContentType) document.getElementById('prof-content-type').value = p.primaryContentType;
   if (p.phone) document.getElementById('cur-phone').textContent = p.phone;
+  document.getElementById('cur-email').textContent = p.email || i18nT('Aucune adresse e-mail enregistrée.');
   document.getElementById('pref-subcount').checked = Boolean(p.subscriberCountPublic);
   const zones = ZONE_LABELS;
   const verifs = { verifie: 'Confirmée', en_attente: 'En attente', rejete: 'Refusée' };
