@@ -351,6 +351,15 @@ select.field{appearance:none;}
 .conv-online{position:absolute;left:30px;top:30px;width:11px;height:11px;border-radius:50%;background:#2ECC71;border:2px solid var(--surface);}
 .home-alert{display:none;align-items:center;gap:10px;background:var(--gold);color:#1A1206;border-radius:14px;padding:12px 14px;margin:10px 0 12px;font-weight:700;cursor:pointer;}
 .home-alert small{display:block;font-weight:600;opacity:.8;}
+.annonce-card{display:none;position:relative;background:var(--surface);border:2px solid var(--gold);border-radius:16px;padding:12px 40px 12px 14px;margin:10px 0 12px;box-shadow:0 4px 14px rgba(0,0,0,.08);}
+.annonce-card .ann-head{font-size:12px;font-weight:800;color:var(--gold-dark,#B8860B);letter-spacing:.02em;margin-bottom:4px;}
+.annonce-card b{display:block;font-size:15px;color:var(--text);margin-bottom:4px;}
+.annonce-card p{margin:0;font-size:14px;color:var(--text);white-space:pre-wrap;}
+.annonce-card small{display:block;color:var(--muted);font-size:11.5px;margin-top:6px;}
+.annonce-card .ann-x{position:absolute;top:6px;right:6px;border:none;background:transparent;font-size:16px;color:var(--muted);cursor:pointer;padding:6px;}
+.annonce-card .ann-open{margin-top:8px;}
+.conv-annonce .chat-av{background:var(--gold);color:#1A1206;}
+.fv-wrap video,.reel-slide video,.ph-wrap img,.pv-zoom img{-webkit-touch-callout:none;}
 .missed-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(232,48,79,.35);border-radius:12px;margin-bottom:8px;}
 .missed-row .grow{flex:1;min-width:0;}
 .pay-method{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;}
@@ -1642,6 +1651,7 @@ window.eajiLoader = (function () {
     <!-- ACCUEIL -->
     <section class="screen" id="s-accueil">
       <div class="home-alert" onclick="goToMessages()"><span style="font-size:24px;">🔔</span><div class="home-alert-text"></div></div>
+      <div class="annonce-card"></div>
       <div class="hero-card">
         <p class="hero-label">Abonn&eacute;s v&eacute;rifi&eacute;s</p>
         <p class="hero-num num" id="sub-count">0</p>
@@ -1690,6 +1700,7 @@ window.eajiLoader = (function () {
     <!-- DÉCOUVRIR -->
     <section class="screen active" id="s-decouvrir">
       <div class="home-alert" onclick="goToMessages()"><span style="font-size:24px;">🔔</span><div class="home-alert-text"></div></div>
+      <div class="annonce-card"></div>
       <div class="push-banner" id="push-banner" style="display:none;">
         <div class="grow"><b>🔔 Ne rate plus rien</b><span id="push-banner-text">Reçois les messages, appels, photos et cadeaux sur ton téléphone, même écran verrouillé.</span></div>
         <button class="mini-btn" id="push-banner-btn" onclick="enablePush(true)">Activer</button>
@@ -2381,7 +2392,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.11.29a';
+const APP_VERSION = '2026.12.05a';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -3219,7 +3230,7 @@ function renderMedia(item) {
     // Format d'origine connu : le cadre a tout de suite la bonne forme. Sinon, il la prend dès que la vidéo est lue.
     const w = Number(item.media_width), h = Number(item.media_height), known = w > 0 && h > 0;
     return `<div class="fv-wrap" onclick="openReel(this.querySelector('video'))" role="button" aria-label="Plein écran"${known ? ` style="--ar:${(w / h).toFixed(4)}"` : ''}>
-        <video playsinline muted preload="${known ? 'none' : 'metadata'}"${item.thumbUrl ? ` poster="${escapeHtml(item.thumbUrl)}"` : ''} src="${url}" data-dims="${known ? 1 : 0}" onloadedmetadata="fvRatio(this, '${id}')" onplay="countView('${id}', this)" onended="onFeedVideoEnded(this)"></video>
+        <video playsinline muted controlsList="nodownload" oncontextmenu="return false" data-dl="${!item.for_sale && !Number(item.price) ? 1 : 0}" preload="${known ? 'none' : 'metadata'}"${item.thumbUrl ? ` poster="${escapeHtml(item.thumbUrl)}"` : ''} src="${url}" data-dims="${known ? 1 : 0}" onloadedmetadata="fvRatio(this, '${id}')" onplay="countView('${id}', this)" onended="onFeedVideoEnded(this)"></video>
         <button class="fv-snd" onclick="fvSound(event)" aria-label="Activer le son">${FEED_SOUND ? '🔊' : '🔇'}</button>
       </div>`;
   }
@@ -3240,7 +3251,7 @@ function renderMedia(item) {
   if (t === 'photo' || t === 'publication')
     // Toucher la photo : plein écran, zoom, rotation, glisser vers les autres photos.
     return `<div class="ph-wrap" onclick="openPhoto(this)" data-src="${url}" data-id="${id}" data-title="${ttl}" data-artist="${artist}" data-dl="${free ? 1 : 0}">
-        <img loading="lazy" src="${url}" alt="" onload="countView('${id}', this)"><span class="ph-zoom" aria-hidden="true">⤢</span></div>`;
+        <img loading="lazy" src="${url}" alt="" oncontextmenu="return false" onload="countView('${id}', this)"><span class="ph-zoom" aria-hidden="true">⤢</span></div>`;
   if (['pdf', 'livre', 'powerpoint'].includes(t)) {
     // Livres, PDF et PowerPoint : lecteur intégré (pages, sommaire, recherche, thèmes, diaporama…).
     const ext = ((item.fileUrl.split('?')[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1] || '').toLowerCase();
@@ -12209,17 +12220,24 @@ async function loadConversations() {
   if (!CREATOR_TOKEN) return;
   loadMissedCalls();
   try {
-    const [dms, groups] = await Promise.all([apiCall('/api/conversations'), apiCall('/api/groups').catch(() => ({ groups: [] }))]);
+    const [dms, groups, sup] = await Promise.all([apiCall('/api/conversations'), apiCall('/api/groups').catch(() => ({ groups: [] })), apiCall('/api/support').catch(() => null)]);
+    // Annonces de l'administration : conversation « Équipe Eaji » toujours en haut de Messages.
+    const ann = sup && (sup.threads || []).find((t) => t.category === 'annonce');
+    const annHtml = ann ? `
+        <div class="conv-item conv-row conv-annonce${ann.unread ? ' unread' : ''}" onclick="openSupport('${escapeHtml(ann.id)}')">
+          <span class="chat-av group">📢</span>
+          <div class="grow"><b>${escapeHtml(i18nT('Équipe Eaji'))} <span class="verified-mini" title="Officiel">✔</span>${ann.unread ? ` <em class="conv-unread">${ann.unread}</em>` : ''}</b><span>${escapeHtml(String(ann.last_text || '').replace(/\s+/g, ' '))}</span></div>
+        </div>` : '';
     // 💬 Messages : les conversations, sauf celles avec les contacts du téléphone (rangées dans « Groupes »).
     const mine = dms.conversations.filter((c) => !c.isContact);
     CONTACT_IDS = new Set(dms.conversations.filter((c) => c.isContact).map((c) => c.other_id));
-    setMsgBadge('dm', mine.reduce((n, c) => n + (c.unread || 0), 0));
-    listEl.innerHTML = mine.map((c) => `
+    setMsgBadge('dm', mine.reduce((n, c) => n + (c.unread || 0), 0) + (ann ? ann.unread || 0 : 0));
+    listEl.innerHTML = annHtml + mine.map((c) => `
         <div class="conv-item conv-row${c.unread ? ' unread' : ''}" style="position:relative;" onclick="openConversation('${escapeHtml(c.other_id)}', this.dataset.name)" data-name="${escapeHtml(c.other_name)}">
           ${avatarHtml(c.other_name, c.otherPhotoUrl)}${c.online ? '<i class="conv-online" title="En ligne"></i>' : ''}
           <div class="grow"><b>${escapeHtml(c.other_name)}${c.unread ? ` <em class="conv-unread">${c.unread}</em>` : ''}</b><span>${c.last_mine ? (c.last_read ? '<i class="dm-ticks read">✓✓</i> ' : '<i class="dm-ticks">✓</i> ') : ''}${escapeHtml(c.last_text || '')}</span></div>
-        </div>`).join('') ||
-      '<p class="feed-empty">Aucune conversation. Touche « Écrire » sur une publication du fil, ou va dans « 👥 Groupes » pour écrire à tes contacts.</p>';
+        </div>`).join('') + (mine.length || annHtml ? '' :
+      '<p class="feed-empty">Aucune conversation. Touche « Écrire » sur une publication du fil, ou va dans « 👥 Groupes » pour écrire à tes contacts.</p>');
     renderGroupList(groups);
     const contactUnread = dms.conversations.filter((c) => c.isContact).reduce((n, c) => n + (c.unread || 0), 0);
     setMsgBadge('groups', contactUnread + MISSED_GROUPS + (groups.groups || []).reduce((n, g) => n + (g.unread || 0), 0));
@@ -13538,6 +13556,36 @@ async function dvDownload(src, title, ext) {
     setTimeout(() => URL.revokeObjectURL(u), 60000);
   } catch (e) { window.open(src, '_blank', 'noopener'); }
 }
+// Téléchargement d'une publication : le serveur prépare un fichier marqué « Eaji » + nom de l'auteur
+// (la première fois seulement, quelques secondes à quelques minutes pour une vidéo), puis on l'enregistre.
+let EAJI_DL_BUSY = false;
+async function eajiDownload(id, src, title, ext) {
+  if (!id) return dvDownload(src, title, ext);
+  if (EAJI_DL_BUSY) return showToast(i18nT('Un téléchargement est déjà en préparation…'));
+  EAJI_DL_BUSY = true;
+  try {
+    showToast(i18nT('Téléchargement en cours…'));
+    let d = null;
+    for (let k = 0; k < 120; k++) { // jusqu'à 10 minutes pour une longue vidéo
+      d = await apiCall(`/api/content/${id}/download`);
+      if (!d || !d.preparing) break;
+      if (k === 0 || k % 6 === 0) showToast(i18nT('⏳ Préparation du fichier avec le nom Eaji… garde l\'application ouverte.'));
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+    if (!d || d.preparing || !d.url) return showToast(i18nT('La préparation prend du temps. Réessaie dans quelques minutes.'));
+    try {
+      const r = await fetch(d.url); if (!r.ok) throw new Error('http');
+      const u = URL.createObjectURL(await r.blob());
+      // Nom sans accents ni écritures spéciales : certains téléphones refusent sinon le nom (fichier « download »).
+      const ascii = String(d.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '').replace(/\s+/g, ' ').trim();
+      const a = document.createElement('a'); a.href = u; a.download = ascii.length > 12 ? ascii : `Eaji.${ext || 'mp4'}`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 60000);
+    } catch (e) { window.open(d.url, '_blank', 'noopener'); } // le serveur l'envoie déjà « à enregistrer » sous son nom
+    showToast(i18nT('✅ Téléchargé avec le nom Eaji'));
+  } catch (e) { showToast(e.message); }
+  finally { EAJI_DL_BUSY = false; }
+}
 function dvExt(src) { return ((String(src || '').split('?')[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1] || '').toLowerCase(); }
 function dvFullscreen(el) {
   const fs = document.fullscreenElement || document.webkitFullscreenElement;
@@ -13585,7 +13633,7 @@ function dvActions(extra) {
   dvEl('dv-acts').innerHTML = (extra || '')
     + `<button class="dv-ic" title="${escapeHtml(i18nT('Plein écran'))}" onclick="dvFullscreen(document.getElementById('dv'))">⛶</button>`
     + (it.id ? `<button class="dv-ic" title="${escapeHtml(i18nT('Partager'))}" onclick="shareContent('${escapeHtml(it.id)}', ${escapeHtml(JSON.stringify(it.title || ''))})">↗</button>` : '')
-    + (it.dl ? `<button class="dv-ic" title="${escapeHtml(i18nT('Télécharger'))}" onclick="dvDownload(DV.item.src, DV.item.title, '${escapeHtml(dvExt(it.src) || (DV.kind === 'ppt' ? 'pptx' : 'pdf'))}')">⬇</button>` : '');
+    + (it.dl ? `<button class="dv-ic" title="${escapeHtml(i18nT('Télécharger'))}" onclick="eajiDownload(DV.item.id, DV.item.src, DV.item.title, '${escapeHtml(dvExt(it.src) || (DV.kind === 'ppt' ? 'pptx' : 'pdf'))}')">⬇</button>` : '');
 }
 function dvTheme(t) {
   DV.theme = t; dvEl('dv').dataset.theme = t; dvStore('eaji_dv_theme', t);
@@ -13823,7 +13871,7 @@ function openPhoto(wrap) {
   PV.i = Math.max(0, all.indexOf(wrap));
   PV.open = true;
   const track = dvEl('pv-track');
-  track.innerHTML = PV.list.map((p, k) => `<div class="pv-slide" data-k="${k}"><div class="pv-zoom" ondblclick="pvToggleZoom(event)"><img src="${escapeHtml(p.src)}" alt="" draggable="false"></div></div>`).join('');
+  track.innerHTML = PV.list.map((p, k) => `<div class="pv-slide" data-k="${k}"><div class="pv-zoom" ondblclick="pvToggleZoom(event)"><img src="${escapeHtml(p.src)}" alt="" draggable="false" oncontextmenu="return false"></div></div>`).join('');
   dvEl('pv').style.display = 'flex';
   document.body.classList.add('dv-on');
   try { history.pushState({ pv: 1 }, ''); } catch (e) {}
@@ -13885,7 +13933,8 @@ function pvTouch(track) {
   track.ontouchmove = (e) => { if (e.touches.length === 2 && d0) { e.preventDefault(); PV.zoom = Math.max(1, Math.min(5, z0 * dist(e.touches) / d0)); pvApply(); } };
   track.ontouchend = () => { d0 = 0; };
 }
-function pvDownload() { const p = PV.list[PV.i]; if (p && p.dl) dvDownload(p.src, p.title, dvExt(p.src) || 'jpg'); }
+function pvDownload() { const p = PV.list[PV.i]; if (p && p.dl) eajiDownload(p.id, p.src, p.title, dvExt(p.src) || 'jpg'); }
+function reelDownload(i) { const x = REEL && REEL.list[i]; if (x && x.dl) eajiDownload(x.id, x.src, x.title, 'mp4'); }
 function pvShare() { const p = PV.list[PV.i]; if (p && p.id) shareContent(p.id, p.title); }
 function pvLike() {
   const p = PV.list[PV.i]; if (!p || !p.id) return;
@@ -14289,6 +14338,7 @@ function collectReelVideos(fromVideo) {
         title: (q('.feed-title')?.textContent || '').trim(),
         creator: (q('.feed-creator')?.textContent || '').trim(),
         repostId: card?.dataset.repost || null,
+        dl: v.dataset.dl === '1',
         liked: m ? likedSet.has(m[1]) : false,
         likes: parseInt(q('.like-count')?.textContent) || 0,
         comments: parseInt(q('.comment-count')?.textContent) || 0,
@@ -14311,13 +14361,14 @@ function openReel(fromVideo) {
   const box = document.getElementById('reel-scroll');
   box.innerHTML = list.map((x, i) => `
     <div class="reel-slide" data-i="${i}" data-cid="${escapeHtml(x.id || '')}">
-      <video playsinline preload="${Math.abs(i - start) <= 1 ? 'auto' : 'none'}" src="${escapeHtml(x.src)}"></video>
+      <video playsinline controlsList="nodownload" oncontextmenu="return false" preload="${Math.abs(i - start) <= 1 ? 'auto' : 'none'}" src="${escapeHtml(x.src)}"></video>
       <div class="reel-info"><div class="reel-who">${x.creatorId ? `<span class="reel-av" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId)}')" ${x.photo ? `style="background-image:url('${escapeHtml(x.photo)}');color:transparent;"` : ''}>${escapeHtml((x.creator || '?')[0].toUpperCase())}</span>` : ''}<b translate="no" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId || '')}')">${escapeHtml(x.creator)}</b>${x.creatorId && !x.mine && CREATOR_ID !== x.creatorId ? `<span onclick="event.stopPropagation()"><button class="follow-btn add-btn reel-follow${followingSet.has(x.creatorId) ? ' following' : ''}" onclick="toggleFollow('${escapeHtml(x.creatorId)}', this)">${escapeHtml(i18nT(followingSet.has(x.creatorId) ? 'Suivi' : 'Ajouter'))}</button></span>` : ''}</div><span class="reel-cap" translate="no" onclick="event.stopPropagation();reelMore(this.nextElementSibling)">${escapeHtml(x.title)}</span><button class="reel-more" style="display:none;" onclick="event.stopPropagation();reelMore(this)">${escapeHtml(i18nT('Voir plus'))}</button>${x.repostId ? `<small>🔁 ${escapeHtml(i18nT('Republication'))}</small>` : ''}</div>
       <div class="reel-count">${i + 1} / ${list.length}</div>
       ${x.id ? `<div class="reel-actions">
         <button class="reel-act${x.liked ? ' on' : ''}" data-kind="like" onclick="reelLike(${i}, this)"><span class="ic">❤</span><span class="n">${escapeHtml(kfmt(x.likes))}</span></button>
         <button class="reel-act" data-kind="comment" onclick="reelComments(${i})"><span class="ic">💬</span><span class="n">${escapeHtml(kfmt(x.comments))}</span></button>
         <button class="reel-act" data-kind="share" onclick="reelShare(${i})"><span class="ic">↗</span><span class="n">${escapeHtml(i18nT('Partager'))}</span></button>
+        ${x.dl ? `<button class="reel-act" data-kind="download" onclick="reelDownload(${i})"><span class="ic">⬇</span><span class="n">${escapeHtml(i18nT('Télécharger'))}</span></button>` : ''}
         <button class="reel-act${x.fav ? ' on' : ''}" data-kind="favori" onclick="toggleSave('${escapeHtml(x.id)}', 'favori', this)"><span class="ic">⭐</span><span class="n">${escapeHtml(i18nT('Favori'))}</span></button>
         <button class="reel-act${x.later ? ' on' : ''}" data-kind="plus_tard" onclick="toggleSave('${escapeHtml(x.id)}', 'plus_tard', this)"><span class="ic">🕒</span><span class="n">${escapeHtml(i18nT('Plus tard'))}</span></button>
       </div>` : ''}
@@ -14738,15 +14789,39 @@ async function syncIconBadge() {
     } catch (e) { /* rien */ }
   }
 }
+// Carte « 📢 Annonce Eaji » en haut de Découvrir et de l'Accueil (dernière annonce de l'administration, 30 jours).
+// Fermée par la personne : elle ne revient pas (jusqu'à la prochaine annonce).
+let ANN_LAST = 0;
+function annSeen() { try { return localStorage.getItem('eaji_annonce_fermee') || ''; } catch (e) { return ''; } }
+function annClose(id) {
+  try { localStorage.setItem('eaji_annonce_fermee', id); } catch (e) { /* stockage indisponible */ }
+  document.querySelectorAll('.annonce-card').forEach((el) => { el.style.display = 'none'; });
+}
+async function loadAnnouncementCard(force) {
+  if (!force && Date.now() - ANN_LAST < 10 * 60 * 1000) return;
+  ANN_LAST = Date.now();
+  let a = null;
+  try { a = (await apiCall('/api/announcements/current')).announcement; } catch (e) { return; }
+  document.querySelectorAll('.annonce-card').forEach((el) => {
+    if (!a || annSeen() === a.id) { el.style.display = 'none'; return; }
+    const when = new Date(a.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    el.innerHTML = `<div class="ann-head">📢 ${escapeHtml(i18nT('Annonce Eaji'))}</div>`
+      + (a.title ? `<b>${escapeHtml(a.title)}</b>` : '') + `<p>${escapeHtml(a.text)}</p><small>${escapeHtml(i18nT('Équipe Eaji'))} · ${when}</small>`
+      + (CREATOR_TOKEN ? `<button class="mini-btn ann-open" onclick="goToMessages()">${escapeHtml(i18nT('Ouvrir dans Messages'))}</button>` : '')
+      + `<button class="ann-x" aria-label="${escapeHtml(i18nT('Fermer'))}" onclick="annClose('${escapeHtml(a.id)}')">✕</button>`;
+    el.style.display = 'block';
+  });
+}
 async function refreshUnread() {
+  loadAnnouncementCard();
   if (!CREATOR_TOKEN) return;
   try {
     const d = await apiCall('/api/messages-unread');
-    const total = d.total || 0, missed = d.missedCalls || 0, support = d.support || 0;
+    const total = d.total || 0, missed = d.missedCalls || 0, support = d.support || 0, announce = d.announce || 0;
     const sb = document.getElementById('support-badge');
     if (sb) { sb.textContent = support; sb.style.display = support ? 'inline-block' : 'none'; }
     const b = document.getElementById('msg-badge');
-    const n = total + missed;
+    const n = total + missed + announce;
     ICON_COUNTS.msgs = n; syncIconBadge();
     b.textContent = n > 99 ? '99+' : String(n);
     b.style.display = n > 0 ? 'inline-flex' : 'none';
@@ -14756,10 +14831,11 @@ async function refreshUnread() {
     if (total) parts.push(`📩 ${total} nouveau${total > 1 ? 'x' : ''} message${total > 1 ? 's' : ''}`);
     if (missed) parts.push(`📞 ${missed} appel${missed > 1 ? 's' : ''} manqué${missed > 1 ? 's' : ''}`);
     if (support) parts.push('🛡️ Réponse de l\'équipe Eaji');
+    if (announce) parts.push(i18nT('📢 Nouveau message de l\'équipe Eaji'));
     document.querySelectorAll('.home-alert').forEach(el => {
       el.style.display = parts.length ? 'flex' : 'none';
-      el.querySelector('.home-alert-text').innerHTML = `${parts.join(' · ')}<small>Touche pour ouvrir ${total || missed ? 'Messages' : 'la réponse'}</small>`;
-      el.onclick = () => (total || missed ? goToMessages() : openSupport());
+      el.querySelector('.home-alert-text').innerHTML = `${parts.join(' · ')}<small>Touche pour ouvrir ${total || missed || announce ? 'Messages' : 'la réponse'}</small>`;
+      el.onclick = () => (total || missed || announce ? goToMessages() : openSupport());
     });
     const onMessages = document.getElementById('s-messages')?.classList.contains('active');
     if (onMessages && !dmContactId && !CHAT_GROUP_ID && n !== refreshUnread.last) loadConversations();

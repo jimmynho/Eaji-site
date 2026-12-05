@@ -369,7 +369,7 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
   <!-- ANNONCES : message à tous, à un pays ou à une ville -->
   <section class="view" id="v-broadcast">
     <div class="section-title">Envoyer une annonce aux comptes</div>
-    <p class="login-hint" style="margin:0 0 12px;text-align:left;">Pour signaler un changement, une maintenance ou une panne. Le message arrive tout de suite dans la cloche 🔔 de chaque compte choisi et sur son t&eacute;l&eacute;phone (m&ecirc;me &eacute;cran verrouill&eacute;, si les notifications sont activ&eacute;es).</p>
+    <p class="login-hint" style="margin:0 0 12px;text-align:left;">Pour signaler un changement, une maintenance ou une panne. Le message arrive tout de suite dans Messages de chaque compte choisi (conversation « 📢 &Eacute;quipe Eaji »), en carte en haut du fil, et sur son t&eacute;l&eacute;phone (m&ecirc;me &eacute;cran verrouill&eacute;, si les notifications sont activ&eacute;es).</p>
     <div style="max-width:560px;">
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;">
         <label><input type="radio" name="bc-scope" value="tous" checked onchange="bcScopeChanged()"> Tous les comptes</label>
@@ -1931,7 +1931,7 @@ async function sendBroadcast() {
   if (!window.confirm(`Envoyer ce message maintenant ?\n${document.getElementById('bc-count').textContent}`)) return;
   try {
     const r = await adminApi('/api/admin/broadcast', { method: 'POST', body: { ...a, title, text } });
-    msg.textContent = `✅ Message envoyé à ${r.recipients} compte(s) : dans leur cloche et sur leur téléphone.`;
+    msg.textContent = `✅ Message envoyé à ${r.recipients} compte(s) : dans leurs Messages (« Équipe Eaji »), en haut de leur fil et sur leur téléphone.`;
     document.getElementById('bc-text').value = '';
     loadBroadcastView();
   } catch (e) { msg.textContent = e.message; }
