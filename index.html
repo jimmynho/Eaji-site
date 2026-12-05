@@ -2415,7 +2415,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.05c';
+const APP_VERSION = '2026.12.05d';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -6566,7 +6566,10 @@ function cleanupCall() {
   document.getElementById('call-mute').textContent = '🎙️ Micro';
   document.getElementById('call-overlay').style.display = 'none';
   if (MSG_PANE === 'calls' && document.getElementById('s-messages')?.classList.contains('active')) setTimeout(loadCallHistory, 800);
+  nativeCallEnded();
 }
+// Application Android : appel terminé → Eaji ne reste pas affiché par-dessus l'écran verrouillé.
+function nativeCallEnded() { try { if (window.EajiNative && window.EajiNative.callEnded) window.EajiNative.callEnded(); } catch (e) { /* site seul */ } }
 
 // ==== Paiements : historique réel et demande de retrait ====
 async function loadPayments() {
@@ -11551,6 +11554,7 @@ async function answerFromNative(callId) {
     await new Promise((r) => setTimeout(r, 500));
   }
   showToast(i18nT('📞 Appel manqué : l\'appelant a raccroché.'));
+  nativeCallEnded();
 }
 
 // ==== Application installable (écran d'accueil du téléphone) ====
@@ -12434,6 +12438,20 @@ function inviteContact(tel) {
 // Carnet de contacts du téléphone (Android / Chrome) ; sinon, on écrit les numéros.
 async function findPhoneContacts() {
   const status = document.getElementById('contacts-status');
+  // Application Android : le carnet est lu par l'application (explication + autorisation « Contacts »).
+  if (window.EajiNative && typeof window.EajiNative.readContacts === 'function') {
+    status.textContent = i18nT('Lecture de tes contacts…');
+    const got = await new Promise((resolve) => {
+      const on = (e) => { window.removeEventListener('eaji-contacts', on); resolve(e.detail || {}); };
+      window.addEventListener('eaji-contacts', on);
+      try { window.EajiNative.readContacts(); } catch (e) { window.removeEventListener('eaji-contacts', on); resolve({ refused: true }); }
+    });
+    if (got.refused) { status.textContent = i18nT('Accès aux contacts refusé.'); return; }
+    const list = got.contacts || [];
+    if (!list.length) { status.textContent = i18nT('Aucun numéro choisi.'); return; }
+    await matchPhones(list.map((c) => c.t), list.map((c) => String(c.n || '').trim()));
+    return;
+  }
   if (!('contacts' in navigator) || !navigator.contacts || typeof navigator.contacts.select !== 'function') {
     document.getElementById('contacts-manual').style.display = 'block';
     document.getElementById('contacts-numbers').focus();
