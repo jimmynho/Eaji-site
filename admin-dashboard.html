@@ -384,6 +384,8 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
       <input class="field" id="bc-title" maxlength="80" placeholder="Ex : Maintenance ce soir">
       <label class="login-hint" style="display:block;text-align:left;margin:0 0 4px;">Message</label>
       <textarea class="field" id="bc-text" maxlength="500" placeholder="Ex : Eaji sera en maintenance de 22 h à 23 h. Les paiements reprendront ensuite."></textarea>
+      <label class="login-hint" style="display:block;text-align:left;margin:0 0 4px;">Vid&eacute;o ou image (facultatif) &mdash; affich&eacute;e en haut du fil et dans Messages</label>
+      <input class="field" id="bc-media" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v,video/3gpp,image/jpeg,image/png,image/webp">
       <p class="login-hint" id="bc-count" style="margin:0 0 10px;text-align:left;"></p>
       <button class="btn approve" onclick="sendBroadcast()">Envoyer maintenant</button>
       <p class="login-hint" id="bc-msg" style="margin:10px 0 0;text-align:left;"></p>
@@ -1895,7 +1897,7 @@ async function loadBroadcastView() {
     const scopeLabel = (b) => b.scope === 'tous' ? 'Tous les comptes' : b.scope === 'pays' ? countryLabel(b.country_code) : `${b.city} (${countryLabel(b.country_code)})`;
     const t = document.getElementById('bc-table');
     t.innerHTML = t.rows[0].outerHTML + (broadcasts.map((b) => `<tr><td>${fmtDate(b.created_at)}</td><td>${escapeHtml(scopeLabel(b))}</td>
-      <td><b>${escapeHtml(b.title)}</b><div class="small">${escapeHtml(b.text)}</div></td><td>${b.recipients}</td></tr>`).join('')
+      <td><b>${b.media_key ? (b.media_type === 'image' ? '🖼️ ' : '🎬 ') : ''}${escapeHtml(b.title)}</b><div class="small">${escapeHtml(b.text)}</div></td><td>${b.recipients}</td></tr>`).join('')
       || '<tr><td colspan="4">Aucune annonce envoyée pour le moment.</td></tr>');
   } catch (e) { document.getElementById('bc-msg').textContent = e.message; }
 }
@@ -1927,12 +1929,24 @@ function bcCount() {
 async function sendBroadcast() {
   const a = bcAudience(), msg = document.getElementById('bc-msg');
   const title = document.getElementById('bc-title').value.trim(), text = document.getElementById('bc-text').value.trim();
-  if (text.length < 3) { msg.textContent = 'Écris le message.'; return; }
+  const media = document.getElementById('bc-media').files[0];
+  if (text.length < 3 && !media) { msg.textContent = 'Écris le message ou ajoute une vidéo.'; return; }
+  if (media && media.size > 300 * 1024 * 1024) { msg.textContent = 'Fichier trop lourd (300 Mo au maximum).'; return; }
   if (!window.confirm(`Envoyer ce message maintenant ?\n${document.getElementById('bc-count').textContent}`)) return;
   try {
-    const r = await adminApi('/api/admin/broadcast', { method: 'POST', body: { ...a, title, text } });
+    // Vidéo ou image : envoyée d'abord au stockage, puis l'annonce part avec elle.
+    let mediaKey = null;
+    if (media) {
+      msg.textContent = '⏳ Envoi de la vidéo… garde cette page ouverte.';
+      const h = authHeaders(); h['Content-Type'] = media.type || 'video/mp4';
+      const up = await fetch(`${API_BASE_URL}/api/admin/broadcast/media`, { method: 'POST', headers: h, body: media });
+      const ud = await up.json().catch(() => ({}));
+      if (!up.ok) throw new Error(ud.error || 'Envoi de la vidéo refusé.');
+      mediaKey = ud.mediaKey;
+    }
+    const r = await adminApi('/api/admin/broadcast', { method: 'POST', body: { ...a, title, text, mediaKey } });
     msg.textContent = `✅ Message envoyé à ${r.recipients} compte(s) : dans leurs Messages (« Équipe Eaji »), en haut de leur fil et sur leur téléphone.`;
-    document.getElementById('bc-text').value = '';
+    document.getElementById('bc-text').value = ''; document.getElementById('bc-media').value = '';
     loadBroadcastView();
   } catch (e) { msg.textContent = e.message; }
 }
@@ -2191,8 +2205,8 @@ async function removeContent(btn){
 
 // ==== Paiements manuels, retraits, revenus ====
 const PURPOSES = { montage_mois: 'Abonnement Eajimmy AI 1 mois', montage_trimestre: 'Abonnement Eajimmy AI 3 mois', montage_annee: 'Abonnement Eajimmy AI 1 an', premium_essai: 'Essai Premium 1 mois', pub_essai: 'Essai espace publicitaire 1 mois', premium_mois: 'Premium 1 mois', premium_trimestre: 'Premium 3 mois', premium_annee: 'Premium 1 an', entreprise_essai: 'Essai Entreprise 1 mois', entreprise_mois: 'Entreprise 1 mois', entreprise_annee: 'Entreprise 1 an', video: 'Vidéo payante', achat: 'Achat de contenu',
-  cadeau: 'Cadeau', cadeau_live: 'Cadeau en live', soutien: 'Soutien à une publication', billet_live: 'Billet de live payant', don: 'Don à Eaji', annonce: 'Publicité', depot: 'Dépôt portefeuille' };
-const SOURCES = { montage: 'Abonnements Eajimmy AI', premium: 'Abonnements premium', entreprise: 'Comptes Entreprise', video: 'Vidéos payantes (40 %)', vente: 'Ventes de contenus (40 %)', cadeau: 'Cadeaux (40 %)', soutien: 'Soutiens aux publications (40 %)', billet_live: 'Billets de lives payants (40 %)',
+  cadeau: 'Cadeau', cadeau_live: 'Cadeau en live', soutien: 'Soutien à une publication', billet_live: 'Billet de live payant', sans_marque: 'Téléchargement sans marque', don: 'Don à Eaji', annonce: 'Publicité', depot: 'Dépôt portefeuille' };
+const SOURCES = { montage: 'Abonnements Eajimmy AI', premium: 'Abonnements premium', entreprise: 'Comptes Entreprise', video: 'Vidéos payantes (40 %)', vente: 'Ventes de contenus (40 %)', cadeau: 'Cadeaux (40 %)', soutien: 'Soutiens aux publications (40 %)', billet_live: 'Billets de lives payants (40 %)', sans_marque: 'Téléchargements sans marque (100 %)',
   don: 'Dons', publicite: 'Publicité des entreprises', frais_retrait: 'Frais de retrait (15 %)',
   frais_depot: 'Frais de dépôt (2 %)', frais_retrait_portefeuille: 'Frais de retrait portefeuille (4 %)' };
 const STATES = { en_attente: ['wait', 'En attente'], confirme: ['ok', 'Confirmé'], refuse: ['danger', 'Refusé'], annule: ['danger', 'Annulé'], paye: ['ok', 'Payé'] };

@@ -358,6 +358,22 @@ select.field{appearance:none;}
 .annonce-card small{display:block;color:var(--muted);font-size:11.5px;margin-top:6px;}
 .annonce-card .ann-x{position:absolute;top:6px;right:6px;border:none;background:transparent;font-size:16px;color:var(--muted);cursor:pointer;padding:6px;}
 .annonce-card .ann-open{margin-top:8px;}
+.annonce-card .ann-media{display:block;width:100%;max-height:60vh;border-radius:12px;margin-top:8px;background:#000;object-fit:contain;}
+.sup-media{display:block;width:100%;max-width:280px;border-radius:10px;margin:6px 0;background:#000;}
+/* Choix du téléchargement : gratuit (avec la marque) ou sans la marque (payant) */
+.dl-choice{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;}
+.dl-choice .dl-card{background:var(--surface);color:var(--text);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.2);}
+.dl-choice h3{margin:0 0 4px;font-size:17px;}
+.dl-choice p{margin:0 0 12px;color:var(--muted);font-size:13px;}
+.dl-choice button.dl-opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2,rgba(0,0,0,.03));color:var(--text);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+.dl-choice button.dl-opt small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px;}
+.dl-choice button.dl-opt.pay{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;}
+.dl-choice .dl-cancel{width:100%;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;padding:8px;cursor:pointer;}
+/* Signe de fête sous le logo Eaji (Noël, Nouvel an…) */
+.brand-wrap{display:flex;flex-direction:column;align-items:flex-start;line-height:1;flex:0 0 auto;}
+.fete-badge{display:none;margin-top:2px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.75);color:#8A3F00;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12);animation:feteGlow 2.4s ease-in-out infinite;}
+@keyframes feteGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion: reduce){.fete-badge{animation:none;}}
 .conv-annonce .chat-av{background:var(--gold);color:#1A1206;}
 .fv-wrap video,.reel-slide video,.ph-wrap img,.pv-zoom img{-webkit-touch-callout:none;}
 .missed-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(232,48,79,.35);border-radius:12px;margin-bottom:8px;}
@@ -1636,7 +1652,8 @@ window.eajiLoader = (function () {
 
 <div class="app" id="app-shell" style="display:none;">
   <div class="topbar">
-    <div class="brand brand-anim" id="brand-anim" translate="no"><span>E</span><span>a</span><span>j</span><span>i</span></div>
+    <div class="brand-wrap"><div class="brand brand-anim" id="brand-anim" translate="no"><span>E</span><span>a</span><span>j</span><span>i</span></div>
+      <div class="fete-badge" id="fete-badge"></div></div>
     <div class="top-right">
       <div class="bell" onclick="toggleNotifications()" title="Notifications">🔔<span class="bell-count" id="notif-count"></span></div>
       <!-- Recherche (Découvrir) dans l'en-tête ; la déconnexion est dans Profil -->
@@ -2392,7 +2409,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.05a';
+const APP_VERSION = '2026.12.05b';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -2413,6 +2430,36 @@ function brandTick() {
   });
 }
 brandTick(); setInterval(brandTick, 4000);
+
+// Signe de fête sous le logo : il apparaît pendant les jours de fête, puis disparaît tout seul.
+//  Noël : du 20 au 28 décembre · Nouvel an : du 29 décembre au 20 janvier · Saint-Valentin : du 10 au 17 février ·
+//  Journée de la femme : du 4 au 11 mars · Pâques : 8 jours autour du dimanche de Pâques ·
+//  Indépendance de la RD Congo (comptes du Congo) : du 26 juin au 3 juillet.
+function easterDate(y) { // dimanche de Pâques (calendrier grégorien)
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, month - 1, day);
+}
+function feteDuJour(now) {
+  const y = now.getFullYear(), md = (now.getMonth() + 1) * 100 + now.getDate(); // ex. 1225 = 25 décembre
+  const inRange = (a, b) => md >= a && md <= b;
+  if (inRange(1220, 1228)) return '🎄 ' + i18nT('Joyeux Noël');
+  if (md >= 1229 || md <= 120) return '🎆 ' + i18nT('Bonne année') + ' ' + (md >= 1229 ? y + 1 : y);
+  if (inRange(210, 217)) return '❤️ ' + i18nT('Joyeuse Saint-Valentin');
+  if (inRange(304, 311)) return '🌷 ' + i18nT('Bonne fête des femmes');
+  const e = easterDate(y), day = 86400000, t = new Date(y, now.getMonth(), now.getDate()).getTime();
+  if (t >= e.getTime() - 3 * day && t <= e.getTime() + 4 * day) return '🐣 ' + i18nT('Joyeuses Pâques');
+  let country = ''; try { country = localStorage.getItem('eaji_my_country') || ''; } catch (err) { /* stockage indisponible */ }
+  if (inRange(626, 703) && (!country || country === 'CD')) return '🇨🇩 ' + i18nT('Bonne fête de l\'indépendance');
+  return '';
+}
+function showFete() {
+  const el = document.getElementById('fete-badge'); if (!el) return;
+  const t = feteDuJour(new Date());
+  el.textContent = t; el.style.display = t ? 'inline-block' : 'none';
+}
+showFete(); setInterval(showFete, 60 * 60 * 1000);
 document.body.classList.toggle('on-decouvrir', !!document.querySelector('#s-decouvrir.active'));
 document.querySelectorAll('.tab').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -6650,7 +6697,7 @@ function durationLabel(s) {
 
 // Prix pour regarder une vidéo selon sa durée (mêmes règles que le serveur).
 function videoPriceFor(seconds) {
-  const free = PRICING ? PRICING.freeVideoSeconds : 120;
+  const free = PRICING ? PRICING.freeVideoSeconds : 180;
   const steps = PRICING ? PRICING.videoPriceSteps : [{ upTo: 600, price: 1 }, { upTo: 1200, price: 5 }, { upTo: 3600, price: 10 }];
   if (!seconds || seconds <= free) return 0;
   for (const s of steps) if (seconds <= s.upTo) return s.price;
@@ -7511,7 +7558,7 @@ async function onUploadFileChange() {
   info.style.color = '';
   info.textContent = price
     ? `Durée : ${durationLabel(UPLOAD_DURATION)} → les spectateurs paieront ${priceLabel(price)} pour la regarder (gratuit pour les membres premium).`
-    : `Durée : ${durationLabel(UPLOAD_DURATION)} → vidéo gratuite (2 minutes ou moins).`;
+    : `Durée : ${durationLabel(UPLOAD_DURATION)} → vidéo gratuite (3 minutes ou moins).`;
 }
 
 // ==== Live : diffusion (créateur) et écran des spectateurs, avec messages et cadeaux ====
@@ -7818,6 +7865,7 @@ async function closeLive() {
 // Billet acheté : on ouvre le live qui l'attendait.
 let LIVE_TICKET_WAIT = null;
 function livePaidEnter(p) {
+  if (p && p.purpose === 'sans_marque') return noMarkPaid(p); // téléchargement sans la marque payé
   if (!p || p.purpose !== 'billet_live' || !LIVE_TICKET_WAIT || p.targetId !== LIVE_TICKET_WAIT.id) return;
   const w = LIVE_TICKET_WAIT;
   LIVE_TICKET_WAIT = null;
@@ -11333,8 +11381,10 @@ async function renderSupportThread() {
     document.getElementById('sup-title').textContent = d.thread.categoryLabel + (d.thread.status === 'resolu' ? ' · ✅ résolu' : '');
     const html = d.messages.map(m => `<div class="dm-bubble ${m.author === 'utilisateur' ? 'me' : 'them'}">
         ${m.author === 'equipe' ? `<div class="dm-sender">${m.by_agent ? '🤖 Eajimmy AI' : '🛡️ Équipe Eaji'}</div>` : ''}${escapeHtml(m.text).replace(/\n/g, '<br>')}
+        ${m.mediaUrl ? (m.media_type === 'image' ? `<img class="sup-media" src="${escapeHtml(m.mediaUrl)}" alt="" oncontextmenu="return false">` : `<video class="sup-media" src="${escapeHtml(m.mediaUrl)}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`) : ''}
         <div class="dm-meta">${new Date(m.created_at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div></div>`).join('');
-    if (box._html !== html) { box.innerHTML = html; box._html = html; box.scrollTop = box.scrollHeight; }
+    const sig = html.replace(/ src="[^"]*"/g, '');
+    if (box._html !== sig) { box.innerHTML = html; box._html = sig; box.scrollTop = box.scrollHeight; }
   } catch (e) { box.innerHTML = `<p class="feed-type">${escapeHtml(e.message)}</p>`; }
 }
 async function sendSupportMessage() {
@@ -13559,8 +13609,49 @@ async function dvDownload(src, title, ext) {
 // Téléchargement d'une publication : le serveur prépare un fichier marqué « Eaji » + nom de l'auteur
 // (la première fois seulement, quelques secondes à quelques minutes pour une vidéo), puis on l'enregistre.
 let EAJI_DL_BUSY = false;
-async function eajiDownload(id, src, title, ext) {
+let DL_NOMARK_WAIT = null; // téléchargement sans marque qui attend son paiement
+function eajiDownload(id, src, title, ext) {
   if (!id) return dvDownload(src, title, ext);
+  // Application Play Store (règle de Google) ou pas connecté : téléchargement gratuit avec la marque seulement.
+  if (PLAY_APP || !CREATOR_TOKEN) return eajiDownloadMarked(id, src, title, ext);
+  // Plein écran du navigateur : il cacherait le choix et le paiement (comme pour « Partager »).
+  if (typeof reelLeaveNativeFullscreen === 'function') reelLeaveNativeFullscreen();
+  document.querySelector('.dl-choice')?.remove();
+  const price = (PRICING && PRICING.noMarkDownloadPrice) || 0.5;
+  const box = document.createElement('div');
+  box.className = 'dl-choice';
+  box.innerHTML = `<div class="dl-card" role="dialog" aria-modal="true">
+      <h3>⬇ ${escapeHtml(i18nT('Télécharger'))}</h3>
+      <p>${escapeHtml(i18nT('Choisis comment enregistrer ce fichier.'))}</p>
+      <button class="dl-opt" data-k="free">🆓 ${escapeHtml(i18nT('Téléchargement gratuit'))}<small>${escapeHtml(i18nT('Avec « Eaji » et le nom de l\'auteur sur le fichier.'))}</small></button>
+      <button class="dl-opt pay" data-k="pay">💎 ${escapeHtml(i18nT('Sans la marque Eaji'))} — ${escapeHtml(priceLabel(price).split(' (')[0])}<small>${escapeHtml(i18nT('Fichier d\'origine, sans « Eaji » ni le nom. Prix pour un téléchargement.'))}</small></button>
+      <button class="dl-cancel">${escapeHtml(i18nT('Annuler'))}</button></div>`;
+  const close = () => box.remove();
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  box.querySelector('.dl-cancel').onclick = close;
+  box.querySelector('[data-k="free"]').onclick = () => { close(); eajiDownloadMarked(id, src, title, ext); };
+  box.querySelector('[data-k="pay"]').onclick = () => { close(); eajiDownloadOriginal(id, title, ext, true); };
+  document.body.appendChild(box);
+}
+// Sans la marque : si un achat est déjà disponible on télécharge, sinon on ouvre le paiement (0,50 $).
+async function eajiDownloadOriginal(id, title, ext, mayPay) {
+  let d;
+  try { d = await apiCall(`/api/content/${id}/download?original=1`); }
+  catch (e) {
+    if (e.status === 402 && mayPay) {
+      DL_NOMARK_WAIT = { id, title, ext };
+      return startPayment('sans_marque', { targetId: id });
+    }
+    return showToast(e.message);
+  }
+  await eajiSaveFile(d, title, ext);
+}
+function noMarkPaid(p) {
+  if (!DL_NOMARK_WAIT || p.targetId !== DL_NOMARK_WAIT.id) return;
+  const w = DL_NOMARK_WAIT; DL_NOMARK_WAIT = null;
+  setTimeout(() => eajiDownloadOriginal(w.id, w.title, w.ext, false), 300);
+}
+async function eajiDownloadMarked(id, src, title, ext) {
   if (EAJI_DL_BUSY) return showToast(i18nT('Un téléchargement est déjà en préparation…'));
   EAJI_DL_BUSY = true;
   try {
@@ -13573,18 +13664,24 @@ async function eajiDownload(id, src, title, ext) {
       await new Promise((r) => setTimeout(r, 5000));
     }
     if (!d || d.preparing || !d.url) return showToast(i18nT('La préparation prend du temps. Réessaie dans quelques minutes.'));
+    await eajiSaveFile(d, title, ext);
+  } catch (e) { showToast(e.message); }
+  finally { EAJI_DL_BUSY = false; }
+}
+async function eajiSaveFile(d, title, ext) {
+  {
     try {
       const r = await fetch(d.url); if (!r.ok) throw new Error('http');
       const u = URL.createObjectURL(await r.blob());
       // Nom sans accents ni écritures spéciales : certains téléphones refusent sinon le nom (fichier « download »).
       const ascii = String(d.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '').replace(/\s+/g, ' ').trim();
-      const a = document.createElement('a'); a.href = u; a.download = ascii.length > 12 ? ascii : `Eaji.${ext || 'mp4'}`;
+      const a = document.createElement('a'); a.href = u;
+      a.download = ascii.replace(/\.[a-z0-9]{1,5}$/i, '').trim().length >= 2 ? ascii : `${d.original ? 'fichier' : 'Eaji'}.${ext || 'mp4'}`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 60000);
     } catch (e) { window.open(d.url, '_blank', 'noopener'); } // le serveur l'envoie déjà « à enregistrer » sous son nom
-    showToast(i18nT('✅ Téléchargé avec le nom Eaji'));
-  } catch (e) { showToast(e.message); }
-  finally { EAJI_DL_BUSY = false; }
+    showToast(i18nT(d.original ? '✅ Téléchargé sans la marque' : '✅ Téléchargé avec le nom Eaji'));
+  }
 }
 function dvExt(src) { return ((String(src || '').split('?')[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1] || '').toLowerCase(); }
 function dvFullscreen(el) {
@@ -14804,9 +14901,14 @@ async function loadAnnouncementCard(force) {
   try { a = (await apiCall('/api/announcements/current')).announcement; } catch (e) { return; }
   document.querySelectorAll('.annonce-card').forEach((el) => {
     if (!a || annSeen() === a.id) { el.style.display = 'none'; return; }
+    if (el.dataset.ann === a.id && el.style.display === 'block') return; // déjà affichée : ne pas couper une vidéo en cours
+    el.dataset.ann = a.id;
     const when = new Date(a.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
     el.innerHTML = `<div class="ann-head">📢 ${escapeHtml(i18nT('Annonce Eaji'))}</div>`
-      + (a.title ? `<b>${escapeHtml(a.title)}</b>` : '') + `<p>${escapeHtml(a.text)}</p><small>${escapeHtml(i18nT('Équipe Eaji'))} · ${when}</small>`
+      + (a.title ? `<b>${escapeHtml(a.title)}</b>` : '') + `<p>${escapeHtml(a.text)}</p>`
+      + (a.mediaUrl ? (a.media_type === 'image' ? `<img class="ann-media" src="${escapeHtml(a.mediaUrl)}" alt="" oncontextmenu="return false">`
+        : `<video class="ann-media" src="${escapeHtml(a.mediaUrl)}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`) : '')
+      + `<small>${escapeHtml(i18nT('Équipe Eaji'))} · ${when}</small>`
       + (CREATOR_TOKEN ? `<button class="mini-btn ann-open" onclick="goToMessages()">${escapeHtml(i18nT('Ouvrir dans Messages'))}</button>` : '')
       + `<button class="ann-x" aria-label="${escapeHtml(i18nT('Fermer'))}" onclick="annClose('${escapeHtml(a.id)}')">✕</button>`;
     el.style.display = 'block';
