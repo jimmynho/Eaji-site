@@ -133,6 +133,13 @@ h1,h2,h3,.num{font-family:'Sora',sans-serif;}
 .field{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
   color:var(--text);font-size:14px;font-family:'Inter',sans-serif;margin-bottom:14px;}
 .field:focus{outline:none;border-color:var(--teal);}
+/* Œil : voir ou cacher le mot de passe pendant qu'on l'écrit */
+.pwd-wrap{position:relative;display:block;}
+.pwd-wrap > .field{padding-right:50px;}
+.pwd-eye{position:absolute;right:4px;top:0;width:44px;height:44px;border:none;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+.pwd-eye svg{width:22px;height:22px;}
+.pwd-eye .off{display:none;} .pwd-eye.on .off{display:block;} .pwd-eye.on .see{display:none;} .pwd-eye.on{color:#2563EB;}
+.pwd-wrap > input[style*="display:none"] ~ .pwd-eye,.pwd-wrap > input[style*="display: none"] ~ .pwd-eye{display:none;}
 select.field{appearance:none;}
 .secondary-btn{width:100%;padding:12px;border:1.5px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font-weight:700;font-size:15px;cursor:pointer;margin-top:6px;}
 .primary-btn{width:100%;padding:13px;border:none;border-radius:12px;background:var(--gold);color:#1A1206;
@@ -218,8 +225,9 @@ select.field{appearance:none;}
 .pub-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 8px 14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;min-width:0;}
 .pub-tile .pub-ic{font-size:52px;line-height:1.1;}
 .pub-tile b{font-size:14px;text-align:center;}
-.pub-tile small{margin-top:4px;padding:4px 14px;border-radius:20px;background:var(--gold);color:#1B1E29;font-size:12px;font-weight:700;}
+.pub-tile small{margin-top:4px;padding:4px 14px;border-radius:20px;background:#2563EB;color:#fff;font-size:12px;font-weight:700;transition:background .15s,color .15s;}
 .pub-tile:active{transform:scale(.97);}
+.pub-tile:active small{background:var(--gold);color:#1B1E29;}
 .pub-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--gold);}
 .pub-head-ic{font-size:34px;line-height:1;}
 .pub-head b{flex:1;font-size:16px;color:var(--text);}
@@ -348,7 +356,7 @@ select.field{appearance:none;}
 .dm-dl{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:inherit;text-decoration:underline;}
 .dm-presence{font-size:12px;color:var(--muted);margin:-8px 0 8px;min-height:15px;}
 .online-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ECC71;vertical-align:middle;margin-right:3px;}
-.conv-online{position:absolute;left:30px;top:30px;width:11px;height:11px;border-radius:50%;background:#2ECC71;border:2px solid var(--surface);}
+.conv-online{position:absolute;left:30px;top:calc(50% - 1px);width:11px;height:11px;border-radius:50%;background:#2ECC71;border:2px solid var(--surface);}
 .home-alert{display:none;align-items:center;gap:10px;background:var(--gold);color:#1A1206;border-radius:14px;padding:12px 14px;margin:10px 0 12px;font-weight:700;cursor:pointer;}
 .home-alert small{display:block;font-weight:600;opacity:.8;}
 .annonce-card{display:none;position:relative;background:var(--surface);border:2px solid var(--gold);border-radius:16px;padding:12px 40px 12px 14px;margin:10px 0 12px;box-shadow:0 4px 14px rgba(0,0,0,.08);}
@@ -532,9 +540,10 @@ a.primary-btn.adv-wa{display:block;text-align:center;text-decoration:none;backgr
 .ed-overlay.studio .ed-side{top:calc(64px + env(safe-area-inset-top,0px));bottom:calc(30vh + 60px);z-index:4;}
 /* Découvrir : publications bord à bord, vidéos et photos sur toute la largeur (sans jaune ni cadre autour) */
 #s-decouvrir #feed-list .feed-card{margin:0 -20px;border-radius:0;border-left:0;border-right:0;border-top:0;border-bottom:6px solid #0b0b10;}
-/* La vidéo est montrée en entier : pleine largeur si elle est horizontale, ajustée à la hauteur de l'écran si elle est verticale */
-/* La vidéo elle-même remplit tout le cadre, bord à bord, et reste entière de la tête aux pieds (sa hauteur suit sa forme) */
-#s-decouvrir #feed-list .fv-wrap{width:calc(100% + 32px);max-width:none;margin:8px -16px;border-radius:0;max-height:none;background:var(--diamond,#dbe9f7);}
+/* La vidéo est montrée en entier, avec un peu de place autour : largeur de la carte si elle est horizontale ;
+   si elle est verticale, sa hauteur s'arrête avant la barre du haut et celle du bas (on voit aussi le nom et les boutons) */
+#s-decouvrir #feed-list .fv-wrap{--vh:calc(100vh - 240px);width:min(100%, calc(var(--vh) * var(--ar)));margin:8px auto;border-radius:14px;max-height:none;background:var(--diamond,#dbe9f7);}
+@supports (height:100dvh){#s-decouvrir #feed-list .fv-wrap{--vh:calc(100dvh - 240px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));}}
 #s-decouvrir #feed-list .fv-wrap video{object-fit:contain;}
 #s-decouvrir #feed-list .ph-wrap{margin:8px -16px;border-radius:0;}
 #s-decouvrir #feed-list .ph-wrap img{border-radius:0;}
@@ -662,7 +671,7 @@ html,body{background:#E4AE3A linear-gradient(165deg,#F9DD82 0%,#EDBB4A 42%,#D29A
 .topbar .brand span{color:#8A3F00;}
 .topbar .logout-top{color:var(--on-gold);border-color:rgba(43,29,3,.45);background:rgba(255,255,255,.2);}
 /* En-tête : grand logo « Eaji » aux couleurs qui changent, cloche, recherche (Découvrir), profil, menu */
-.app > .topbar{padding:calc(14px + env(safe-area-inset-top,0px)) 12px 14px;gap:9px;margin:0 0 6px;border-radius:0 0 22px 22px;position:relative;overflow:hidden;border-top:none;
+.app > .topbar{padding:14px 12px 14px;gap:9px;margin:0 0 6px;border-radius:0 0 22px 22px;position:relative;overflow:hidden;border-top:none;
   /* Cadre « diamant » : bord irisé qui scintille doucement, fond clair et brillant */
   border:1.5px solid transparent;
   background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(226,246,255,.48) 38%,rgba(243,234,255,.48) 68%,rgba(255,255,255,.62)) padding-box,
@@ -739,12 +748,26 @@ body.on-decouvrir.search-open .top-search-x{display:block;}
   display:flex;align-items:center;justify-content:center;cursor:pointer;margin-right:8px;font-size:16px;}
 .bell-count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:#E8304F;color:#fff;
   font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 4px;}
-.notif-panel{display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:456px;max-height:70vh;
+.notif-panel{display:none;position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:456px;max-height:70vh;
   overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 14px;z-index:50;box-shadow:0 18px 40px rgba(0,0,0,.35);}
 .notif-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;}
 .notif-item:last-child{border-bottom:none;}
 .notif-item .sub{color:var(--muted);font-size:11px;margin-top:2px;}
 .notif-item.unread{font-weight:600;}
+/* Réponse directe depuis une notification */
+.notif-who{color:#2563EB;cursor:pointer;}
+.notif-rep{border:none;background:none;color:#2563EB;font-weight:700;font-size:12px;cursor:pointer;padding:4px 0 2px;font-family:inherit;}
+.notif-box{margin-top:8px;padding:10px;border-radius:14px;background:rgba(37,99,235,.08);font-weight:400;cursor:default;}
+.notif-box-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;}
+.notif-box-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.notif-msgs{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;max-height:26vh;overflow-y:auto;}
+.notif-msgs div{align-self:flex-start;max-width:88%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12.5px;overflow-wrap:anywhere;white-space:pre-wrap;}
+.notif-msgs div.mine{align-self:flex-end;background:#DCEAFE;color:#12305f;}
+.notif-msgs small{display:block;color:var(--muted);font-size:10px;}
+.notif-line{display:flex;gap:6px;align-items:flex-end;}
+.notif-line textarea{flex:1;margin:0;min-height:40px;max-height:110px;resize:none;}
+.notif-line button{flex:none;width:42px;height:40px;border:none;border-radius:12px;background:#2563EB;color:#fff;font-size:17px;cursor:pointer;}
+.notif-line button:disabled{opacity:.5;}
 .notif-item.unread::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:middle;}
 .terms-row{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);margin:0 0 14px;}
 /* Inscription en 3 étapes */
@@ -775,6 +798,8 @@ body.on-decouvrir.search-open .top-search-x{display:block;}
 .conv-row{flex-direction:row !important;align-items:center;gap:10px;cursor:pointer;}
 .conv-row .grow{display:flex;flex-direction:column;gap:2px;min-width:0;}
 .conv-row .grow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* Date et heure de chaque message et de chaque appel */
+.conv-when{display:block;font-size:11px;font-weight:500;color:var(--muted);}
 .dm-bubble{position:relative;padding-right:30px;}
 .dm-sender{font-size:11px;font-weight:700;color:var(--teal);margin-bottom:2px;}
 .dm-fwd{position:absolute;top:4px;right:4px;background:none;border:none;color:inherit;opacity:.55;cursor:pointer;font-size:14px;}
@@ -789,6 +814,22 @@ body.on-decouvrir.search-open .top-search-x{display:block;}
 .gcall-people{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px;}
 .gcall-p{background:var(--surface2);border-radius:99px;padding:8px 14px;font-size:13px;}
 .gcall button{border:none;border-radius:99px;padding:13px 20px;font-weight:700;cursor:pointer;}
+.gcall-p.wait{opacity:.7;}
+#gcall-timer{font-family:'Sora',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;min-height:28px;}
+.call-overlay .call-min,.gcall .call-min{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top,0px));border:1px solid var(--line);border-radius:99px;background:var(--surface2);color:var(--text);font-size:14px;font-weight:700;padding:9px 16px;cursor:pointer;}
+#call-add{background:var(--surface2);color:var(--text);}
+.call-mini{flex:0 0 auto;align-items:center;gap:10px;margin:6px 10px;padding:7px 7px 7px 14px;border-radius:14px;background:#1E8E3E;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.25);cursor:pointer;}
+.call-mini .cm-ic{font-size:18px;}
+.call-mini .cm-tx{flex:1;min-width:0;}
+.call-mini b,.call-mini small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.call-mini b{font-size:14px;}
+.call-mini small{font-size:12px;opacity:.92;}
+.call-mini button{border:0;border-radius:99px;background:#fff;color:#C5221F;font-weight:700;font-size:13px;padding:9px 14px;cursor:pointer;}
+.call2{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:96;max-width:460px;margin:0 auto;padding:14px;border-radius:18px;background:#1B1E29;border:1px solid var(--gold);color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.5);text-align:center;font-size:15px;}
+.call2-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;}
+.call2-acts button{border:0;border-radius:99px;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#1E8E3E;color:#fff;}
+.call2-acts .alt{background:var(--gold);color:#1A1206;}
+.call2-acts .no{background:var(--coral);color:#fff;}
 .fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px;}
 .fp-item{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;cursor:pointer;}
 .fp-item span{overflow:hidden;text-overflow:ellipsis;max-width:84px;white-space:nowrap;}
@@ -1147,15 +1188,39 @@ textarea.grow-ta{resize:none;overflow-y:auto;line-height:1.45;min-height:46px;fo
 .lock-card .lock-ic{font-size:40px;margin-bottom:6px;}
 .lock-card .primary-btn{margin-top:12px;}
 #s-paiements.locked > *:not(#wallet-lock){display:none !important;}
-.pin-card{max-width:360px;margin:0 auto;}
-.pin-lock{text-align:center;font-size:34px;}
-.pin-dots{display:flex;justify-content:center;gap:14px;margin:8px 0;}
-.pin-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);display:inline-block;}
+.pin-sheet{z-index:95;}
+.pin-sheet .pin-card{max-width:440px;margin:0 auto;text-align:center;background:#1E1710!important;border:1px solid #3B2D18!important;border-bottom:0!important;border-radius:28px 28px 0 0;box-shadow:none;color:#fff;padding:26px 20px calc(20px + env(safe-area-inset-bottom,0px));}
+.pin-title{font-size:18px;font-weight:700;color:#fff;}
+.pin-sub{font-size:13px;line-height:1.4;color:#CDBFA8;margin:6px 0 0;}
+.pin-dots{display:flex;justify-content:center;gap:18px;margin:20px 0 14px;}
+.pin-dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);display:inline-block;}
 .pin-dots i.on{background:var(--gold);}
-.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.pin-pad button{font-size:24px;font-weight:700;padding:14px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer;}
+.pin-finger{display:none;margin:0 auto;width:62px;height:62px;padding:8px;border:0;border-radius:50%;background:transparent;color:var(--gold);cursor:pointer;}
+.pin-finger svg{width:46px;height:46px;display:block;}
+.pin-finger:active{background:rgba(232,163,61,.18);}
+.pin-sheet .form-error{display:block;color:#FF9C8C;text-align:center;min-height:18px;margin:6px 0 10px;}
+.pin-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:330px;margin:0 auto;}
+.pin-sheet button{font-family:inherit;}
+.pin-pad button{aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);background:transparent;color:#fff;font-size:22px;font-weight:700;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 .pin-pad button:active{background:var(--gold);color:#1A1206;}
-.pin-pad .pin-soft{font-size:15px;color:var(--muted);}
+.pin-pad .pin-del svg{width:26px;height:26px;}
+.pin-pad .pin-ok{background:var(--gold);color:#1A1206;opacity:.45;}
+.pin-pad .pin-ok.on{opacity:1;}
+.pin-quit{display:block;width:62%;max-width:210px;margin:20px auto 0;padding:11px 0;border-radius:10px;border:1px solid #8D7C63;background:transparent;color:#fff;font-size:15px;font-weight:700;cursor:pointer;}
+.pin-forgot{display:none;margin:12px auto 0;padding:6px 10px;border:0;background:none;color:var(--gold);font-size:14px;text-decoration:underline;cursor:pointer;}
+/* Empreinte du téléphone : comptes à rouvrir (écran de connexion) et proposition */
+.bio-login{margin:0 0 16px;}
+.bio-acc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1.5px solid var(--gold);background:rgba(232,163,61,.12);margin:0 0 10px;}
+.bio-acc .bio-go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;}
+.bio-acc .bio-ph{width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--surface2) center/cover;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.bio-acc .bio-tx{flex:1;min-width:0;}
+.bio-acc .bio-tx b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere;}
+.bio-acc .bio-tx small{display:block;opacity:.8;font-size:12px;line-height:1.3;}
+.bio-acc .bio-ic{width:34px;height:34px;flex-shrink:0;color:#B45309;}
+.bio-acc .bio-x{border:0;background:none;font-size:18px;line-height:1;padding:8px;color:inherit;opacity:.65;cursor:pointer;}
+.bio-or{text-align:center;font-size:12px;opacity:.75;margin:2px 0 0;}
+#bio-sheet{z-index:85;}
+#bio-sheet .bio-big{width:74px;height:74px;margin:4px auto 10px;color:#B45309;display:block;}
 #call-timer{font-family:'Sora',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;margin-top:6px;min-height:28px;}
 /* Hors connexion */
 .offline-bar{position:fixed;left:0;right:0;top:0;z-index:9000;background:#3A2A08;color:#FFE3A8;font-size:13px;line-height:1.35;padding:8px 14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.35);}
@@ -1196,6 +1261,9 @@ textarea.grow-ta.tp-live.tp-panel{text-shadow:0 1px 3px rgba(0,0,0,.85);color:#f
 .more-btn{color:#B45309;}
 /* Boutons noirs / brun foncé → jaune (texte foncé) ; boutons « choisi » → jaune */
 .screen > .primary-btn,.screen > div > .primary-btn,.btn-on-gold,.pub-go{background:linear-gradient(135deg,#F7C766,#F0A63C)!important;color:#2B1D03!important;border-color:#D9902A!important;box-shadow:0 3px 10px rgba(180,110,10,.25);}
+/* Bouton « Publier » : bleu ; il devient couleur or quand on appuie, et le reste pendant la publication */
+.pub-go,#up-btn,#imp-btn{background:#2563EB!important;color:#fff!important;border-color:#1D4ED8!important;box-shadow:0 3px 10px rgba(37,99,235,.3);transition:background .15s,color .15s;}
+.pub-go:active,.pub-go:disabled,#up-btn:active,#up-btn:disabled,#imp-btn:active,#imp-btn:disabled{background:linear-gradient(135deg,#F7C766,#F0A63C)!important;color:#2B1D03!important;border-color:#D9902A!important;box-shadow:0 3px 10px rgba(180,110,10,.25);opacity:1;}
 .scope-btn.sel{background:linear-gradient(135deg,#F7C766,#F0A63C);color:#2B1D03;border-color:#D9902A;}
 .trend-chip{background:var(--diamond) padding-box,var(--diamond-edge) border-box;border:1.5px solid transparent;}
 /* Recherche de l'en-tête : claire */
@@ -1328,7 +1396,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2026.10.18f`, `i18n/${I18N.lang}.js?v=2026.10.18f`];
+  const tries = [`lang-${I18N.lang}.js?v=2026.12.24a`, `i18n/${I18N.lang}.js?v=2026.12.24a`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -1552,6 +1620,8 @@ window.eajiLoader = (function () {
     <p class="onboarding-sub">Avec ton email ou ton num&eacute;ro de t&eacute;l&eacute;phone.</p>
 
     <div id="login-step-credentials">
+      <!-- Comptes déjà ouverts sur ce téléphone : un doigt suffit -->
+      <div class="bio-login" id="bio-login" style="display:none;"></div>
       <label class="field-label">Email ou num&eacute;ro de t&eacute;l&eacute;phone</label>
       <input class="field" id="login-email" type="text" autocomplete="username" autocapitalize="off" placeholder="toi@exemple.com ou 0812 345 678" />
       <label class="field-label">Mot de passe</label>
@@ -1651,6 +1721,11 @@ window.eajiLoader = (function () {
 </div>
 
 <div class="app" id="app-shell" style="display:none;">
+  <!-- Appel réduit : on parle en utilisant Eaji ; toucher pour revenir à l'appel -->
+  <div class="call-mini" id="call-mini" style="display:none;" onclick="callShow()" role="button" tabindex="0" aria-label="Revenir à l'appel">
+    <span class="cm-ic">📞</span><span class="cm-tx"><b id="call-mini-name" translate="no"></b><small id="call-mini-st"></small></span>
+    <button type="button" onclick="event.stopPropagation();callHangAny()">Raccrocher</button>
+  </div>
   <div class="topbar">
     <div class="brand-wrap"><div class="brand brand-anim" id="brand-anim" translate="no"><span>E</span><span>a</span><span>j</span><span>i</span></div>
       <div class="fete-badge" id="fete-badge"></div></div>
@@ -1834,6 +1909,7 @@ window.eajiLoader = (function () {
         <p class="feed-type" style="margin:-6px 0 6px;font-size:11px;">Tu pourras aussi les générer automatiquement plus tard, depuis le lecteur.</p>
       </div>
       <div id="up-file-wrap">
+      <label class="feed-type" style="display:flex;gap:8px;align-items:center;margin:6px 0 8px;"><input type="checkbox" id="up-allow-dl" checked> <span>⬇️ Autoriser le téléchargement par les autres</span></label>
       <div id="up-pick-wrap">
       <label class="field-label" for="up-file" style="margin-top:10px;">Fichier</label>
       <input class="field" id="up-file" type="file" onchange="pubFilePicked()">
@@ -2174,6 +2250,7 @@ window.eajiLoader = (function () {
             </div>
             <p class="feed-type" id="contacts-status" style="margin:6px 0;"></p>
             <label class="grp-lock-toggle"><input type="checkbox" id="grp-lock-toggle" onchange="toggleGroupsLock(this)"> 🔒 Protéger mes groupes avec mon code secret</label>
+            <label class="grp-lock-toggle"><input type="checkbox" id="grp-notif-toggle" onchange="toggleGroupsNotif(this)"> 🔔 Montrer le nom et le message de mes contacts dans les notifications, pour leur répondre directement</label>
             <div class="section-title" style="margin-top:12px;">Mes groupes</div>
             <div id="grp-list"><p class="feed-empty">Aucun groupe. Touche « 👥 Nouveau groupe ».</p></div>
             <div class="section-title" style="margin-top:12px;">📞 Appels avec mes contacts</div>
@@ -2281,11 +2358,8 @@ window.eajiLoader = (function () {
           <span class="dial" id="phone-dial">+243</span>
           <input class="field" id="new-phone" inputmode="tel" placeholder="Nouveau num&eacute;ro" />
         </div>
-        <button class="mini-btn" onclick="requestPhoneChange()">Recevoir un code</button>
-        <div id="phone-code-step" style="display:none;margin-top:12px;">
-          <input class="field" id="phone-code" placeholder="Code re&ccedil;u" />
-          <button class="mini-btn" onclick="confirmPhoneChange()">Confirmer le nouveau num&eacute;ro</button>
-        </div>
+        <input class="field" id="phone-pwd" type="password" autocomplete="current-password" placeholder="Ton mot de passe (confirmation)" />
+        <button class="mini-btn" id="phone-change-btn" onclick="changePhone()">Changer mon num&eacute;ro</button>
         <p class="feed-type" id="phone-status" style="margin-top:10px;"></p>
       </div>
 
@@ -2298,6 +2372,16 @@ window.eajiLoader = (function () {
           <input type="checkbox" id="pref-findable" checked onchange="saveFindable(this.checked)"> Les personnes qui ont mon numéro dans leurs contacts peuvent me trouver sur Eaji
         </label>
         <p class="feed-type" style="margin-top:8px;">Ton profil et tes publications publiques sont visibles par tout le monde, abonn&eacute; ou non, pour qu'on puisse s'abonner. Ton solde reste toujours priv&eacute;.</p>
+      </div>
+
+      <div class="settings-block" id="megas-block">
+        <div class="section-title">📶 Économie de mégas</div>
+        <p class="feed-type" style="margin:-6px 0 10px;">Les vidéos sont plus légères : elles consomment beaucoup moins de mégas et s'arrêtent moins quand le réseau est faible.</p>
+        <select class="field" id="megas-pref" onchange="saveMegas(this.value)">
+          <option value="auto">Automatique (données mobiles et réseau faible)</option>
+          <option value="toujours">Toujours</option>
+          <option value="jamais">Jamais (meilleure qualité)</option>
+        </select>
       </div>
 
       <div class="settings-block">
@@ -2336,6 +2420,12 @@ window.eajiLoader = (function () {
           <button class="mini-btn" id="pin-set-btn" onclick="changePin()">Créer mon code secret</button>
           <button class="mini-btn" onclick="forgotPin()">J'ai oublié mon code</button>
         </div>
+      </div>
+
+      <div class="settings-block" id="bio-block" style="display:none;">
+        <div class="section-title">👆 Empreinte de cet appareil</div>
+        <p class="feed-type" id="bio-state" style="margin:-6px 0 10px;"></p>
+        <button class="mini-btn" id="bio-btn" onclick="bioToggle()">Activer l'empreinte</button>
       </div>
 
       <div class="settings-block" id="sessions-block">
@@ -2415,7 +2505,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.05d';
+const APP_VERSION = '2026.12.24a';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -2965,8 +3055,27 @@ function openPinSheet(mode, what, resolve) {
   document.getElementById('pin-pass').style.display = mode === 'reset' ? 'block' : 'none';
   document.getElementById('pin-forgot').style.display = mode === 'verify' || mode === 'change' ? 'block' : 'none';
   document.getElementById('pin-error').textContent = '';
+  renderPinPad();
   renderPinSheet();
   document.getElementById('pin-sheet').style.display = 'flex';
+  // Empreinte : l'icône n'apparaît que si le téléphone a une empreinte ; déjà activée, elle est demandée tout de suite.
+  const u = PIN_UI, finger = document.getElementById('pin-finger');
+  finger.style.display = 'none';
+  if (mode === 'verify') bioReady().then((ok) => {
+    if (!ok || PIN_UI !== u) return;
+    finger.innerHTML = BIO_SVG; finger.style.display = 'block';
+    const e = bioMine();
+    if (e && e.forPin && !u.digits) pinFinger(false);
+  });
+}
+// Les chiffres changent de place à chaque ouverture : quelqu'un qui regarde de loin ne peut pas deviner le code au mouvement du doigt.
+function renderPinPad() {
+  const d = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], r = new Uint32Array(10);
+  try { crypto.getRandomValues(r); } catch (e) { r.forEach((x, i) => { r[i] = Math.random() * 4294967295; }); }
+  for (let i = 9; i > 0; i--) { const j = r[i] % (i + 1); [d[i], d[j]] = [d[j], d[i]]; }
+  document.getElementById('pin-pad').innerHTML = d.map((n) => `<button type="button" onclick="pinKey(${n})">${n}</button>`).join('')
+    + `<button type="button" class="pin-del" onclick="pinBack()" aria-label="${escapeHtml(i18nT('Effacer'))}"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8.2 5h11.3A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500H8.200a1.500 1.500 0 0 1-1.200-.600L2.300 12.600a1 1 0 0 1 0-1.200L7 5.600A1.500 1.500 0 0 1 8.200 5zm2.500 4.100a.800.800 0 0 0 0 1.100l1.800 1.800-1.800 1.800a.800.800 0 1 0 1.100 1.100l1.800-1.800 1.800 1.800a.800.800 0 1 0 1.100-1.100L14.700 12l1.800-1.800a.800.800 0 1 0-1.100-1.100l-1.800 1.800-1.800-1.800a.800.800 0 0 0-1.100 0z"/></svg></button>`
+    + '<button type="button" class="pin-ok" id="pin-ok" onclick="pinOk()">OK</button>';
 }
 function renderPinSheet() {
   const u = PIN_UI; if (!u) return;
@@ -2974,6 +3083,7 @@ function renderPinSheet() {
   document.getElementById('pin-title').textContent = i18nT(t[0]);
   document.getElementById('pin-sub').textContent = i18nT(t[1]);
   document.querySelectorAll('#pin-dots i').forEach((d, i) => d.classList.toggle('on', i < u.digits.length));
+  const ok = document.getElementById('pin-ok'); if (ok) ok.classList.toggle('on', u.digits.length === 5);
 }
 // 11111, 12345, 54321… : refusés tout de suite (le serveur vérifie aussi).
 function pinWeak(p) {
@@ -2986,7 +3096,12 @@ function pinKey(n) {
   if (u.mode === 'reset' && !document.getElementById('pin-pass').value) { document.getElementById('pin-error').textContent = i18nT('Écris d\'abord le mot de passe de ton compte.'); return; }
   u.digits += String(n); document.getElementById('pin-error').textContent = '';
   renderPinSheet();
-  if (u.digits.length === 5) setTimeout(pinDone, 150);
+}
+// « OK » valide : on a le temps de voir et d'effacer une erreur avant d'envoyer le code.
+function pinOk() {
+  const u = PIN_UI; if (!u || u.busy) return;
+  if (u.digits.length < 5) { document.getElementById('pin-error').textContent = i18nT('Ton code secret a 5 chiffres.'); return; }
+  pinDone();
 }
 function pinBack() { const u = PIN_UI; if (!u || u.busy) return; u.digits = u.digits.slice(0, -1); renderPinSheet(); }
 function pinClose(ok) {
@@ -3012,12 +3127,227 @@ async function pinDone() {
     u.busy = false;
     setPinToken(d.token, d.minutes);
     if (u.mode !== 'verify') showToast(i18nT('🔐 Code secret enregistré. Ne le donne à personne.'));
-    pinClose(true);
+    if (PIN_UI === u) pinClose(true);
+    bioAfterPin(u.wantBio);
   } catch (e) {
     u.busy = false;
     pinFail(e.message, u.mode === 'change' && e.code === 'pin_ancien' ? 'old' : (u.mode === 'verify' ? 'pin' : 'new'));
   }
 }
+// Ouvrir avec l'empreinte à la place du code.
+async function pinFinger(byTap) {
+  const u = PIN_UI; if (!u || u.busy) return;
+  const err = document.getElementById('pin-error'), e = bioMine();
+  if (!e || !e.forPin) { u.wantBio = true; err.textContent = i18nT('Entre une fois ton code secret : ensuite ton empreinte suffira.'); return; }
+  u.busy = true; err.textContent = '';
+  try {
+    const d = await apiCall('/api/pin/device-key', { method: 'POST', body: await bioSign(e, 'code') });
+    u.busy = false;
+    setPinToken(d.token, d.minutes);
+    if (PIN_UI === u) pinClose(true);
+  } catch (x) {
+    u.busy = false;
+    if (x.code === 'pin_requis') { bioPut({ ...e, forPin: false }); u.wantBio = true; }
+    if (PIN_UI === u && x.code !== 'annule') err.textContent = x.message;
+  }
+}
+// ==== Empreinte du téléphone : se connecter, ouvrir le portefeuille et les groupes ====
+// L'empreinte ne quitte jamais l'appareil : l'appli reçoit seulement une réponse signée par lui, que le serveur vérifie.
+// La liste des comptes ouverts avec l'empreinte reste sur l'appareil après la déconnexion (nom et petite photo, aucun mot de passe).
+const BIO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6.200 5.300A9.300 9.300 0 0 1 12 3.300c2.200 0 4.200.700 5.800 2"/><path d="M3.700 10.400C4.900 7.600 8.200 5.700 12 5.700s7.100 1.900 8.300 4.700"/><path d="M8.300 20.300c-1.900-1.900-2.900-4.300-2.900-7 0-3 2.900-5.200 6.600-5.200s6.600 2.200 6.600 5.200c0 1.500-1.200 2.700-2.700 2.700s-2.700-1.200-2.700-2.700a1.200 1.200 0 0 0-2.400 0c0 4 2.600 6.700 6 7.500"/><path d="M12.300 21c-2.400-1.800-3.900-4.500-3.900-7.700 0-1.800 1.600-3 3.600-3s3.600 1.200 3.600 3"/></svg>';
+const BIO_KEY = 'eaji_empreintes', BIO_NO = 'eaji_empreinte_non', BIO_WAIT = new Map();
+let BIO_BUSY = false;
+const bioRead = (k) => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const bioWrite = (k, list) => { try { localStorage.setItem(k, JSON.stringify(list.slice(0, 6))); } catch (e) { /* mémoire pleine : le mot de passe marche toujours */ } };
+const bioMine = () => (CREATOR_TOKEN && bioRead(BIO_KEY).find((x) => x.creatorId === CREATOR_ID)) || null;
+const bioNative = () => Boolean(window.EajiNative && typeof window.EajiNative.bioState === 'function');
+const bioBytes = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const bioRp = () => (/(^|\.)eaji\.org$/.test(location.hostname) ? 'eaji.org' : location.hostname);
+function bioPut(e) { bioWrite(BIO_KEY, [e, ...bioRead(BIO_KEY).filter((x) => x.creatorId !== e.creatorId)]); updateBioBlock(); }
+function bioDrop(e) {
+  bioWrite(BIO_KEY, bioRead(BIO_KEY).filter((x) => x.keyId !== e.keyId));
+  if (e.alias && bioNative()) { try { window.EajiNative.bioDelete(e.alias); } catch (x) { /* clé déjà effacée */ } }
+  updateBioBlock(); renderBioLogin();
+}
+// L'appareil a-t-il déjà une empreinte (ou un visage) qui le déverrouille ?
+async function bioReady() {
+  try {
+    if (bioNative()) return window.EajiNative.bioState() === 'ok';
+    if (window.EajiNative || !window.isSecureContext || !window.PublicKeyCredential || !AuthenticatorAttestationResponse.prototype.getPublicKey) return false;
+    return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+  } catch (e) { return false; }
+}
+function bioError(code) {
+  const e = new Error(i18nT(code === 'bloque' ? "Trop d'essais avec l'empreinte. Utilise ton code ou ton mot de passe."
+    : code === 'perdue' ? "Les empreintes de cet appareil ont changé. Par sécurité, connecte-toi avec ton mot de passe, puis réactive l'empreinte."
+    : "L'empreinte n'a pas marché. Réessaie, ou utilise ton code ou ton mot de passe."));
+  e.code = code || 'erreur'; return e;
+}
+// Application Android : le téléphone affiche sa propre fenêtre d'empreinte, puis répond par l'événement « eaji-bio ».
+function bioCall(fn, ...args) {
+  return new Promise((resolve, reject) => {
+    const id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const end = (d) => { clearTimeout(t); BIO_WAIT.delete(id); if (d.ok) resolve(d); else reject(bioError(d.code)); };
+    const t = setTimeout(() => end({ code: 'annule' }), 120000);
+    BIO_WAIT.set(id, end);
+    try { window.EajiNative[fn](id, ...args); } catch (e) { end({ code: 'erreur' }); }
+  });
+}
+window.addEventListener('eaji-bio', (ev) => { const f = BIO_WAIT.get(ev.detail && ev.detail.id); if (f) f(ev.detail); });
+const bioCancelled = () => { throw bioError('annule'); };
+// Active l'empreinte de cet appareil pour le compte ouvert.
+async function bioEnroll(password) {
+  const s = await apiCall('/api/device-key/start', { method: 'POST', body: {} });
+  if (s.confirm && !password) { const e = new Error(i18nT("Écris ton mot de passe pour activer l'empreinte.")); e.code = 'confirme'; throw e; }
+  let body, entry;
+  if (bioNative()) {
+    const r = await bioCall('bioCreate', `eaji|activer|${s.challenge}`, 'Eaji', i18nT("Touche le capteur pour activer l'empreinte"), i18nT('Annuler'));
+    body = { kind: 'android', publicKey: r.publicKey, signature: r.signature }; entry = { kind: 'android', alias: r.alias };
+  } else {
+    const c = await navigator.credentials.create({ publicKey: {
+      challenge: b64uToBytes(s.challenge), rp: { id: bioRp(), name: 'Eaji' },
+      user: { id: new TextEncoder().encode(CREATOR_ID), name: s.name, displayName: s.name },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, attestation: 'none', timeout: 60000,
+    } }).catch(bioCancelled);
+    const credentialId = bioBytes(c.rawId);
+    body = { kind: 'web', publicKey: bioBytes(c.response.getPublicKey()), credentialId, clientData: bioBytes(c.response.clientDataJSON), authData: bioBytes(c.response.getAuthenticatorData()) };
+    entry = { kind: 'web', credentialId };
+  }
+  let d;
+  try { d = await apiCall('/api/device-key/register', { method: 'POST', body: { ...body, challengeId: s.challengeId, ...(password ? { password } : {}) } }); }
+  catch (e) { if (entry.alias) { try { window.EajiNative.bioDelete(entry.alias); } catch (x) { /* rien à effacer */ } } throw e; }
+  const old = bioMine(); if (old) bioDrop(old);
+  bioPut({ ...entry, keyId: d.keyId, creatorId: CREATOR_ID, name: d.name || '', forPin: Boolean(d.forPin), photo: await bioPhoto() });
+}
+// Petite photo du compte, pour la reconnaître sur l'écran de connexion (gardée sur l'appareil).
+function bioPhoto() {
+  return new Promise((resolve) => {
+    if (!MY_PHOTO_URL) return resolve('');
+    const im = new Image(), t = setTimeout(() => resolve(''), 5000);
+    im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      clearTimeout(t);
+      try {
+        const c = document.createElement('canvas'), n = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = 88;
+        c.getContext('2d').drawImage(im, (im.naturalWidth - n) / 2, (im.naturalHeight - n) / 2, n, n, 0, 0, 88, 88);
+        resolve(c.toDataURL('image/jpeg', .7));
+      } catch (e) { resolve(''); }
+    };
+    im.onerror = () => { clearTimeout(t); resolve(''); };
+    im.src = MY_PHOTO_URL;
+  });
+}
+// Demande l'empreinte et renvoie la réponse signée à donner au serveur.
+async function bioSign(e, purpose) {
+  let ch;
+  try { ch = await apiCall('/api/device-key/challenge', { method: 'POST', body: { keyId: e.keyId, purpose } }); }
+  catch (x) { if (x.code === 'cle_inconnue') bioDrop(e); throw x; }
+  if (e.kind === 'android') {
+    const sub = i18nT(purpose === 'connexion' ? 'Pour ouvrir ton compte Eaji' : 'Pour ouvrir ton portefeuille et tes groupes');
+    try { return { challengeId: ch.challengeId, signature: (await bioCall('bioSign', e.alias, `eaji|${purpose}|${ch.challenge}`, 'Eaji', sub, i18nT('Annuler'))).signature }; }
+    catch (x) { if (x.code === 'perdue') bioDrop(e); throw x; }
+  }
+  const c = await navigator.credentials.get({ publicKey: { challenge: b64uToBytes(ch.challenge), rpId: bioRp(), userVerification: 'required', timeout: 60000,
+    allowCredentials: [{ type: 'public-key', id: b64uToBytes(e.credentialId), transports: ['internal'] }] } }).catch(bioCancelled);
+  return { challengeId: ch.challengeId, signature: bioBytes(c.response.signature), clientData: bioBytes(c.response.clientDataJSON), authData: bioBytes(c.response.authenticatorData) };
+}
+// Écran de connexion : les comptes déjà ouverts sur cet appareil. On touche son nom, puis le capteur.
+async function renderBioLogin() {
+  const box = document.getElementById('bio-login'); if (!box) return;
+  const list = CREATOR_TOKEN ? [] : bioRead(BIO_KEY);
+  const ok = list.length > 0 && await bioReady();
+  box.style.display = ok ? 'block' : 'none';
+  box.innerHTML = !ok ? '' : list.map((e) => `<div class="bio-acc"><button type="button" class="bio-go" onclick="bioLogin('${escapeHtml(e.keyId)}')">
+      <span class="bio-ph" translate="no"${/^data:image\/jpeg;base64,[\w+/=]+$/.test(e.photo || '') ? ` style="background-image:url('${e.photo}')"` : ''}>${/^data:image\/jpeg/.test(e.photo || '') ? '' : escapeHtml((e.name || '?')[0].toUpperCase())}</span>
+      <span class="bio-tx"><b translate="no">${escapeHtml(e.name || 'Eaji')}</b><small>${escapeHtml(i18nT("Se connecter avec l'empreinte"))}</small></span><span class="bio-ic">${BIO_SVG}</span></button>
+      <button type="button" class="bio-x" onclick="bioForget('${escapeHtml(e.keyId)}')" aria-label="${escapeHtml(i18nT('Oublier ce compte sur cet appareil'))}">✕</button></div>`).join('')
+    + `<p class="bio-or">${escapeHtml(i18nT('ou avec ton mot de passe :'))}</p>`;
+}
+async function bioLogin(keyId) {
+  const e = bioRead(BIO_KEY).find((x) => x.keyId === keyId); if (!e || BIO_BUSY) return;
+  const err = document.getElementById('login-error-1');
+  err.style.display = 'none'; BIO_BUSY = true;
+  try {
+    const d = await apiCall('/api/auth/login/device-key', { method: 'POST', body: await bioSign(e, 'connexion') });
+    LOGIN_PENDING = null; loginWaitClear(); stopQrLogin();
+    CREATOR_TOKEN = d.token; CREATOR_ID = d.creatorId;
+    storeSet('eaji_creator_token', CREATOR_TOKEN); storeSet('eaji_creator_id', CREATOR_ID);
+    eajiLoader.show();
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('onboarding-screen').style.display = 'none';
+    document.getElementById('app-shell').style.display = 'flex';
+    afterLogin();
+    eajiLoader.hide();
+  } catch (x) {
+    if (x.code !== 'annule') { err.textContent = x.message; err.style.display = 'block'; }
+  } finally { BIO_BUSY = false; }
+}
+function bioForget(keyId) {
+  const e = bioRead(BIO_KEY).find((x) => x.keyId === keyId); if (!e) return;
+  if (window.confirm(i18nF('Oublier {0} sur cet appareil ? Tu pourras toujours te connecter avec ton mot de passe.', e.name || 'Eaji'))) bioDrop(e);
+}
+// Proposée une seule fois par compte : juste après la connexion, ou après le code secret.
+function bioOfferOpen() {
+  document.getElementById('bio-big').innerHTML = BIO_SVG;
+  const pass = document.getElementById('bio-pass'); pass.value = ''; pass.style.display = 'none';
+  document.getElementById('bio-error').textContent = '';
+  document.getElementById('bio-sheet').style.display = 'flex';
+}
+function bioOfferClose(refused) {
+  document.getElementById('bio-sheet').style.display = 'none';
+  document.getElementById('bio-pass').value = '';
+  if (refused && CREATOR_ID) bioWrite(BIO_NO, [CREATOR_ID, ...bioRead(BIO_NO).filter((x) => x !== CREATOR_ID)]);
+}
+async function bioActivate() {
+  if (BIO_BUSY) return;
+  const err = document.getElementById('bio-error'), pass = document.getElementById('bio-pass'), btn = document.getElementById('bio-yes');
+  err.textContent = ''; BIO_BUSY = true; btn.disabled = true;
+  try { await bioEnroll(pass.value); bioOfferClose(false); showToast(i18nT('👆 Empreinte activée sur cet appareil.')); }
+  catch (x) {
+    if (x.code === 'confirme') { pass.style.display = 'block'; pass.focus(); }
+    if (x.code !== 'annule') err.textContent = x.message;
+  } finally { BIO_BUSY = false; btn.disabled = false; }
+}
+const bioFreeScreen = () => !document.hidden && ![...document.querySelectorAll('.sheet, .call-overlay, .gcall, .reel, .live-overlay, .cam-overlay')].some((el) => getComputedStyle(el).display !== 'none');
+function bioOfferSoon() {
+  let n = 0;
+  const t = setInterval(async () => {
+    if (++n > 60 || !CREATOR_TOKEN || bioMine() || bioRead(BIO_NO).includes(CREATOR_ID)) return clearInterval(t);
+    if (n < 3 || !bioFreeScreen()) return; // rien d'autre d'ouvert à l'écran
+    clearInterval(t);
+    if (await bioReady() && bioFreeScreen()) bioOfferOpen();
+  }, 1200);
+}
+// Le code secret vient d'être donné : l'empreinte le remplace la prochaine fois (ou est proposée si elle n'est pas activée).
+async function bioAfterPin(wanted) {
+  const e = bioMine();
+  if (e && e.forPin) return;
+  if (e) {
+    try { await apiCall('/api/device-key/allow-pin', { method: 'POST', body: { keyId: e.keyId } }); bioPut({ ...e, forPin: true }); }
+    catch (x) { if (x.code === 'cle_inconnue') bioDrop(e); }
+    return;
+  }
+  if ((wanted || !bioRead(BIO_NO).includes(CREATOR_ID)) && await bioReady()) bioOfferOpen();
+}
+// Profil → « Empreinte de cet appareil »
+async function updateBioBlock() {
+  const box = document.getElementById('bio-block'); if (!box) return;
+  const ok = Boolean(CREATOR_TOKEN) && await bioReady(), e = bioMine();
+  box.style.display = ok ? '' : 'none';
+  if (!ok) return;
+  document.getElementById('bio-state').textContent = i18nT(!e ? 'Connecte-toi et ouvre ton portefeuille avec ton doigt, sans taper de mot de passe ni de code.'
+    : e.forPin ? '✅ Activée : ton doigt ouvre ton compte, ton portefeuille et tes groupes.' : '✅ Activée pour te connecter. Elle ouvrira aussi ton portefeuille dès que tu auras tapé ton code secret une fois.');
+  document.getElementById('bio-btn').textContent = i18nT(e ? "Désactiver l'empreinte" : "Activer l'empreinte");
+}
+async function bioToggle() {
+  const e = bioMine();
+  if (!e) return bioOfferOpen();
+  try { await apiCall('/api/device-key/remove', { method: 'POST', body: { keyId: e.keyId } }); bioDrop(e); showToast(i18nT('Empreinte désactivée sur cet appareil.')); }
+  catch (x) { showToast(x.message); }
+}
+document.addEventListener('DOMContentLoaded', () => { if (!CREATOR_TOKEN) renderBioLogin(); });
+
 function changePin() { pinStatus(true).then((st) => openPinSheet(st && st.hasPin ? 'change' : 'create', 'portefeuille', null)).catch((e) => showToast(e.message)); }
 function forgotPin() { const cb = PIN_UI && PIN_UI.resolve; if (PIN_UI) { PIN_UI.resolve = null; } openPinSheet('reset', 'portefeuille', cb || null); }
 function updatePinBlock() {
@@ -3026,6 +3356,7 @@ function updatePinBlock() {
   if (b) b.textContent = i18nT(st.hasPin ? 'Changer mon code secret' : 'Créer mon code secret');
   if (t) t.textContent = st.hasPin ? i18nT('✅ Code secret actif : il protège ton portefeuille') + (st.groupsLocked ? i18nT(' et tes groupes.') : '.') : i18nT('Il protège ton portefeuille et, si tu le veux, tes groupes.');
   if (f && typeof st.findable === 'boolean') f.checked = st.findable;
+  updateBioBlock();
 }
 async function saveFindable(on) {
   try { await apiCall('/api/phone-contacts/findable', { method: 'POST', body: { on } }); if (PIN_STATUS) PIN_STATUS.findable = on; showToast(i18nT('Préférence enregistrée.')); }
@@ -3271,10 +3602,32 @@ function repostIdFrom(el) {
   return (card && card.dataset.repost) || null;
 }
 
+// Économie de mégas : la version légère d'une vidéo (préparée par le serveur) sert sur données mobiles, sur un réseau faible,
+// ou quand le téléphone ne dit pas quel réseau il utilise. Réglage dans Profil : automatique, toujours, jamais.
+const MEGAS_KEY = 'eaji_megas';
+function lightOn() {
+  const m = storeGet(MEGAS_KEY);
+  if (m === 'toujours') return true;
+  if (m === 'jamais') return false;
+  const c = navigator.connection;
+  return !c || c.type === 'cellular' || slowNet() || (!c.type && !(c.downlink >= 5));
+}
+function saveMegas(v) { storeSet(MEGAS_KEY, v); showToast(i18nT('Préférence enregistrée.')); loadFeed(); }
+// L'image d'aperçu d'une vidéo se charge seulement quand la vidéo approche de l'écran (avant : toutes celles du fil, à chaque ouverture).
+let POSTER_IO = null;
+function lazyPosters() {
+  const list = document.querySelectorAll('video[data-poster]'); if (!list.length) return;
+  const show = (v) => { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } };
+  if (!('IntersectionObserver' in window)) return list.forEach(show);
+  if (!POSTER_IO) POSTER_IO = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { POSTER_IO.unobserve(x.target); show(x.target); } }), { rootMargin: '900px 0px' });
+  list.forEach((v) => POSTER_IO.observe(v));
+}
 function renderMedia(item) {
   if (!item.fileUrl) return '';
+  // Téléchargement permis seulement pour les contenus gratuits, et si l'auteur ne l'a pas désactivé (l'auteur, lui, peut toujours).
+  const free = !item.for_sale && !Number(item.price) && (item.allow_download !== false || item.creator_id === CREATOR_ID);
   const t = item.content_type;
-  const url = escapeHtml(item.fileUrl);
+  const url = escapeHtml(item.lightUrl && lightOn() ? item.lightUrl : item.fileUrl); // vidéo légère sur données mobiles ou réseau faible
   const id = escapeHtml(item.id);
   if (['video_courte','video_longue','film','telechargement'].includes(t))
     // La vidéo se lance toute seule quand elle est à l'écran (sans le son, règle des navigateurs) ;
@@ -3283,12 +3636,10 @@ function renderMedia(item) {
     // Format d'origine connu : le cadre a tout de suite la bonne forme. Sinon, il la prend dès que la vidéo est lue.
     const w = Number(item.media_width), h = Number(item.media_height), known = w > 0 && h > 0;
     return `<div class="fv-wrap" onclick="openReel(this.querySelector('video'))" role="button" aria-label="Plein écran"${known ? ` style="--ar:${(w / h).toFixed(4)}"` : ''}>
-        <video playsinline muted controlsList="nodownload" oncontextmenu="return false" data-dl="${!item.for_sale && !Number(item.price) ? 1 : 0}" preload="${known ? 'none' : 'metadata'}"${item.thumbUrl ? ` poster="${escapeHtml(item.thumbUrl)}"` : ''} src="${url}" data-dims="${known ? 1 : 0}" onloadedmetadata="fvRatio(this, '${id}')" onplay="countView('${id}', this)" onended="onFeedVideoEnded(this)"></video>
+        <video playsinline muted controlsList="nodownload" oncontextmenu="return false" data-dl="${free ? 1 : 0}" preload="${known ? 'none' : 'metadata'}"${item.thumbUrl ? ` data-poster="${escapeHtml(item.thumbUrl)}"` : ''} src="${url}" data-dims="${known ? 1 : 0}" onloadedmetadata="fvRatio(this, '${id}')" onplay="countView('${id}', this)" onended="onFeedVideoEnded(this)"></video>
         <button class="fv-snd" onclick="fvSound(event)" aria-label="Activer le son">${FEED_SOUND ? '🔊' : '🔇'}</button>
       </div>`;
   }
-  // Téléchargement permis seulement pour les contenus gratuits.
-  const free = !item.for_sale && !Number(item.price);
   const ttl = escapeHtml(item.title || ''), artist = escapeHtml(item.creator_name || '');
   if (['musique','audio','podcast'].includes(t)) {
     // Carte musique / podcast : toucher ouvre le lecteur (disque qui tourne, effets, paroles, vitesse…).
@@ -3693,7 +4044,7 @@ async function uploadContentOnce() {
   const sourceFingerprint = original && original !== file ? await fileFingerprint(original) : null;
   const params = { clientRef: newClientRef(), contentType, title, visibilityScope, durationSeconds, mediaWidth: vInfo.width, mediaHeight: vInfo.height, salePrice, safetyCheck,
     soundContentId: EDITED ? EDITED.soundId : null, aiMarkers,
-    importedFrom: IMPORTED ? IMPORTED.url : null, fingerprint, sourceFingerprint,
+    importedFrom: IMPORTED ? IMPORTED.url : null, fingerprint, sourceFingerprint, allowDownload: document.getElementById('up-allow-dl').checked,
     lyrics: ['musique', 'podcast', 'audio'].includes(contentType) ? (document.getElementById('up-lyrics').value || '').trim() || undefined : undefined };
   btn.textContent = 'Envoi en cours…';
   pubProgressStart();
@@ -3740,6 +4091,7 @@ function resetUploadForm() {
   document.getElementById('up-price').value = '';
   document.getElementById('up-lyrics').value = '';
   document.getElementById('up-duration').textContent = '';
+  document.getElementById('up-allow-dl').checked = true;
   EDITED = null; PENDING_SOUND = null; IMPORTED = null; refreshEditButton();
 }
 // Envoi d'une publication avec fichier (photo, vidéo, musique…) : utilisé tout de suite, ou plus tard pour une publication en attente.
@@ -3761,7 +4113,7 @@ async function sendMediaPost(p, file, onStep) {
     method: 'POST', headers,
     body: JSON.stringify({ ...(thumb || {}), clientRef: p.clientRef, contentType: p.contentType, title: p.title, storageUrl: d1.storageKey, visibilityScope: p.visibilityScope, fileSizeBytes: file.size,
       durationSeconds: p.durationSeconds, mediaWidth: p.mediaWidth, mediaHeight: p.mediaHeight, salePrice: p.salePrice, safetyCheck: p.safetyCheck,
-      soundContentId: p.soundContentId, aiMarkers: p.aiMarkers, importedFrom: p.importedFrom, fingerprint: p.fingerprint, sourceFingerprint: p.sourceFingerprint, lyrics: p.lyrics }),
+      soundContentId: p.soundContentId, aiMarkers: p.aiMarkers, importedFrom: p.importedFrom, fingerprint: p.fingerprint, sourceFingerprint: p.sourceFingerprint, lyrics: p.lyrics, allowDownload: p.allowDownload !== false }),
   }));
   const d3 = await r3.json();
   if (!r3.ok) { const e = new Error(d3.error || 'Enregistrement impossible.'); e.status = r3.status; throw e; }
@@ -4893,6 +5245,7 @@ async function verifyLoginCodeOnce() {
     regPhotoResume();
     // Mot de passe provisoire donné par l'administrateur : on choisit le sien tout de suite.
     if (data.mustChangePassword) openMustChangePassword(tempPassword);
+    else bioOfferSoon();
   } catch (e) {
     eajiLoader.hide();
     errorEl.textContent = e.message === 'Failed to fetch' ? 'Impossible de joindre le serveur.' : e.message;
@@ -5036,6 +5389,7 @@ async function loadProfile() {
   if (p.phone) document.getElementById('cur-phone').textContent = p.phone;
   document.getElementById('cur-email').textContent = p.email || i18nT('Aucune adresse e-mail enregistrée.');
   document.getElementById('pref-subcount').checked = Boolean(p.subscriberCountPublic);
+  document.getElementById('megas-pref').value = storeGet(MEGAS_KEY) || 'auto';
   const zones = ZONE_LABELS;
   const verifs = { verifie: 'Confirmée', en_attente: 'En attente', rejete: 'Refusée' };
   if (p.zone) { document.getElementById('home-zone').textContent = zones[p.zone] || p.zone; document.getElementById('info-zone').textContent = zones[p.zone] || p.zone; }
@@ -5106,6 +5460,7 @@ async function afterLogin() {
   resumePendingLinks();
   loadSessions();
   loadDeletionState(true);
+  if (nativeShareReady()) openNativeShare(); // fichier partagé vers Eaji avant de se connecter
 }
 
 // ==== Profil public d'un créateur (point 6) ====
@@ -5174,7 +5529,7 @@ async function loadMyContent() {
   try {
     const { items } = await apiCall('/api/my/content');
     const rowHtml = (c) => `
-      <div class="list-row" data-id="${escapeHtml(c.id)}" data-scope="${escapeHtml(c.visibility_scope)}" data-price="${c.sale_price ? Number(c.sale_price) : ''}" data-text="${c.text_only ? 1 : 0}" data-bg="${escapeHtml(c.text_bg || '')}">
+      <div class="list-row" data-id="${escapeHtml(c.id)}" data-scope="${escapeHtml(c.visibility_scope)}" data-price="${c.sale_price ? Number(c.sale_price) : ''}" data-text="${c.text_only ? 1 : 0}" data-bg="${escapeHtml(c.text_bg || '')}" data-dlok="${c.allow_download === false ? 0 : 1}">
         <div class="grow"><span class="my-title">${escapeHtml(c.title)}</span>
           <div class="sub">${escapeHtml(contentTypeLabel(c.content_type))} · ${c.visibility_scope === 'abonnes' ? 'abonnés' : 'tout le monde'} · ${Number(c.view_count) || 0} vues · ${Number(c.like_count) || 0} j'aime${c.sale_price ? ` · en vente ${escapeHtml(formatMoney(c.sale_price, 'USD'))} · ${Number(c.sales_count) || 0} vente(s)` : (videoPriceFor(c.duration_seconds) ? ` · payante ${escapeHtml(formatMoney(videoPriceFor(c.duration_seconds), 'USD'))}` : '')}</div>${c.ai_generated ? '<div class="ai-badge">🤖 Contenu créé par IA : non rémunéré, ses vues ne comptent pas pour ta rémunération</div>' : ''}
           <div style="margin-top:6px;"><button class="mini-btn" onclick="openContentStats(this.closest('.list-row').dataset.id)">📊 Statistiques</button></div>
@@ -5227,7 +5582,8 @@ function editMyContent(btn) {
         <option value="public" ${isAbonnes ? '' : 'selected'}>Tout le monde</option>
         <option value="abonnes" ${isAbonnes ? 'selected' : ''}>Mes abonnés seulement</option>
       </select>
-      ${row.dataset.text === '1' ? '' : `<input class="field edit-price" style="margin:6px 0 0;" inputmode="decimal" placeholder="Prix de vente en $ (vide = gratuit, premium)" value="${escapeHtml(row.dataset.price)}">`}
+      ${row.dataset.text === '1' ? '' : `<label class="feed-type" style="display:flex;gap:8px;align-items:center;margin:8px 0 0;"><input type="checkbox" class="edit-dl" ${row.dataset.dlok === '0' ? '' : 'checked'}> <span>${escapeHtml(i18nT('⬇️ Autoriser le téléchargement par les autres'))}</span></label>
+      <input class="field edit-price" style="margin:6px 0 0;" inputmode="decimal" placeholder="Prix de vente en $ (vide = gratuit, premium)" value="${escapeHtml(row.dataset.price)}">`}
     </div>
     <button class="mini-btn" onclick="saveMyContent(this)">OK</button>
     <button class="mini-btn" onclick="loadMyContent()">Annuler</button>`;
@@ -5242,6 +5598,7 @@ async function saveMyContent(btn) {
   try {
     await apiCall(`/api/my/content/${row.dataset.id}`, { method: 'PATCH',
       body: { title: row.querySelector('.edit-title').value, visibilityScope: row.querySelector('.edit-scope').value,
+              ...(row.querySelector('.edit-dl') ? { allowDownload: row.querySelector('.edit-dl').checked } : {}),
               ...(row.querySelector('.edit-bg') ? { textBg: row.querySelector('.edit-bg').dataset.bg || null } : {}),
               ...(row.querySelector('.edit-price') ? { salePrice: row.querySelector('.edit-price').value.trim() ? parseFloat(row.querySelector('.edit-price').value.replace(',', '.')) : null } : {}) } });
   } catch (e) { return showToast(e.message); }
@@ -5259,28 +5616,20 @@ async function deleteMyContent(btn) {
 }
 
 // ==== Paramètres : numéro, retrait, confidentialité, abonnés, blocages, mot de passe (point 9) ====
-let PHONE_REQUEST_ID = null;
-async function requestPhoneChange() {
-  const status = document.getElementById('phone-status');
+// Changer de numéro : confirmé avec le mot de passe du compte.
+async function changePhone() {
+  const status = document.getElementById('phone-status'), btn = document.getElementById('phone-change-btn'), pwd = document.getElementById('phone-pwd');
   const local = document.getElementById('new-phone').value.trim();
-  if (!local) { status.textContent = 'Écris le nouveau numéro.'; return; }
+  if (!local) { status.textContent = i18nT('Écris le nouveau numéro.'); return; }
+  if (!pwd.value) { status.textContent = i18nT('Écris ton mot de passe pour confirmer.'); pwd.focus(); return; }
   const newPhone = composePhone(document.getElementById('phone-dial').textContent, local);
-  try {
-    const d = await apiCall('/api/auth/change-phone/request', { method: 'POST', body: { newPhone } });
-    PHONE_REQUEST_ID = d.requestId;
-    document.getElementById('phone-code-step').style.display = 'block';
-    status.textContent = d.devCode ? `${d.message} ${d.devCode}` : d.message;
-  } catch (e) { status.textContent = e.message; }
-}
-async function confirmPhoneChange() {
-  const status = document.getElementById('phone-status');
-  try {
-    await apiCall('/api/auth/change-phone/confirm', { method: 'POST',
-      body: { requestId: PHONE_REQUEST_ID, code: document.getElementById('phone-code').value.trim() } });
-  } catch (e) { status.textContent = e.message; return; }
-  status.textContent = 'Numéro mis à jour.';
-  document.getElementById('phone-code-step').style.display = 'none';
-  document.getElementById('new-phone').value = '';
+  if (!window.confirm(i18nF('Changer ton numéro pour {0} ? Tu te connecteras avec ce nouveau numéro.', newPhone))) return;
+  btn.disabled = true;
+  try { await apiCall('/api/auth/change-phone', { method: 'POST', body: { newPhone, password: pwd.value } }); }
+  catch (e) { status.textContent = e.message; return; }
+  finally { btn.disabled = false; }
+  status.textContent = i18nT('✅ Numéro mis à jour.');
+  document.getElementById('new-phone').value = ''; pwd.value = '';
   loadProfile().catch(() => {});
 }
 
@@ -5365,6 +5714,30 @@ async function changeMyPassword() {
   status.textContent = 'Mot de passe changé.';
   ['pwd-current', 'pwd-new', 'pwd-confirm'].forEach(id => { document.getElementById(id).value = ''; });
 }
+
+// ==== Voir ou cacher le mot de passe (œil dans chaque case) ====
+function addPwdEye(inp) {
+  if (!inp || inp.dataset.eye) return;
+  inp.dataset.eye = '1';
+  ['autocapitalize', 'autocorrect'].forEach((a) => inp.setAttribute(a, 'off')); inp.setAttribute('spellcheck', 'false');
+  const w = document.createElement('div'), b = document.createElement('button');
+  w.className = 'pwd-wrap'; b.type = 'button'; b.className = 'pwd-eye';
+  const eye = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+  const svg = (cls, d) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  b.innerHTML = svg('see', eye) + svg('off', eye + '<path d="M4 20 20 4"/>');
+  const label = () => b.setAttribute('aria-label', i18nT(inp.type === 'password' ? 'Voir le mot de passe' : 'Cacher le mot de passe'));
+  // Le doigt sur l'œil ne ferme pas le clavier : on continue d'écrire.
+  b.onmousedown = (e) => e.preventDefault();
+  b.onclick = () => {
+    const at = inp.selectionStart;
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    b.classList.toggle('on', inp.type === 'text'); label();
+    if (document.activeElement === inp) { try { inp.setSelectionRange(at, at); } catch (e) {} }
+  };
+  label();
+  inp.parentNode.insertBefore(w, inp); w.append(inp, b);
+}
+window.addEventListener('DOMContentLoaded', () => document.querySelectorAll('input[type="password"]').forEach(addPwdEye));
 
 // ==== Date de naissance : jour / mois / année ====
 function dobBuild(box) {
@@ -6323,25 +6696,60 @@ function startDmPolling() {
 //    téléphone (avant, seuls ceux trouvés en 3 secondes partaient : connexion ratée ou son dans un seul sens) ;
 //  • le son de l'autre personne passe par un élément audio dédié, toujours actif (avant, le haut-parleur fort coupait
 //    cet élément et faisait passer le son par un amplificateur qui, sur certains téléphones, restait muet) ;
-//  • une minuterie montre quand l'autre a décroché et la durée de l'appel.
+//  • une minuterie montre quand l'autre a décroché et la durée de l'appel ;
+//  • réseau faible, coupé ou changé (4G → Wi-Fi) : l'appel n'est plus raccroché, un nouveau chemin est cherché tout seul ;
+//  • le son est léger (environ 20 kb/s, presque rien pendant les silences) : moins de mégas et moins de coupures ;
+//  • l'appel se réduit pour utiliser Eaji en parlant, et on peut y ajouter d'autres personnes.
 let callCalleeOnline = false;
 let callPc = null, callStream = null, callId = null, callKind = 'audio', callRole = null, callPollTimer = null, incomingCall = null;
 let callIceOut = [], callIceTimer = null, callIceSeen = 0, callTimer = null, callConnectedAt = 0, callWatch = null, callAnsweredAt = 0;
+let callOther = null, callSeq = 0, callHasAnswer = false, callHasRestart = false, callLostAt = 0, callRetryTimer = null, callRestartedAt = 0, callPolling = false, callTurn = 0, callGoneAt = 0;
+const CALL_AUDIO_BPS = 20000, CALL_KEEP_MS = 90000; // son léger ; temps pendant lequel un appel coupé cherche à revenir
 
 async function iceConfig() {
   try { return await apiCall('/api/calls/ice-config'); }
   catch (e) { return { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }; }
 }
 // Premiers chemins réseau (1,5 s au plus) : les suivants partent ensuite au fur et à mesure.
-function waitIceGathering(pc, ms = 1500) {
+// relay : on attend plutôt le premier chemin par relais (appel à plusieurs : tout part en une fois).
+function waitIceGathering(pc, ms = 1500, relay = false) {
   return new Promise(resolve => {
     if (pc.iceGatheringState === 'complete') return resolve();
     const done = () => { if (pc.iceGatheringState === 'complete') { pc.removeEventListener('icegatheringstatechange', done); resolve(); } };
     pc.addEventListener('icegatheringstatechange', done);
+    if (relay) pc.addEventListener('icecandidate', (e) => { if (e.candidate && / typ relay/.test(e.candidate.candidate)) setTimeout(resolve, 150); });
     setTimeout(resolve, ms);
   });
 }
+// Réglages du son écrits dans l'échange entre les deux téléphones : 20 kb/s, presque rien pendant les silences, correction des
+// paquets perdus, et des paquets de 60 ms (trois fois moins nombreux, donc beaucoup moins de mégas).
+function callLightSdp(sdp) {
+  const lines = String(sdp || '').split(/\r?\n/), at = lines.findIndex((l) => /^a=rtpmap:\d+ opus\/48000/i.test(l));
+  if (at < 0) return sdp;
+  const pt = /^a=rtpmap:(\d+)/.exec(lines[at])[1], tag = `a=fmtp:${pt} `, had = lines.find((l) => l.startsWith(tag)), p = {};
+  (had ? had.slice(tag.length).split(';') : []).forEach((kv) => { const [k, v] = kv.trim().split('='); if (k) p[k] = v; });
+  Object.assign(p, { maxaveragebitrate: CALL_AUDIO_BPS, usedtx: 1, useinbandfec: 1, stereo: 0, 'sprop-stereo': 0 });
+  const keep = lines.filter((l) => !l.startsWith(tag) && !/^a=(max)?ptime:/.test(l));
+  keep.splice(keep.findIndex((l) => l.startsWith(`a=rtpmap:${pt} `)) + 1, 0, tag + Object.entries(p).map(([k, v]) => `${k}=${v}`).join(';'), 'a=ptime:60');
+  return keep.join('\r\n');
+}
+// Réseau lent (2G/3G, économiseur de données) : l'image est encore plus légère, le son garde la priorité.
+const slowNet = () => { const c = navigator.connection; return Boolean(c && (c.saveData || /2g|3g/.test(c.effectiveType || '') || (c.downlink && c.downlink < 0.7))); };
+async function callTune(pc) {
+  const slow = slowNet();
+  for (const s of pc.getSenders()) {
+    if (!s.track) continue;
+    try {
+      const p = s.getParameters(); if (!p.encodings || !p.encodings.length) continue;
+      if (s.track.kind === 'audio') { p.encodings[0].maxBitrate = CALL_AUDIO_BPS; p.encodings[0].priority = 'high'; }
+      else { p.encodings[0].maxBitrate = slow ? 150000 : 350000; p.encodings[0].maxFramerate = slow ? 12 : 20; }
+      await s.setParameters(p);
+    } catch (e) { /* réglage non géré par ce téléphone */ }
+  }
+}
+function callStatus(text) { document.getElementById('call-status').textContent = text; callMiniUpdate(); }
 function showCallOverlay(title, status, kind) {
+  callTurn++; callUnmini();
   document.getElementById('call-title').textContent = title;
   document.getElementById('call-status').textContent = status;
   document.getElementById('call-timer').textContent = '';
@@ -6355,10 +6763,12 @@ function setCallButtons(mode) {
   document.getElementById('call-hangup').style.display = mode === 'incoming' ? 'none' : '';
   document.getElementById('call-mute').style.display = mode === 'active' ? '' : 'none';
   document.getElementById('call-speaker').style.display = mode === 'incoming' ? 'none' : '';
+  document.getElementById('call-add').style.display = mode === 'active' ? '' : 'none';
+  document.getElementById('call-min').style.display = mode === 'incoming' ? 'none' : '';
 }
 async function openMedia(kind) {
   const audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
-  try { return await navigator.mediaDevices.getUserMedia({ audio, video: kind === 'video' ? { facingMode: 'user' } : false }); }
+  try { return await navigator.mediaDevices.getUserMedia({ audio, video: kind === 'video' ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 20, max: 24 } } : false }); }
   catch (e) { throw new Error(kind === 'video' ? 'Autorise l\'accès au micro et à la caméra pour appeler.' : 'Autorise l\'accès au micro pour appeler.'); }
 }
 // Son de l'autre personne : lancé tout de suite ; si le téléphone le bloque, un bouton « Touche ici pour entendre » apparaît.
@@ -6375,7 +6785,7 @@ function startCallTimer() {
   if (callTimer) return;
   callConnectedAt = Date.now();
   const el = document.getElementById('call-timer');
-  const tick = () => { el.textContent = '⏱ ' + fmtCallTime((Date.now() - callConnectedAt) / 1000); };
+  const tick = () => { el.textContent = '⏱ ' + fmtCallTime((Date.now() - callConnectedAt) / 1000); callMiniUpdate(); };
   tick(); callTimer = setInterval(tick, 1000);
 }
 // Chemins réseau : envoyés par petits paquets ; ceux de l'autre téléphone sont ajoutés dès qu'ils arrivent.
@@ -6389,16 +6799,17 @@ async function flushIce() {
   const batch = callIceOut.splice(0, 30);
   try { await apiCall(`/api/calls/${callId}/ice`, { method: 'POST', body: { candidates: batch } }); }
   catch (e) { callIceOut.unshift(...batch); }
-  if (callIceOut.length) callIceTimer = setTimeout(flushIce, 400);
+  if (callIceOut.length && !callIceTimer) callIceTimer = setTimeout(flushIce, 400);
 }
 async function applyRemoteIce(list) {
   if (!callPc || !callPc.remoteDescription || !Array.isArray(list)) return;
-  for (; callIceSeen < list.length; callIceSeen++) {
-    try { await callPc.addIceCandidate(list[callIceSeen]); } catch (e) { /* chemin inutilisable : ignoré */ }
+  for (const c of list) {
+    callIceSeen++;
+    try { await callPc.addIceCandidate(c); } catch (e) { /* chemin inutilisable : ignoré */ }
   }
 }
 async function buildPeer(kind) {
-  const pc = new RTCPeerConnection(await iceConfig());
+  const pc = new RTCPeerConnection({ ...(await iceConfig()), bundlePolicy: 'max-bundle' });
   callStream.getTracks().forEach(t => pc.addTrack(t, callStream));
   pc.onicecandidate = (e) => { if (e.candidate && e.candidate.candidate) queueIce(e.candidate); };
   pc.ontrack = (e) => {
@@ -6410,24 +6821,75 @@ async function buildPeer(kind) {
     if (SPEAKER_ON) applySpeaker();
   };
   const onState = () => {
+    if (callPc !== pc) return;
     const st = pc.connectionState || pc.iceConnectionState;
     const ice = pc.iceConnectionState;
-    if (st === 'connected' || ice === 'connected' || ice === 'completed') {
-      document.getElementById('call-status').textContent = i18nT('En communication');
-      clearTimeout(callWatch); callWatch = null;
-      startCallTimer(); playRemoteAudio(false);
-    } else if (st === 'disconnected' || ice === 'disconnected') {
-      document.getElementById('call-status').textContent = i18nT('Réseau faible : reconnexion…');
-    } else if (st === 'failed' || ice === 'failed') {
-      document.getElementById('call-status').textContent = i18nT('Connexion impossible sur ce réseau. Réessaie avec une meilleure connexion.');
-      setTimeout(() => hangUp(), 2500);
-    }
+    if (st === 'connected' || (!pc.connectionState && (ice === 'connected' || ice === 'completed'))) callLinked(pc);
+    else if (st === 'failed' || ice === 'failed') callLost(true);
+    else if (st === 'disconnected' || ice === 'disconnected') callLost(false);
   };
   pc.onconnectionstatechange = onState;
   pc.oniceconnectionstatechange = onState;
+  // Petit canal entre les deux téléphones : il se ferme dès que l'autre raccroche, on demande alors tout de suite au serveur.
+  try { pc.createDataChannel('eaji', { negotiated: true, id: 0 }).onclose = () => { if (callPc === pc && callId) { callGoneAt = Date.now(); callPollSoon(250); } }; } catch (e) { /* le suivi normal suffit */ }
   if (kind === 'video') document.getElementById('local-video').srcObject = callStream;
   return pc;
 }
+function callLinked(pc) {
+  callLostAt = 0; clearTimeout(callRetryTimer); callRetryTimer = null;
+  clearTimeout(callWatch); callWatch = null;
+  startCallTimer(); playRemoteAudio(false);
+  callStatus(i18nT('En communication'));
+  callTune(pc);
+}
+// Réseau faible ou coupé : l'appel reste ouvert et cherche un nouveau chemin, tout seul, pendant 90 secondes.
+function callLost(now) {
+  if (!callPc || !callId) return;
+  if (!callLostAt) callLostAt = Date.now();
+  callStatus(i18nT('Réseau faible : reconnexion…'));
+  if (now || !callRetryTimer) { clearTimeout(callRetryTimer); callRetryTimer = setTimeout(callRetry, now ? 200 : 2500); }
+  callPollSoon(300);
+}
+async function callRetry() {
+  callRetryTimer = null;
+  const pc = callPc; if (!pc || !callLostAt) return;
+  if (pc.connectionState === 'connected') return callLinked(pc);
+  if (Date.now() - callLostAt > (callConnectedAt ? CALL_KEEP_MS : 45000)) {
+    callStatus(i18nT('Connexion impossible sur ce réseau. Réessaie avec une meilleure connexion.'));
+    setTimeout(() => { if (callPc === pc) hangUp(); }, 2500); return;
+  }
+  callRetryTimer = setTimeout(callRetry, 8000); // nouvel essai si celui-ci ne donne rien
+  await callNewPath();
+}
+// Nouveau chemin entre les deux téléphones, sans raccrocher : l'appelant propose, l'appelé répond.
+async function callNewPath() {
+  const pc = callPc, id = callId;
+  if (!pc || !id || navigator.onLine === false || Date.now() - callRestartedAt < 5000) return;
+  callRestartedAt = Date.now();
+  try {
+    if (callRole !== 'caller') { await apiCall(`/api/calls/${id}/restart`, { method: 'POST', body: {} }); return callPollSoon(500); }
+    if (!callHasAnswer) return;
+    if (pc.signalingState === 'have-local-offer') await pc.setLocalDescription({ type: 'rollback' });
+    callIceOut = [];
+    await pc.setLocalDescription(await pc.createOffer({ iceRestart: true }));
+    await waitIceGathering(pc);
+    if (callPc !== pc) return;
+    const r = await apiCall(`/api/calls/${id}/restart`, { method: 'POST', body: { offer: callLightSdp(pc.localDescription.sdp) } });
+    callSeq = r.seq; callIceSeen = 0; callHasRestart = false;
+    callPollSoon(300);
+  } catch (e) { callRestartedAt = 0; /* Internet coupé : l'essai suivant s'en charge */ }
+}
+// Passage de la 4G au Wi-Fi (ou l'inverse), Internet revenu : nouveau chemin tout de suite, sans attendre la coupure.
+let NET_TYPE = navigator.connection && navigator.connection.type;
+function callNetChanged() {
+  if (GCALL) { Object.keys(GCALL.pcs).forEach((id) => { if (GCALL.pcs[id].connectionState !== 'connected') GCALL.lost[id] = 1; }); return gcallSoon(200); }
+  if (callPc && callConnectedAt) callNewPath();
+}
+window.addEventListener('online', callNetChanged);
+if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', () => {
+  const t = navigator.connection.type; if (t === NET_TYPE) return;
+  NET_TYPE = t; if (t && t !== 'none') setTimeout(callNetChanged, 400);
+});
 // Après « décroché » : si la connexion n'arrive pas, on le dit (puis on abandonne au bout de 45 s).
 function watchConnection() {
   clearTimeout(callWatch);
@@ -6435,82 +6897,137 @@ function watchConnection() {
   callWatch = setTimeout(function step() {
     if (!callPc || callTimer) return;
     const waited = (Date.now() - callAnsweredAt) / 1000;
-    if (waited >= 45) { document.getElementById('call-status').textContent = i18nT('Connexion impossible sur ce réseau. Réessaie avec une meilleure connexion.'); setTimeout(() => hangUp(), 2500); return; }
-    document.getElementById('call-status').textContent = i18nT('Connexion difficile… vérifie ta connexion Internet.');
+    if (waited >= 45) { callStatus(i18nT('Connexion impossible sur ce réseau. Réessaie avec une meilleure connexion.')); setTimeout(() => hangUp(), 2500); return; }
+    callStatus(i18nT('Connexion difficile… vérifie ta connexion Internet.'));
+    if (waited >= 14) callNewPath();
     callWatch = setTimeout(step, 5000);
   }, 15000);
 }
 
 async function startCall(kind) {
-  if (CHAT_GROUP_ID) return startGroupCall(); // dans un groupe : appel vocal de groupe
-  if (!dmContactId || callPc) return;
+  if (CHAT_GROUP_ID) return callBusy() ? callShow() : startGroupCall(); // dans un groupe : appel vocal de groupe
+  if (!dmContactId) return;
   const name = document.getElementById('dm-title').textContent;
-  callKind = kind; callRole = 'caller'; callIceOut = []; callIceSeen = 0;
+  if (callBusy()) return callAddOne({ id: dmContactId, name }); // déjà en communication : ajouter cette personne à l'appel
+  callKind = kind; callRole = 'caller'; callIceOut = []; callIceSeen = 0; callOther = { id: dmContactId, name };
   showCallOverlay(name, 'Préparation de l\'appel…', kind); setCallButtons('calling');
+  const turn = callTurn;
   try {
     callStream = await openMedia(kind);
+    if (turn !== callTurn) { callStream.getTracks().forEach(t => t.stop()); return; } // raccroché avant la fin de la préparation
+    nativeCallStarted(name, kind);
     callPc = await buildPeer(kind);
     await callPc.setLocalDescription(await callPc.createOffer());
     await waitIceGathering(callPc);
-    const d = await apiCall('/api/calls', { method: 'POST', body: { calleeId: dmContactId, kind, offer: callPc.localDescription.sdp } });
+    if (turn !== callTurn) return;
+    const d = await apiCall('/api/calls', { method: 'POST', body: { calleeId: dmContactId, kind, offer: callLightSdp(callPc.localDescription.sdp) } });
+    if (turn !== callTurn) return callEndOnServer(d.callId);
     callId = d.callId;
     callCalleeOnline = d.calleeOnline;
     flushIce(); // chemins trouvés pendant l'envoi de l'appel
-  } catch (e) { showToast(e.message); return cleanupCall(); }
+  } catch (e) { if (turn !== callTurn) return; showToast(e.message); return cleanupCall(); }
   // En ligne : son téléphone va sonner tout de suite. Hors ligne : il reçoit une notification.
-  document.getElementById('call-status').textContent = callCalleeOnline
-    ? 'Appel… (en ligne)' : 'Appel… Hors ligne : une notification lui est envoyée.';
+  callStatus(callCalleeOnline ? 'Appel… (en ligne)' : 'Appel… Hors ligne : une notification lui est envoyée.');
   startRingtone('sortant');
-  callPollTimer = setInterval(async () => {
-    let c;
-    try { c = (await apiCall(`/api/calls/${callId}`)).call; } catch (e) { return; }
-    // L'appel a pu être raccroché pendant l'attente de la réponse du serveur.
-    if (!callPc) return clearInterval(callPollTimer);
-    if (c.status === 'ringing' && c.delivered) document.getElementById('call-status').textContent = '🔔 Ça sonne chez lui / chez elle…';
-    if (c.status === 'accepted' && c.answer_sdp && !callPc.currentRemoteDescription) {
-      stopRingtone();
-      await callPc.setRemoteDescription({ type: 'answer', sdp: c.answer_sdp });
-      document.getElementById('call-status').textContent = i18nT('A décroché · connexion…');
+  callPollSoon(1000);
+}
+
+// ---- Suivi de l'appel sur le serveur : seulement ce qui est nouveau (quelques octets), moins souvent une fois la communication établie ----
+function callPollSoon(ms = 0) { clearTimeout(callPollTimer); callPollTimer = setTimeout(callPoll, ms); }
+async function callPoll() {
+  const id = callId; if (!id) return;
+  if (callPolling) return callPollSoon(400);
+  callPolling = true;
+  try {
+    const { call } = await apiCall(`/api/calls/${id}?s=${callSeq}&i=${callIceSeen}${callHasAnswer ? '&a=1' : ''}${callHasRestart ? '&r=1' : ''}`);
+    if (callId === id) await callProgress(call);
+  } catch (e) { /* réseau momentanément indisponible */ }
+  callPolling = false;
+  if (callId === id) callPollSoon(Date.now() - callGoneAt < 6000 ? 500 : callPc && callConnectedAt && !callLostAt ? 2500 : 1000);
+}
+async function callProgress(c) {
+  const seq = c.seq || 0, ice = c.seq === undefined ? (c.ice || []).slice(callIceSeen) : c.ice; // (ancien serveur : liste complète)
+  if (callRole === 'caller') {
+    if (!callPc) return; // raccroché pendant l'attente de la réponse du serveur
+    if (c.status === 'ringing') { if (c.delivered) callStatus('🔔 Ça sonne chez lui / chez elle…'); return; }
+    if (c.status !== 'accepted') return callOver({ rejected: 'Appel refusé.', missed: 'Pas de réponse.', ended: 'Appel terminé.' }[c.status] || 'Appel terminé.');
+    stopRingtone();
+    if (c.answer_sdp && !callHasAnswer) {
+      await callPc.setRemoteDescription({ type: 'answer', sdp: callLightSdp(c.answer_sdp) });
+      callHasAnswer = true;
+      callStatus(i18nT('A décroché · connexion…'));
       setCallButtons('active');
       watchConnection();
+    } else if (c.restart_answer && !callHasRestart && seq === callSeq && callPc.signalingState === 'have-local-offer') {
+      await callPc.setRemoteDescription({ type: 'answer', sdp: callLightSdp(c.restart_answer) });
+      callHasRestart = true;
     }
-    if (c.status === 'accepted') await applyRemoteIce(c.ice);
-    else if (['rejected', 'missed', 'ended'].includes(c.status)) {
-      const msg = { rejected: 'Appel refusé.', missed: 'Pas de réponse.', ended: 'Appel terminé.' }[c.status];
-      document.getElementById('call-status').textContent = msg + (callTimer ? ' (' + fmtCallTime((Date.now() - callConnectedAt) / 1000) + ')' : '');
-      setTimeout(cleanupCall, 1500); clearInterval(callPollTimer);
+    if (seq === callSeq && callPc.signalingState === 'stable') await applyRemoteIce(ice);
+    if (c.wanted && callPc && callPc.connectionState !== 'connected') callNewPath();
+  } else {
+    if (!callPc) {
+      if (['missed', 'ended'].includes(c.status)) return callOver('Appel manqué.', 1200);
+      if (c.status === 'rejected') return callOver('Appel refusé.', 800);
+      if (c.status === 'accepted' && !ACCEPTING) return callOver(i18nT('Répondu sur un autre appareil.'));
+      return;
     }
-  }, 1000);
+    if (c.status === 'ended') return callOver('Appel terminé.', 1200);
+    if (c.restart_offer && seq > callSeq) await callTakeNewPath(c);
+    if (seq === callSeq) await applyRemoteIce(ice);
+  }
+  // Une autre personne a été ajoutée : l'appel à deux devient un appel à plusieurs, sans coupure.
+  if (c.conf_id && c.status === 'accepted' && callPc && !ACCEPTING) await callEnterConf(c.conf_id).catch((e) => { if (!callHasAnswer && callRole === 'caller') { showToast(e.message); hangUp(); } });
+}
+async function callTakeNewPath(c) {
+  const pc = callPc, id = callId;
+  callSeq = c.seq; callIceSeen = 0; callIceOut = [];
+  await pc.setRemoteDescription({ type: 'offer', sdp: callLightSdp(c.restart_offer) });
+  await pc.setLocalDescription(await pc.createAnswer());
+  await waitIceGathering(pc);
+  if (callPc === pc) await apiCall(`/api/calls/${id}/restart-answer`, { method: 'POST', body: { seq: c.seq, answer: callLightSdp(pc.localDescription.sdp) } });
+}
+// Fin de l'appel décidée par l'autre : le message (et la durée) reste un instant à l'écran.
+function callOver(msg, ms = 1500) {
+  const turn = callTurn;
+  stopRingtone(); callId = null; clearTimeout(callPollTimer);
+  callStatus(msg + (callTimer ? ' (' + fmtCallTime((Date.now() - callConnectedAt) / 1000) + ')' : ''));
+  clearInterval(callTimer);
+  setTimeout(() => { if (turn === callTurn) cleanupCall(); }, ms);
 }
 
 // Vérifie régulièrement les appels entrants (quand l'app est ouverte).
 let incomingTimer = null;
 function startIncomingCallWatch() {
   clearInterval(incomingTimer);
-  incomingTimer = setInterval(checkIncomingCall, 3000);
+  let n = 0;
+  incomingTimer = setInterval(() => {
+    n++;
+    if (PUSH_OK ? document.hidden || n % 4 : (document.hidden || callBusy()) && n % 2) return; // le téléphone est déjà prévenu des appels par une notification
+    checkIncomingCall();
+  }, 3000);
 }
+const callBusy = () => Boolean(callPc || GCALL || callStream || (callId && callRole === 'caller'));
 // Aussi quand Eaji est en arrière-plan (le téléphone vérifie moins souvent ; la notification push prend le relais).
+let NATIVE_ANSWER = null; // appel décroché sur l'écran d'appel du téléphone : inutile de sonner encore
 async function checkIncomingCall() {
-  if (!CREATOR_TOKEN || callPc || incomingCall) return;
+  if (!CREATOR_TOKEN || incomingCall || SECOND_CALL || (callBusy() && !callConnectedAt && !GCALL)) return;
   try {
     const { call } = await apiCall('/api/calls/incoming');
-    if (!call || incomingCall || callPc) return;
-    incomingCall = call; callId = call.id; callKind = call.kind; callRole = 'callee'; callIceOut = []; callIceSeen = 0;
-    showCallOverlay(call.caller_name, call.kind === 'video' ? 'Appel vidéo entrant…' : 'Appel audio entrant…', call.kind);
-    setCallButtons('incoming');
+    if (!call || incomingCall || SECOND_CALL) return;
+    if (callBusy()) return showSecondCall(call); // déjà en communication : l'appel en cours n'est pas coupé
+    openIncomingCall(call);
+    if (NATIVE_ANSWER === call.id) return;
     startRingtone('entrant'); // sonne et vibre jusqu'à ce qu'on décroche ou refuse
     notifyIncomingCall(call);
-    // L'appelant a peut-être raccroché ; après « Décrocher », on reçoit aussi ses chemins réseau.
-    callPollTimer = setInterval(async () => {
-      try {
-        const c = (await apiCall(`/api/calls/${callId}`)).call;
-        if (['missed', 'ended'].includes(c.status) && !callPc) { stopRingtone(); document.getElementById('call-status').textContent = 'Appel manqué.'; setTimeout(cleanupCall, 1200); clearInterval(callPollTimer); return; }
-        if (c.status === 'accepted' && !callPc && !ACCEPTING) { stopRingtone(); document.getElementById('call-status').textContent = i18nT('Répondu sur un autre appareil.'); setTimeout(cleanupCall, 1500); clearInterval(callPollTimer); return; }
-        if (c.status === 'ended' && callPc) { document.getElementById('call-status').textContent = 'Appel terminé.' + (callTimer ? ' (' + fmtCallTime((Date.now() - callConnectedAt) / 1000) + ')' : ''); setTimeout(cleanupCall, 1200); clearInterval(callPollTimer); return; }
-        if (callPc) await applyRemoteIce(c.ice);
-      } catch (e) {}
-    }, 1000);
   } catch (e) { /* réseau momentanément indisponible */ }
+}
+function openIncomingCall(call) {
+  incomingCall = call; callId = call.id; callKind = call.conf_id ? 'audio' : call.kind; callRole = 'callee'; callIceOut = []; callIceSeen = 0;
+  callOther = { id: call.caller_id, name: call.caller_name };
+  showCallOverlay(call.caller_name, call.conf_id ? i18nT('Appel à plusieurs entrant…') + ((call.with_names || []).length ? ' ' + i18nF('Avec {0}', call.with_names.join(', ')) : '')
+    : call.kind === 'video' ? 'Appel vidéo entrant…' : 'Appel audio entrant…', callKind);
+  setCallButtons('incoming');
+  callPollSoon(1000); // l'appelant a peut-être raccroché ; après « Décrocher », on reçoit aussi ses chemins réseau
 }
 
 let ACCEPTING = false;
@@ -6519,28 +7036,40 @@ async function acceptCall() {
   ACCEPTING = true;
   document.getElementById('call-accept').disabled = true;
   stopRingtone();
-  document.getElementById('call-status').textContent = i18nT('Connexion…');
+  callStatus(i18nT('Connexion…'));
   try {
     callStream = await openMedia(callKind);
+    nativeCallStarted(callOther.name, callKind);
+    if (incomingCall.conf_id) {
+      // Appel à plusieurs : on décroche, puis on se relie à chaque personne déjà présente.
+      await apiCall(`/api/calls/${callId}/answer`, { method: 'POST', body: { answer: '' } });
+      ACCEPTING = false;
+      return await callEnterConf(incomingCall.conf_id);
+    }
     callPc = await buildPeer(callKind);
-    await callPc.setRemoteDescription({ type: 'offer', sdp: incomingCall.offer_sdp });
+    await callPc.setRemoteDescription({ type: 'offer', sdp: callLightSdp(incomingCall.offer_sdp) });
     await callPc.setLocalDescription(await callPc.createAnswer());
     await waitIceGathering(callPc);
-    await apiCall(`/api/calls/${callId}/answer`, { method: 'POST', body: { answer: callPc.localDescription.sdp } });
+    await apiCall(`/api/calls/${callId}/answer`, { method: 'POST', body: { answer: callLightSdp(callPc.localDescription.sdp) } });
     setCallButtons('active');
     flushIce();
     watchConnection();
   } catch (e) {
-    document.getElementById('call-status').textContent = e.message;
-    setTimeout(() => hangUp(), 1800);
+    callStatus(e.message);
+    const turn = callTurn; setTimeout(() => { if (turn === callTurn) hangUp(); }, 1800);
   } finally { ACCEPTING = false; }
 }
 async function rejectCall() {
   if (callId) apiCall(`/api/calls/${callId}/reject`, { method: 'POST' }).catch(() => {});
   cleanupCall();
 }
+// La fin de l'appel est renvoyée si Internet est coupé à ce moment-là : l'autre téléphone n'attend pas pour rien.
+function callEndOnServer(id, tries = 6) {
+  if (!id) return;
+  apiCall(`/api/calls/${id}/end`, { method: 'POST' }).catch((e) => { if (!e.status && tries > 1) setTimeout(() => callEndOnServer(id, tries - 1), 5000); });
+}
 async function hangUp() {
-  if (callId) apiCall(`/api/calls/${callId}/end`, { method: 'POST' }).catch(() => {});
+  callEndOnServer(callId);
   cleanupCall();
 }
 function toggleMute() {
@@ -6550,14 +7079,20 @@ function toggleMute() {
   track.enabled = !track.enabled;
   document.getElementById('call-mute').textContent = track.enabled ? '🎙️ Micro' : '🔇 Muet';
 }
-function cleanupCall() {
+// keep : la communication continue dans un appel à plusieurs (le micro et la liaison restent ouverts).
+function cleanupCall(keep) {
+  callTurn++;
   stopRingtone();
-  resetSpeaker();
-  clearInterval(callPollTimer); clearInterval(callTimer); clearTimeout(callIceTimer); clearTimeout(callWatch);
-  callTimer = null; callIceTimer = null; callWatch = null; callIceOut = []; callIceSeen = 0; callConnectedAt = 0;
-  try { callPc?.close(); } catch (e) {}
-  callStream?.getTracks().forEach(t => t.stop());
-  callPc = null; callStream = null; callId = null; incomingCall = null; callRole = null; ACCEPTING = false;
+  if (keep !== true) resetSpeaker();
+  clearTimeout(callPollTimer); clearInterval(callTimer); clearTimeout(callIceTimer); clearTimeout(callWatch); clearTimeout(callRetryTimer);
+  callTimer = null; callIceTimer = null; callWatch = null; callRetryTimer = null; callIceOut = []; callIceSeen = 0; callConnectedAt = 0;
+  callSeq = 0; callHasAnswer = false; callHasRestart = false; callLostAt = 0; callRestartedAt = 0; callGoneAt = 0;
+  if (keep !== true) {
+    try { callPc?.close(); } catch (e) {}
+    callStream?.getTracks().forEach(t => t.stop());
+  }
+  callPc = null; callStream = null; callId = null; incomingCall = null; callRole = null; callOther = null; ACCEPTING = false;
+  if (keep === true) boostElement(document.getElementById('remote-audio'), false); // le son passe par l'appel à plusieurs, pas deux fois
   document.getElementById('remote-audio').srcObject = null;
   document.getElementById('remote-video').srcObject = null;
   document.getElementById('local-video').srcObject = null;
@@ -6565,11 +7100,132 @@ function cleanupCall() {
   document.getElementById('call-timer').textContent = '';
   document.getElementById('call-mute').textContent = '🎙️ Micro';
   document.getElementById('call-overlay').style.display = 'none';
+  if (keep === true) return;
+  callUnmini();
   if (MSG_PANE === 'calls' && document.getElementById('s-messages')?.classList.contains('active')) setTimeout(loadCallHistory, 800);
   nativeCallEnded();
 }
+// Application Android : pendant l'appel, une notification garde la communication en arrière-plan (écran éteint, autre application).
+function nativeCallStarted(name, kind) { try { if (window.EajiNative && window.EajiNative.callStarted) window.EajiNative.callStarted(String(name || 'Eaji'), kind === 'video' ? 'video' : 'audio'); } catch (e) { /* site seul */ } }
 // Application Android : appel terminé → Eaji ne reste pas affiché par-dessus l'écran verrouillé.
 function nativeCallEnded() { try { if (window.EajiNative && window.EajiNative.callEnded) window.EajiNative.callEnded(); } catch (e) { /* site seul */ } }
+window.addEventListener('eaji-call-action', (e) => { if (e.detail === 'raccrocher') callHangAny(); }); // « Raccrocher » sur la notification du téléphone
+// En arrière-plan, le son continue et l'image s'arrête (la caméra est coupée par le téléphone, et cela économise les mégas).
+document.addEventListener('visibilitychange', () => {
+  const v = callStream && callStream.getVideoTracks()[0]; if (v) v.enabled = !document.hidden;
+  if (!document.hidden && callPc) { callPollSoon(0); playRemoteAudio(false); }
+});
+
+// ---- Réduire l'appel : on continue à parler en utilisant Eaji ----
+let CALL_MINI = false;
+const callHangAny = () => (GCALL ? leaveGroupCall() : hangUp());
+function callMinimize() {
+  if (!callBusy()) return;
+  CALL_MINI = true;
+  document.getElementById('call-overlay').style.display = 'none';
+  document.getElementById('gcall').style.display = 'none';
+  document.getElementById('call-mini').style.display = 'flex';
+  callMiniUpdate();
+}
+function callUnmini() { CALL_MINI = false; document.getElementById('call-mini').style.display = 'none'; }
+function callShow() {
+  callUnmini();
+  document.getElementById(GCALL ? 'gcall' : 'call-overlay').style.display = 'flex';
+}
+function callMiniUpdate() {
+  if (!CALL_MINI) return;
+  const since = GCALL ? GCALL.since : callConnectedAt;
+  document.getElementById('call-mini-name').textContent = document.getElementById(GCALL ? 'gcall-title' : 'call-title').textContent;
+  document.getElementById('call-mini-st').textContent = callLostAt || !since ? document.getElementById(GCALL ? 'gcall-status' : 'call-status').textContent : fmtCallTime((Date.now() - since) / 1000);
+}
+
+// ---- Ajouter d'autres personnes : l'appel à deux devient un appel à plusieurs (audio, 8 personnes au plus) ----
+async function callEnsureConf() {
+  if (GCALL) { if (GCALL.adhoc) return; throw new Error(i18nT('Dans un appel de groupe, tous les membres peuvent déjà entrer.')); }
+  if (!callId || !callPc) throw new Error(i18nT('Attends que la personne ait décroché pour ajouter quelqu\'un.'));
+  const { confId } = await apiCall(`/api/calls/${callId}/conf`, { method: 'POST' });
+  if (!GCALL) await callEnterConf(confId);
+}
+function callAddOpen() { openPicker('call'); }
+async function callAddOne(p) {
+  if (GCALL && GCALL.pcs[p.id]) return callShow();
+  if (callOther && callOther.id === p.id) return callShow();
+  if (!window.confirm(i18nF('Tu es déjà en communication. Ajouter {0} à l\'appel ?', p.name))) return;
+  return callAddPeople([p.id]);
+}
+async function callAddPeople(ids) {
+  try {
+    await callEnsureConf();
+    callShow();
+    for (const id of ids) {
+      try { const r = await apiCall(`/api/group-calls/${GCALL.id}/add`, { method: 'POST', body: { creatorId: id } }); if (r.callId && GCALL) GCALL.rows.push(r.callId); }
+      catch (e) { showToast(e.message); }
+    }
+    gcallSoon(0);
+  } catch (e) { showToast(e.message); }
+}
+// Passe à l'appel à plusieurs. Si la communication à deux est établie, elle continue telle quelle (même liaison, même micro).
+async function callEnterConf(confId) {
+  if (GCALL || !callStream) return;
+  const r = await apiCall(`/api/group-calls/${confId}/join`, { method: 'POST' });
+  if (GCALL || !callStream) return;
+  const pc = callPc, other = callOther, stream = callStream, rowId = callId, linked = Boolean(pc && pc.currentRemoteDescription);
+  const remote = document.getElementById('remote-audio').srcObject, wasMini = CALL_MINI;
+  stream.getVideoTracks().forEach((t) => { stream.removeTrack(t); t.stop(); }); // à plusieurs, l'appel est audio
+  GCALL = { id: confId, adhoc: true, rows: [rowId], stream, pcs: {}, names: {}, lost: {}, tried: {}, seen: {}, ice: null, since: callConnectedAt || Date.now(), muted: stream.getAudioTracks().some((t) => !t.enabled) };
+  if (linked) {
+    GCALL.pcs[other.id] = pc; GCALL.names[other.id] = other.name;
+    pc.onicecandidate = null; pc.ontrack = null;
+    pc.onconnectionstatechange = pc.oniceconnectionstatechange = () => gcallLink(other.id, pc);
+    if (pc.connectionState !== 'connected') GCALL.lost[other.id] = Date.now();
+    if (remote) gcallAudio(other.id, remote);
+  } else if (pc) { try { pc.close(); } catch (e) {} }
+  cleanupCall(true);
+  document.getElementById('gcall-title').textContent = i18nT('Appel à plusieurs');
+  document.getElementById('gcall-mute').textContent = GCALL.muted ? '🔇 Micro coupé' : '🎙️ Micro';
+  document.getElementById('gcall-add').style.display = '';
+  if (wasMini) callMinimize(); else document.getElementById('gcall').style.display = 'flex';
+  nativeCallStarted(i18nT('Appel à plusieurs'), 'audio');
+  await gcallMeet(r.others);
+}
+
+// ---- Deuxième appel reçu pendant une communication ----
+let SECOND_CALL = null, SECOND_TIMER = null;
+function showSecondCall(call) {
+  if (GCALL && call.conf_id === GCALL.id) return;
+  SECOND_CALL = call;
+  document.getElementById('call2-name').textContent = call.caller_name;
+  document.getElementById('call2-add').style.display = call.conf_id || (GCALL && !GCALL.adhoc) ? 'none' : ''; // déjà dans un autre appel à plusieurs
+  document.getElementById('call2').style.display = 'block';
+  notifPing();
+  clearInterval(SECOND_TIMER);
+  SECOND_TIMER = setInterval(async () => {
+    const c = SECOND_CALL; if (!c) return;
+    try { const { call: s } = await apiCall(`/api/calls/${c.id}?s=0&i=0`); if (SECOND_CALL === c && s.status !== 'ringing') hideSecondCall(); } catch (e) { /* réseau */ }
+  }, 2500);
+}
+function hideSecondCall() { SECOND_CALL = null; clearInterval(SECOND_TIMER); document.getElementById('call2').style.display = 'none'; }
+async function secondCallAdd() {
+  const c = SECOND_CALL; if (!c) return;
+  hideSecondCall();
+  try {
+    await callEnsureConf();
+    await apiCall(`/api/group-calls/${GCALL.id}/attach`, { method: 'POST', body: { callId: c.id } });
+    GCALL.rows.push(c.id); callShow(); gcallSoon(0);
+  } catch (e) { showToast(e.message); }
+}
+async function secondCallSwitch() {
+  const c = SECOND_CALL; if (!c) return;
+  hideSecondCall();
+  if (GCALL) await leaveGroupCall(); else hangUp();
+  openIncomingCall(c);
+  acceptCall();
+}
+function secondCallRefuse() {
+  const c = SECOND_CALL; if (!c) return;
+  hideSecondCall();
+  apiCall(`/api/calls/${c.id}/reject`, { method: 'POST' }).catch(() => {});
+}
 
 // ==== Paiements : historique réel et demande de retrait ====
 async function loadPayments() {
@@ -9516,18 +10172,41 @@ async function pubGo() {
 async function openSharedIntoEaji() {
   if (new URLSearchParams(location.search).get('shared') !== '1') return;
   history.replaceState(null, '', location.pathname);
+  if (nativeShareReady()) return openNativeShare(); // application Android
   let cache;
   try { cache = await caches.open('eaji-share'); } catch (e) { return; }
   const fr = await cache.match('./shared-file'), tr = await cache.match('./shared-text');
   const text = tr ? await tr.text() : '';
   for (const k of await cache.keys()) await cache.delete(k);
-  if (fr) {
-    const blob = await fr.blob();
-    const name = decodeURIComponent(fr.headers.get('X-Name') || 'fichier');
-    const type = blob.type || '';
-    const t = /^image\//.test(type) ? 'photo' : /^audio\//.test(type) ? 'musique' : 'video_courte';
+  let f = null;
+  if (fr) { const blob = await fr.blob(); f = new File([blob], decodeURIComponent(fr.headers.get('X-Name') || 'fichier'), { type: blob.type || '' }); }
+  return sharedToPublish(f, text);
+}
+// Application Android : « Partager » → Eaji. L'application donne le fichier à la page (il ne quitte pas le téléphone tant qu'il n'est pas publié).
+const nativeShareReady = () => Boolean(window.EajiNative && typeof window.EajiNative.shared === 'function');
+async function openNativeShare() {
+  let d = null;
+  try { d = JSON.parse(window.EajiNative.shared() || 'null'); } catch (e) { d = null; }
+  if (!d) return;
+  if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi : ton fichier t\'attend pour être publié.')); // repris après la connexion
+  let f = null;
+  if (d.files && d.files[0]) {
+    showToast(i18nT('Préparation du fichier…'));
+    try {
+      const r = await fetch('/_partage/0', { cache: 'no-store' }); if (!r.ok) throw new Error('lecture');
+      const blob = await r.blob(); if (!blob.size) throw new Error('vide');
+      f = new File([blob], d.files[0].name || 'fichier', { type: d.files[0].type || blob.type || '' });
+    } catch (e) { try { window.EajiNative.sharedDone(); } catch (x) { /* déjà fait */ } return showToast(i18nT('Ce fichier n\'a pas pu être lu. Réessaie, ou choisis-le depuis « Publier ».')); }
+  }
+  try { window.EajiNative.sharedDone(); } catch (e) { /* déjà fait */ }
+  if (d.files && d.files.length > 1) setTimeout(() => showToast(i18nT('Un fichier à la fois : le premier est prêt à être publié.')), 2500);
+  return sharedToPublish(f, d.text || '');
+}
+async function sharedToPublish(f, text) {
+  if (f) {
+    const type = f.type || '';
+    const t = /^image\//.test(type) ? 'photo' : /^audio\//.test(type) ? 'musique' : type === 'application/pdf' ? 'pdf' : 'video_courte';
     pickPubType(t, true);
-    const f = new File([blob], name, { type });
     const dt = new DataTransfer(); dt.items.add(f);
     document.getElementById('up-file').files = dt.files;
     const link = (text.match(/https?:\/\/\S+/) || [''])[0];
@@ -9541,6 +10220,9 @@ async function openSharedIntoEaji() {
     const box = document.getElementById('imp-url');
     if (box) { box.value = link; box.scrollIntoView({ block: 'center' }); }
     showToast(i18nT('Lien reçu : touche « Télécharger avec le lien et Publier ».'));
+  } else if (text.trim()) { // un texte partagé : publication texte déjà remplie
+    pickPubType('publication', true);
+    const ta = document.getElementById('up-title'); if (ta && !ta.value) { ta.value = text.trim(); ta.dispatchEvent(new Event('input', { bubbles: true })); }
   }
 }
 function pubResumeAfterKill() {
@@ -11506,23 +12188,84 @@ async function loadNotifications() {
     ICON_COUNTS.notifs = d.unread || 0; syncIconBadge();
     badge.textContent = d.unread > 9 ? '9+' : d.unread;
     badge.style.display = d.unread ? 'flex' : 'none';
+    NOTIFS = d.items;
+    if (NOTIF_REPLY && document.getElementById('notif-panel').style.display === 'block') return; // réponse en train d'être écrite : la liste ne bouge pas
+    NOTIF_REPLY = null;
     document.getElementById('notif-list').innerHTML = d.items.map(n => `
-      <div class="notif-item${n.read_at ? '' : ' unread'}" onclick="openNotification('${escapeHtml(n.link || '')}')">
-        <div>${escapeHtml(n.text)}</div><div class="sub">${new Date(n.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</div>
+      <div class="notif-item${n.read_at ? '' : ' unread'}" data-nid="${Number(n.id)}" onclick="openNotification('${escapeHtml(n.link || '')}')">
+        <div>${notifTextHtml(n)}</div><div class="sub">${new Date(n.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</div>
+        ${n.from ? `<button class="notif-rep" onclick="event.stopPropagation();notifReply(${Number(n.id)})">${escapeHtml(i18nT('↩ Répondre'))}</button>` : ''}
       </div>`).join('') || '<p class="feed-type" style="padding:12px 0;">Aucune notification pour le moment.</p>';
   } catch (e) { /* hors ligne */ }
+}
+// Toucher un nom (ou « Répondre ») : on lit ses derniers messages et on lui répond ici, sans ouvrir Messages.
+let NOTIFS = [], NOTIF_REPLY = null;
+function notifTextHtml(n) {
+  const t = escapeHtml(i18nT(n.text)); if (!n.from) return t;
+  const name = escapeHtml(n.from.name), i = t.indexOf(name);
+  return i < 0 ? t : `${t.slice(0, i)}<b class="notif-who" translate="no" onclick="event.stopPropagation();notifReply(${Number(n.id)})">${name}</b>${t.slice(i + name.length)}`;
+}
+function notifCloseReply() {
+  document.querySelectorAll('#notif-list .notif-box').forEach((x) => x.remove());
+  NOTIF_REPLY = null;
+}
+async function notifReply(nid) {
+  const n = NOTIFS.find((x) => Number(x.id) === nid), row = document.querySelector(`#notif-list .notif-item[data-nid="${nid}"]`);
+  if (!n || !n.from || !row) return;
+  const again = NOTIF_REPLY === nid;
+  notifCloseReply();
+  if (again) return;
+  NOTIF_REPLY = nid;
+  const box = document.createElement('div');
+  box.className = 'notif-box';
+  box.onclick = (e) => e.stopPropagation();
+  box.innerHTML = `<div class="notif-box-top">${avatarHtml(n.from.name, n.from.photoUrl, 30)}<b translate="no">${escapeHtml(n.from.name)}</b>
+      <button class="mini-btn" data-k="profil">${escapeHtml(i18nT('Voir le profil'))}</button><button class="mini-btn" data-k="x" aria-label="${escapeHtml(i18nT('Fermer'))}">✕</button></div>
+    <div class="notif-msgs"></div>
+    <div class="notif-line"><textarea class="field" rows="1" placeholder="${escapeHtml(i18nT('Écris ta réponse…'))}"></textarea><button aria-label="${escapeHtml(i18nT('Envoyer'))}">➤</button></div>`;
+  box.querySelector('[data-k="x"]').onclick = notifCloseReply;
+  box.querySelector('[data-k="profil"]').onclick = () => { notifCloseReply(); document.getElementById('notif-panel').style.display = 'none'; openCreatorProfile(n.from.id); };
+  row.appendChild(box);
+  const ta = box.querySelector('textarea'), send = box.querySelector('.notif-line button'), msgs = box.querySelector('.notif-msgs');
+  ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(110, ta.scrollHeight + 2) + 'px'; };
+  const show = async () => {
+    const d = await apiCall(`/api/messages/${n.from.id}/recent`, { pin: true }).catch(() => null);
+    if (!d || !box.isConnected) return;
+    msgs.innerHTML = d.messages.map((m) => `<div class="${m.mine ? 'mine' : ''}"><span translate="no">${escapeHtml(m.voice ? '🎤 ' + i18nT('Message vocal') : (m.text || '').slice(0, 400) || (m.file ? '📎 ' + m.file : m.shared ? '🔗 ' + i18nT('Publication partagée') : ''))}</span><small>${escapeHtml(msgWhen(m.created_at))}</small></div>`).join('');
+    msgs.scrollTop = msgs.scrollHeight;
+  };
+  send.onclick = async () => {
+    const text = ta.value.trim(); if (!text || send.disabled) return;
+    send.disabled = true;
+    try {
+      if (!navigator.onLine) throw offlineError();
+      await apiCall(`/api/messages/${n.from.id}`, { method: 'POST', body: { text } });
+      ta.value = ''; ta.style.height = ''; showToast(i18nT('Réponse envoyée.'));
+      await show();
+    } catch (e) {
+      if (isOfflineErr(e)) {
+        try { await queueOutbox({ kind: 'dm', group: null, contact: n.from.id, text }); ta.value = ''; showToast(i18nT("📴 Pas d'Internet : ta réponse partira toute seule dès le retour de la connexion.")); }
+        catch (e2) { showToast(e2.message); }
+      } else showToast(e.message);
+    } finally { send.disabled = false; }
+  };
+  show();
+  ta.focus({ preventScroll: true });
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function startNotifications() {
   loadNotifications();
   startUnreadWatch();
   syncPush();
   clearInterval(NOTIF_TIMER);
-  NOTIF_TIMER = setInterval(loadNotifications, 30000);
+  let n = 0;
+  NOTIF_TIMER = setInterval(() => { if (++n % (PUSH_OK ? 4 : 1) === 0 && !(PUSH_OK && document.hidden)) loadNotifications(); }, 30000);
 }
 async function toggleNotifications() {
   const panel = document.getElementById('notif-panel');
   const open = panel.style.display !== 'block';
   panel.style.display = open ? 'block' : 'none';
+  notifCloseReply();
   if (open) {
     await loadNotifications();
     apiCall('/api/notifications/read-all', { method: 'POST' }).then(() => {
@@ -11533,6 +12276,7 @@ async function toggleNotifications() {
 }
 function openNotification(link) {
   document.getElementById('notif-panel').style.display = 'none';
+  notifCloseReply();
   if (!link) return;
   const [kind, id] = link.split(':');
   if (link.startsWith('s-')) document.querySelector(`.tab[data-target="${link}"]`)?.click();
@@ -11541,20 +12285,29 @@ function openNotification(link) {
   else if (kind === 'group') { document.querySelector('.tab[data-target="s-messages"]').click(); openGroup(id); }
   else if (kind === 'live') openLive(id);
   else if (kind === 'support') openSupport(id);
-  else if (kind === 'post') openSharedContent(id); // nouvelle publication d'un créateur suivi
+  else if (kind === 'post' || kind === 'content') openSharedContent(id); // nouvelle publication d'un créateur suivi, republication
   else if (kind === 'answer') answerFromNative(id); // « Répondre » sur l'écran d'appel de l'application Android
+  else if (kind === 'rappel') callBackFromNative(id); // « Rappeler » sur la notification d'appel manqué
+}
+async function callBackFromNative(id) {
+  let name = '';
+  try { name = (await apiCall(`/api/creators/${id}/public`)).name; } catch (e) { return showToast(e.message); }
+  document.querySelector('.tab[data-target="s-messages"]').click();
+  callBack(id, name, 'audio');
 }
 // Application Android : « Répondre » sur l'écran d'appel natif → Eaji s'ouvre et décroche tout de suite.
 async function answerFromNative(callId) {
+  NATIVE_ANSWER = callId || null;
   for (let i = 0; i < 16; i++) {
     if (CREATOR_TOKEN) {
-      if (!incomingCall && !callPc) await checkIncomingCall();
+      if (!incomingCall && !SECOND_CALL) await checkIncomingCall();
+      if (SECOND_CALL) return callShow(); // déjà en communication : ajouter, ou raccrocher et répondre
       if (incomingCall && (!callId || incomingCall.id === callId)) { acceptCall(); return; }
     }
     await new Promise((r) => setTimeout(r, 500));
   }
   showToast(i18nT('📞 Appel manqué : l\'appelant a raccroché.'));
-  nativeCallEnded();
+  if (!callBusy()) nativeCallEnded();
 }
 
 // ==== Application installable (écran d'accueil du téléphone) ====
@@ -11602,7 +12355,7 @@ document.addEventListener('click', (e) => {
   const m = document.getElementById('app-menu');
   if (m && m.style.display === 'block' && !e.target.closest('#app-menu') && !e.target.closest('[onclick="toggleAppMenu()"]')) m.style.display = 'none';
   const n = document.getElementById('notif-panel');
-  if (n && n.style.display === 'block' && !e.target.closest('#notif-panel') && !e.target.closest('.bell')) n.style.display = 'none';
+  if (n && n.style.display === 'block' && e.target.isConnected && !e.target.closest('#notif-panel') && !e.target.closest('.bell')) { n.style.display = 'none'; notifCloseReply(); }
 });
 
 function fillUiLangSelects() {
@@ -12184,6 +12937,18 @@ let CHAT_GROUP_ID = null;      // groupe ouvert (sinon dmContactId = conversatio
 let CHAT_GROUP_INFO = null;
 let CHAT_MESSAGES = [];
 
+// Date et heure d'un message ou d'un appel : « Aujourd'hui 14:05 », « Hier 09:12 », « 21/12/2026 14:05 ».
+function msgWhen(t) {
+  const d = new Date(t), now = new Date(); if (!t || isNaN(d)) return '';
+  const lang = I18N.lang || 'fr', day = (x) => Date.UTC(x.getFullYear(), x.getMonth(), x.getDate());
+  const h = d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }), n = Math.round((day(now) - day(d)) / 86400000);
+  return `${n === 0 ? i18nT('Aujourd\'hui') : n === 1 ? i18nT('Hier') : d.toLocaleDateString(lang, { day: '2-digit', month: '2-digit', year: 'numeric' })} ${h}`;
+}
+// Dernier message d'une liste : « Envoyé · Hier 09:12 » ou « Reçu · 21/12/2026 14:05 ».
+function lastMsgWhen(t, mine) {
+  const w = msgWhen(t); if (!w) return '';
+  return `<small class="conv-when" translate="no">${escapeHtml(mine === true ? i18nT('Envoyé') + ' · ' : mine === false ? i18nT('Reçu') + ' · ' : '')}${escapeHtml(w)}</small>`;
+}
 function avatarHtml(name, photo, size = 36) {
   return `<span class="chat-av" style="width:${size}px;height:${size}px;${photo ? `background-image:url('${escapeHtml(photo)}');color:transparent;` : ''}">${escapeHtml((name || '?')[0].toUpperCase())}</span>`;
 }
@@ -12230,7 +12995,6 @@ async function loadMissedCalls() {
 }
 // Lignes du journal des appels (partie « 📞 Appels » et appels avec les contacts dans « 👥 Groupes »).
 function renderCallRows(box, calls, empty) {
-  const when = (t) => new Date(t).toLocaleString(I18N.lang || 'fr', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const RES = {
     repondu: (c) => (c.outgoing ? i18nT('↗ Appel sortant') : i18nT('↙ Appel entrant')) + ' · ' + fmtCallTime(c.durationSeconds),
     en_cours: () => i18nT('📞 En cours'),
@@ -12242,7 +13006,7 @@ function renderCallRows(box, calls, empty) {
   box.innerHTML = calls.map((c) => `<div class="call-row${c.result === 'manque' ? ' missed' : ''}">
         ${avatarHtml(c.otherName, c.otherPhotoUrl)}
         <div class="grow"><b translate="no">${escapeHtml(c.otherName)}</b>
-          <span class="call-dir">${c.kind === 'video' ? '🎥 ' : '📞 '}${escapeHtml((RES[c.result] || RES.sonne)(c))} · ${escapeHtml(when(c.at))}</span></div>
+          <span class="call-dir">${c.kind === 'video' ? '🎥 ' : '📞 '}${escapeHtml((RES[c.result] || RES.sonne)(c))}</span>${lastMsgWhen(c.at)}</div>
         <button class="call-btn" title="${escapeHtml(i18nT('Appel audio'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'audio')">📞</button>
         <button class="call-btn" title="${escapeHtml(i18nT('Appel vidéo'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'video')">🎥</button>
       </div>`).join('') || `<p class="feed-empty">${escapeHtml(empty)}</p>`;
@@ -12296,7 +13060,7 @@ async function loadConversations() {
     listEl.innerHTML = annHtml + mine.map((c) => `
         <div class="conv-item conv-row${c.unread ? ' unread' : ''}" style="position:relative;" onclick="openConversation('${escapeHtml(c.other_id)}', this.dataset.name)" data-name="${escapeHtml(c.other_name)}">
           ${avatarHtml(c.other_name, c.otherPhotoUrl)}${c.online ? '<i class="conv-online" title="En ligne"></i>' : ''}
-          <div class="grow"><b>${escapeHtml(c.other_name)}${c.unread ? ` <em class="conv-unread">${c.unread}</em>` : ''}</b><span>${c.last_mine ? (c.last_read ? '<i class="dm-ticks read">✓✓</i> ' : '<i class="dm-ticks">✓</i> ') : ''}${escapeHtml(c.last_text || '')}</span></div>
+          <div class="grow"><b>${escapeHtml(c.other_name)}${c.unread ? ` <em class="conv-unread">${c.unread}</em>` : ''}</b><span>${c.last_mine ? (c.last_read ? '<i class="dm-ticks read">✓✓</i> ' : '<i class="dm-ticks">✓</i> ') : ''}${escapeHtml(c.last_text || '')}</span>${lastMsgWhen(c.created_at, Boolean(c.last_mine))}</div>
         </div>`).join('') + (mine.length || annHtml ? '' :
       '<p class="feed-empty">Aucune conversation. Touche « Écrire » sur une publication du fil, ou va dans « 👥 Groupes » pour écrire à tes contacts.</p>');
     renderGroupList(groups);
@@ -12313,7 +13077,7 @@ function renderGroupList(groups) {
         <div class="conv-item conv-row${g.unread ? ' unread' : ''}" onclick="openGroup('${escapeHtml(g.id)}')">
           <span class="chat-av group">👥</span>
           <div class="grow"><b>${escapeHtml(g.name)}</b> <small style="color:var(--muted);">· ${g.members} membres</small>${g.unread ? `<em class="conv-unread">${g.unread}</em>` : ''}
-            <span>${g.active_call ? '📞 Appel en cours — touche pour rejoindre' : escapeHtml(g.last_audio ? '🎤 Message vocal' : (g.last_text || (g.last_file ? '📎 ' + g.last_file : '')))}</span></div>
+            <span>${g.active_call ? '📞 Appel en cours — touche pour rejoindre' : escapeHtml(g.last_audio ? '🎤 Message vocal' : (g.last_text || (g.last_file ? '📎 ' + g.last_file : '')))}</span>${lastMsgWhen(g.last_at)}</div>
         </div>`).join('') || `<p class="feed-empty">${escapeHtml(i18nT('Aucun groupe. Touche « 👥 Nouveau groupe ».'))}</p>`;
 }
 // 👥 Groupes : verrou (code secret), contacts du téléphone qui utilisent Eaji, groupes.
@@ -12324,6 +13088,7 @@ async function loadGroupsPane() {
   document.getElementById('grp-lock').style.display = locked ? 'block' : 'none';
   document.getElementById('grp-body').style.display = locked ? 'none' : 'block';
   document.getElementById('grp-lock-toggle').checked = Boolean(st && st.groupsLocked);
+  document.getElementById('grp-notif-toggle').checked = Boolean(st && st.groupsNotif);
   if (locked) return;
   loadPhoneContacts();
   loadContactCalls();
@@ -12349,7 +13114,7 @@ async function loadPhoneContacts() {
         <div class="conv-item conv-row ct-eaji${c.unread ? ' unread' : ''}" style="position:relative;">
           ${avatarHtml(c.name, c.photoUrl, 42)}${c.online ? '<i class="conv-online" title="En ligne"></i>' : ''}
           <div class="grow" data-name="${escapeHtml(c.name)}" onclick="openConversation('${escapeHtml(c.id)}', this.dataset.name)"><b translate="no">${escapeHtml(c.name)}${c.unread ? ` <em class="conv-unread">${c.unread}</em>` : ''}</b>
-            <span>${escapeHtml(c.last || i18nT('Contact sur Eaji · touche pour écrire'))}</span></div>
+            <span>${escapeHtml(c.last || i18nT('Contact sur Eaji · touche pour écrire'))}</span>${c.last && c.lastAt ? lastMsgWhen(c.lastAt, Boolean(c.lastMine)) : ''}</div>
           <span class="ct-acts" data-id="${escapeHtml(c.id)}" data-name="${escapeHtml(c.name)}">
             <button class="call-btn" title="${escapeHtml(i18nT('Appel audio'))}" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'audio')">📞</button>
             <button class="call-btn" title="${escapeHtml(i18nT('Appel vidéo'))}" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'video')">🎥</button>
@@ -12511,6 +13276,17 @@ async function toggleGroupsLock(box) {
     showToast(d.groupsLocked ? i18nT('🔒 Tes groupes sont maintenant protégés par ton code secret.') : i18nT('Tes groupes ne sont plus protégés.'));
   } catch (e) { showToast(e.message); }
 }
+// Au départ, une notification dit seulement « Nouveau message dans tes Groupes ». Chacun peut choisir d'y voir le nom et le message.
+async function toggleGroupsNotif(box) {
+  const on = box.checked;
+  box.checked = !on; // remis seulement si c'est fait
+  try {
+    const d = await apiCall('/api/pin/groups-notif', { method: 'POST', body: { on } });
+    PIN_STATUS = { ...(PIN_STATUS || {}), groupsNotif: d.groupsNotif };
+    box.checked = d.groupsNotif;
+    showToast(i18nT(d.groupsNotif ? '🔔 Tes notifications montrent le nom et le message : tu peux répondre directement.' : '🔕 Tes notifications ne montrent plus le nom ni le message de tes contacts.'));
+  } catch (e) { showToast(e.message); }
+}
 
 function showThread(title) {
   dmLastCount = -1; dmSignature = '';
@@ -12620,8 +13396,8 @@ async function renderDmThread(force) {
     thread.innerHTML = msgs.map((m, i) => {
       const mine = m.sender_id === CREATOR_ID;
       const system = CHAT_GROUP_ID && !m.audioUrl && !m.fileUrl && /^(.+ a (créé|ajouté|quitté)|.+ a été retiré|📞 Appel vocal de groupe lancé)/.test(m.text || '') ;
-      if (system) return `<div class="dm-system">${escapeHtml(m.text)}</div>`;
-      const time = new Date(m.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      if (system) return `<div class="dm-system">${escapeHtml(m.text)} <small translate="no">${escapeHtml(msgWhen(m.created_at))}</small></div>`;
+      const time = `<span translate="no">${escapeHtml(msgWhen(m.created_at))}</span>`; // date et heure de chaque message
       if (m.deleted_at) {
         return `<div class="dm-bubble ${mine ? 'me' : 'them'} deleted">${CHAT_GROUP_ID && !mine ? `<div class="dm-sender">${escapeHtml(m.sender_name || '')}</div>` : ''}🚫 ${mine ? 'Tu as supprimé ce message' : 'Message supprimé'}<div class="dm-meta">${time}</div></div>`;
       }
@@ -12678,6 +13454,7 @@ async function deleteChatMessage(kind, id) {
 // Enregistre le fichier sur le téléphone.
 async function downloadChatFile(id) {
   const m = CHAT_MESSAGES.find(x => String(x.id) === String(id)); if (!m || !m.fileUrl) return;
+  if (window.EajiNative && nativeSave(m.downloadUrl || m.fileUrl, m.file_name || 'fichier')) return;
   const a = document.createElement('a');
   try {
     const blob = await (await fetch(m.downloadUrl || m.fileUrl)).blob();
@@ -12736,18 +13513,19 @@ async function sendChatFiles(input) {
 let PICKER = null; // { mode, kind, messageId, selected:Set, groups:Set }
 async function openPicker(mode, opts = {}) {
   PICKER = { mode, ...opts, selected: new Set(), groups: new Set(), extra: [] };
-  document.getElementById('picker-title').textContent = { group: 'Nouveau groupe', forward: 'Transférer à…', add: 'Ajouter des membres', share: 'Envoyer la publication à…' }[mode];
+  document.getElementById('picker-title').textContent = { group: 'Nouveau groupe', forward: 'Transférer à…', add: 'Ajouter des membres', share: 'Envoyer la publication à…', call: i18nT("Ajouter à l'appel") }[mode];
   document.getElementById('picker-name-wrap').style.display = mode === 'group' ? 'block' : 'none';
   document.getElementById('picker-name').value = '';
   document.getElementById('picker-search').value = '';
-  document.getElementById('picker-btn').textContent = { group: 'Créer le groupe', forward: 'Transférer', add: 'Ajouter', share: 'Envoyer' }[mode];
+  document.getElementById('picker-btn').textContent = { group: 'Créer le groupe', forward: 'Transférer', add: 'Ajouter', share: 'Envoyer', call: i18nT('📞 Appeler') }[mode];
+  document.getElementById('picker').style.zIndex = mode === 'call' ? 90 : ''; // par-dessus l'écran d'appel
   document.getElementById('picker-note-wrap').style.display = mode === 'share' ? 'block' : 'none';
   document.getElementById('picker-note').value = '';
   document.getElementById('picker').style.display = 'flex';
   document.getElementById('picker-list').innerHTML = '<p class="feed-type">Chargement…</p>';
   try {
     const [{ contacts }, g] = await Promise.all([apiCall('/api/contacts'), mode === 'forward' || mode === 'share' ? apiCall('/api/groups') : Promise.resolve({ groups: [] })]);
-    const already = mode === 'add' ? new Set((CHAT_GROUP_INFO?.members || []).map(m => m.id)) : new Set();
+    const already = mode === 'add' ? new Set((CHAT_GROUP_INFO?.members || []).map(m => m.id)) : mode === 'call' ? new Set([...(callOther ? [callOther.id] : []), ...(GCALL ? Object.keys(GCALL.pcs) : [])]) : new Set();
     PICKER.contacts = contacts.filter(c => !already.has(c.id));
     PICKER.groupList = g.groups;
     renderPicker();
@@ -12805,6 +13583,8 @@ async function confirmPicker() {
     } else if (PICKER.mode === 'add') {
       const r = await apiCall(`/api/groups/${CHAT_GROUP_ID}/members`, { method: 'POST', body: { memberIds: ids } });
       closePicker(); showToast(`${r.added} membre(s) ajouté(s).`); openGroupInfo();
+    } else if (PICKER.mode === 'call') {
+      closePicker(); if (ids.length) callAddPeople(ids);
     }
   } catch (e) { showToast(e.message); }
 }
@@ -12834,77 +13614,127 @@ async function leaveGroup() {
 }
 
 // ---- Appel vocal de groupe (chacun relié à chacun, audio seulement) ----
+// Sert aussi à l'appel à plusieurs lancé depuis un appel à deux (adhoc).
 let GCALL = null; // { id, groupId, stream, pcs:{}, timer, muted }
 async function startGroupCall() {
-  if (!CHAT_GROUP_ID || GCALL) return;
+  if (!CHAT_GROUP_ID || GCALL || callBusy()) return;
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (e) { return showToast('Autorise le micro pour participer à l\'appel.'); }
   let r;
   try { r = await apiCall(`/api/groups/${CHAT_GROUP_ID}/call`, { method: 'POST' }); }
   catch (e) { stream.getTracks().forEach(t => t.stop()); return showToast(e.message); }
-  GCALL = { id: r.callId, groupId: CHAT_GROUP_ID, stream, pcs: {}, names: {}, ice: await iceConfig(), muted: false };
-  document.getElementById('gcall-title').textContent = CHAT_GROUP_INFO ? CHAT_GROUP_INFO.name : 'Appel de groupe';
+  GCALL = { id: r.callId, groupId: CHAT_GROUP_ID, stream, pcs: {}, names: {}, lost: {}, tried: {}, seen: {}, ice: null, since: Date.now(), muted: false };
+  const title = CHAT_GROUP_INFO ? CHAT_GROUP_INFO.name : 'Appel de groupe';
+  document.getElementById('gcall-title').textContent = title;
+  document.getElementById('gcall-add').style.display = 'none'; // tous les membres du groupe sont déjà prévenus
   document.getElementById('gcall').style.display = 'flex';
+  nativeCallStarted(title, 'audio');
   // Le nouvel arrivant appelle chacune des personnes déjà présentes.
-  for (const o of r.others) { GCALL.names[o.id] = o.name; await gcallOffer(o.id); }
+  await gcallMeet(r.others);
+}
+async function gcallMeet(others) {
+  const g = GCALL;
+  g.ice = { ...(await iceConfig()), bundlePolicy: 'max-bundle' };
+  if (GCALL !== g) return;
   renderGcall();
-  GCALL.timer = setInterval(gcallTick, 1500);
+  g.clock = setInterval(() => { document.getElementById('gcall-timer').textContent = '⏱ ' + fmtCallTime((Date.now() - g.since) / 1000); callMiniUpdate(); }, 1000);
+  g.joinedAt = Date.now();
+  await Promise.all(others.filter((o) => !g.pcs[o.id]).map((o) => { g.names[o.id] = o.name; return gcallOffer(o.id).catch(() => {}); }));
+  if (GCALL !== g) return;
+  renderGcall();
+  gcallSoon(800);
+}
+function gcallAudio(id, stream) {
+  let a = document.getElementById('gaudio-' + id);
+  if (!a) { a = document.createElement('audio'); a.id = 'gaudio-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('gcall-audios').appendChild(a); }
+  a.srcObject = stream; a.play().catch(() => {});
+  if (SPEAKER_ON) applySpeaker();
 }
 function gcallPeer(id) {
-  const pc = new RTCPeerConnection(GCALL.ice);
-  GCALL.stream.getTracks().forEach(t => pc.addTrack(t, GCALL.stream));
-  pc.ontrack = (ev) => {
-    let a = document.getElementById('gaudio-' + id);
-    if (!a) { a = document.createElement('audio'); a.id = 'gaudio-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('gcall-audios').appendChild(a); }
-    a.srcObject = ev.streams[0]; a.play().catch(() => {});
-    if (SPEAKER_ON) applySpeaker();
-  };
-  if (GCALL.pcs[id]) GCALL.pcs[id].close();
-  GCALL.pcs[id] = pc;
+  const g = GCALL, pc = new RTCPeerConnection(g.ice);
+  g.stream.getTracks().forEach(t => pc.addTrack(t, g.stream));
+  pc.ontrack = (ev) => { if (GCALL === g && g.pcs[id] === pc) gcallAudio(id, ev.streams[0]); };
+  pc.onconnectionstatechange = () => gcallLink(id, pc);
+  if (g.pcs[id]) g.pcs[id].close();
+  g.pcs[id] = pc;
   return pc;
 }
-async function gcallOffer(id) {
-  const pc = gcallPeer(id);
-  await pc.setLocalDescription(await pc.createOffer());
-  await waitIceGathering(pc);
-  await apiCall(`/api/group-calls/${GCALL.id}/signal`, { method: 'POST', body: { to: id, kind: 'offer', sdp: pc.localDescription.sdp } }).catch(() => {});
+// Liaison avec une personne : établie, ou perdue (elle est alors refaite toute seule).
+function gcallLink(id, pc) {
+  const g = GCALL; if (!g || g.pcs[id] !== pc) return;
+  if (pc.connectionState === 'connected') { delete g.lost[id]; callTune(pc); }
+  else if (['disconnected', 'failed'].includes(pc.connectionState)) { if (!g.lost[id]) g.lost[id] = Date.now(); if (pc.connectionState === 'failed') g.lost[id] = 1; gcallSoon(300); }
+  renderGcall();
 }
+async function gcallOffer(id) {
+  const g = GCALL, pc = gcallPeer(id);
+  g.tried[id] = Date.now();
+  await pc.setLocalDescription(await pc.createOffer());
+  await waitIceGathering(pc, 4000, true);
+  if (GCALL !== g || g.pcs[id] !== pc) return;
+  await apiCall(`/api/group-calls/${g.id}/signal`, { method: 'POST', body: { to: id, kind: 'offer', sdp: callLightSdp(pc.localDescription.sdp) } }).catch(() => {});
+}
+async function gcallAnswer(s) {
+  const g = GCALL, id = s.from_id, mine = g.pcs[id];
+  // Les deux se sont appelés en même temps : un seul échange est gardé (le même des deux côtés).
+  if (mine && mine.signalingState === 'have-local-offer' && CREATOR_ID < id) return;
+  const pc = gcallPeer(id);
+  await pc.setRemoteDescription({ type: 'offer', sdp: callLightSdp(s.sdp) });
+  await pc.setLocalDescription(await pc.createAnswer());
+  await waitIceGathering(pc, 4000, true);
+  if (GCALL !== g || g.pcs[id] !== pc) return;
+  await apiCall(`/api/group-calls/${g.id}/signal`, { method: 'POST', body: { to: id, kind: 'answer', sdp: callLightSdp(pc.localDescription.sdp) } }).catch(() => {});
+}
+function gcallSoon(ms) { if (GCALL) { clearTimeout(GCALL.timer); GCALL.timer = setTimeout(gcallTick, ms); } }
 async function gcallTick() {
-  if (!GCALL || GCALL.busy) return;
-  GCALL.busy = true;
+  const g = GCALL;
+  if (!g || g.busy) return;
+  g.busy = true;
   try {
-    const st = await apiCall(`/api/group-calls/${GCALL.id}/state`);
-    const present = new Set(st.participants.map(p => p.id));
-    st.participants.forEach(p => { GCALL.names[p.id] = p.name; });
+    const st = await apiCall(`/api/group-calls/${g.id}/state`);
+    if (GCALL !== g) return;
+    const present = new Set(st.participants.map(p => p.id)), now = Date.now();
+    st.participants.forEach(p => { g.names[p.id] = p.name; if (!g.seen[p.id]) g.seen[p.id] = now; });
     for (const s of st.signals) {
-      if (s.kind === 'offer') {
-        const pc = gcallPeer(s.from_id);
-        await pc.setRemoteDescription({ type: 'offer', sdp: s.sdp });
-        await pc.setLocalDescription(await pc.createAnswer());
-        await waitIceGathering(pc);
-        await apiCall(`/api/group-calls/${GCALL.id}/signal`, { method: 'POST', body: { to: s.from_id, kind: 'answer', sdp: pc.localDescription.sdp } }).catch(() => {});
-      } else if (s.kind === 'answer' && GCALL.pcs[s.from_id] && !GCALL.pcs[s.from_id].currentRemoteDescription) {
-        await GCALL.pcs[s.from_id].setRemoteDescription({ type: 'answer', sdp: s.sdp }).catch(() => {});
+      if (s.kind === 'offer') gcallAnswer(s).catch(() => {});
+      else if (s.kind === 'answer' && g.pcs[s.from_id] && !g.pcs[s.from_id].currentRemoteDescription) {
+        await g.pcs[s.from_id].setRemoteDescription({ type: 'answer', sdp: callLightSdp(s.sdp) }).catch(() => {});
       }
     }
-    for (const id of Object.keys(GCALL.pcs)) {
-      if (!present.has(id)) { GCALL.pcs[id].close(); delete GCALL.pcs[id]; document.getElementById('gaudio-' + id)?.remove(); }
+    for (const id of Object.keys(g.pcs)) {
+      // (la personne qui était déjà en communication entre dans l'appel à plusieurs quelques secondes après : sa liaison est gardée)
+      if (!present.has(id) && (g.seen[id] || now - g.joinedAt > 15000)) { g.pcs[id].close(); delete g.pcs[id]; delete g.lost[id]; delete g.seen[id]; document.getElementById('gaudio-' + id)?.remove(); }
     }
-    GCALL.present = [...present];
+    // Liaison perdue, ou jamais établie : elle est refaite (toujours par la même personne des deux, pour ne pas se croiser).
+    for (const id of present) {
+      const pc = g.pcs[id], bad = !pc ? now - g.seen[id] > 9000 : (g.lost[id] && now - g.lost[id] > 5000) || (pc.connectionState !== 'connected' && now - (g.tried[id] || g.seen[id]) > 20000);
+      if (bad && CREATOR_ID < id && now - (g.tried[id] || 0) > 20000) gcallOffer(id).catch(() => {});
+    }
+    g.present = [...present]; g.invited = st.invited || [];
     renderGcall();
-  } catch (e) { /* on réessaie */ }
-  if (GCALL) GCALL.busy = false;
+    // Appel à plusieurs : tout le monde est parti, plus personne ne sonne → l'appel se termine.
+    if (g.adhoc) {
+      if (present.size || g.invited.some((x) => x.status === 'ringing') || now - g.joinedAt < 12000) g.aloneAt = 0;
+      else if (!g.aloneAt) g.aloneAt = now;
+      else if (now - g.aloneAt > 4000) { showToast(i18nT('Appel terminé.')); leaveGroupCall(); return; }
+    }
+  } catch (e) { /* on réessaie */ } finally {
+    g.busy = false;
+    if (GCALL === g) gcallSoon((g.present || []).every((id) => g.pcs[id] && g.pcs[id].connectionState === 'connected') && !(g.invited || []).length ? 3000 : 1300);
+  }
 }
 function renderGcall() {
   if (!GCALL) return;
-  const people = (GCALL.present || Object.keys(GCALL.pcs));
-  document.getElementById('gcall-status').textContent = people.length ? `${people.length + 1} personnes dans l'appel` : 'En attente des autres membres…';
+  const people = [...new Set([...(GCALL.present || []), ...Object.keys(GCALL.pcs)])];
+  document.getElementById('gcall-status').textContent = people.length ? i18nF("{0} personnes dans l'appel", people.length + 1) : i18nT(GCALL.adhoc ? 'En attente des autres personnes…' : 'En attente des autres membres…');
   document.getElementById('gcall-people').innerHTML = [`<span class="gcall-p">🎙️ Moi${GCALL.muted ? ' (micro coupé)' : ''}</span>`,
     ...people.map(id => {
       const st = GCALL.pcs[id]?.connectionState;
       return `<span class="gcall-p">${escapeHtml(GCALL.names[id] || '…')}${st === 'connected' ? ' 🔊' : ' …'}</span>`;
-    })].join('');
+    }),
+    ...(GCALL.invited || []).filter((x) => !people.includes(x.id)).map((x) => `<span class="gcall-p wait">${escapeHtml(x.name)} · ${escapeHtml(i18nT(x.status === 'ringing' ? '🔔 ça sonne…' : x.status === 'rejected' ? 'a refusé' : 'pas de réponse'))}</span>`)].join('');
+  callMiniUpdate();
 }
 function toggleGcallMute() {
   if (!GCALL) return;
@@ -12915,15 +13745,19 @@ function toggleGcallMute() {
 }
 async function leaveGroupCall() {
   if (!GCALL) return;
-  resetSpeaker();
+  resetSpeaker(); callUnmini();
   const c = GCALL; GCALL = null;
-  clearInterval(c.timer);
+  clearTimeout(c.timer); clearInterval(c.clock);
   Object.values(c.pcs).forEach(pc => pc.close());
   c.stream.getTracks().forEach(t => t.stop());
   document.getElementById('gcall-audios').innerHTML = '';
+  document.getElementById('gcall-timer').textContent = '';
   document.getElementById('gcall').style.display = 'none';
+  nativeCallEnded();
+  (c.rows || []).forEach((id) => callEndOnServer(id)); // historique et durée de chaque appel
   await apiCall(`/api/group-calls/${c.id}/leave`, { method: 'POST' }).catch(() => {});
-  renderDmThread(true);
+  if (!c.adhoc) renderDmThread(true);
+  else if (MSG_PANE === 'calls' && document.getElementById('s-messages')?.classList.contains('active')) setTimeout(loadCallHistory, 800);
 }
 
 // ==== Vérification d'identité (obligatoire avant un retrait) ====
@@ -13620,8 +14454,45 @@ function dvLoadScript(src) {
 function dvStore(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, String(val)); } catch (e) { return null; } return null; }
 function dvSafeName(t) { return String(t || 'eaji').replace(/[\\/:*?"<>|]+/g, '_').trim().slice(0, 80) || 'eaji'; }
 
+// Application Android : la page ne peut pas enregistrer un fichier toute seule (avant, rien n'arrivait dans le téléphone).
+//  - application à jour : elle l'enregistre elle-même (Galerie, album « Eaji », ou Téléchargements) et prévient quand c'est fini ;
+//  - application 3.0.0 : l'adresse s'ouvre dans le navigateur du téléphone, qui l'enregistre dans « Téléchargements ».
+// Renvoie false sur le site (le navigateur enregistre lui-même).
+function nativeSave(url, name) {
+  const n = window.EajiNative; if (!n) return false;
+  if (/^blob:|^data:/.test(url)) {
+    if (typeof n.saveChunk !== 'function') { showToast(i18nT('Mets à jour l\'application Eaji (Play Store) pour enregistrer ce fichier.')); return true; }
+    (async () => {
+      const blob = await (await fetch(url)).blob(), id = String(Date.now()), step = 384 * 1024;
+      const b64 = (b) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.readAsDataURL(b); });
+      for (let o = 0; o < blob.size; o += step) n.saveChunk(id, name || 'eaji', blob.type || '', await b64(blob.slice(o, o + step)), o + step >= blob.size);
+    })().catch(() => showToast(i18nT('Enregistrement impossible. Réessaie.')));
+    return true;
+  }
+  if (typeof n.saveFile === 'function') { n.saveFile(url, name || 'eaji'); showToast(i18nT('⬇ Téléchargement lancé : regarde les notifications de ton téléphone.')); return true; }
+  showToast(i18nT('Le navigateur de ton téléphone enregistre le fichier : ouvre ensuite « Téléchargements ».'));
+  setTimeout(() => { location.href = url; }, 600);
+  return true;
+}
+window.addEventListener('eaji-saved', (e) => {
+  const d = e.detail || {};
+  showToast(d.ok ? i18nT(d.where === 'galerie' ? '✅ Enregistré dans la Galerie de ton téléphone, album « Eaji »'
+    : d.where === 'musique' ? '✅ Enregistré dans « Musique » de ton téléphone, dossier « Eaji »' : '✅ Enregistré dans « Téléchargements » de ton téléphone')
+    : i18nT('Enregistrement impossible. Réessaie.'));
+});
+// Dans l'application, tous les liens « à enregistrer » de la page passent par là.
+if (window.EajiNative) document.addEventListener('click', (e) => {
+  const a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+  if (a && a.href && nativeSave(a.href, a.download)) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+
+// Appui long sur une vidéo (même sur le nom ou les boutons posés dessus) : le menu du navigateur « Télécharger la vidéo » reste fermé.
+// Il donnait la vidéo sans « Eaji », même quand l'auteur a interdit le téléchargement.
+document.addEventListener('contextmenu', (e) => { if (e.target && e.target.closest && e.target.closest('#reel, .fv-wrap')) e.preventDefault(); });
+
 // Télécharger (contenus gratuits seulement) : le fichier est enregistré avec son titre.
 async function dvDownload(src, title, ext) {
+  if (window.EajiNative && nativeSave(src, dvSafeName(title) + (ext ? '.' + ext : ''))) return;
   showToast(i18nT('Téléchargement en cours…'));
   try {
     const r = await fetch(src); if (!r.ok) throw new Error('http');
@@ -13694,6 +14565,7 @@ async function eajiDownloadMarked(id, src, title, ext) {
   finally { EAJI_DL_BUSY = false; }
 }
 async function eajiSaveFile(d, title, ext) {
+  if (window.EajiNative && nativeSave(d.url, d.name || `Eaji.${ext || 'mp4'}`)) return;
   {
     try {
       const r = await fetch(d.url); if (!r.ok) throw new Error('http');
@@ -13705,7 +14577,7 @@ async function eajiSaveFile(d, title, ext) {
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 60000);
     } catch (e) { window.open(d.url, '_blank', 'noopener'); } // le serveur l'envoie déjà « à enregistrer » sous son nom
-    showToast(i18nT(d.original ? '✅ Téléchargé sans la marque' : '✅ Téléchargé avec le nom Eaji'));
+    showToast(i18nT(d.original ? '✅ Téléchargé sans la marque' : '✅ Téléchargé avec le nom Eaji : ouvre « Téléchargements » sur ton téléphone'));
   }
 }
 function dvExt(src) { return ((String(src || '').split('?')[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1] || '').toLowerCase(); }
@@ -14171,6 +15043,7 @@ function fvSoundAllowed() {
   return false;
 }
 function fvObserve() {
+  lazyPosters();
   // La première vidéo du fil se charge tout de suite (elle est prête quand on arrive sur Découvrir).
   const first = document.querySelector('#feed-list .fv-wrap video');
   if (first && first.preload !== 'auto') first.preload = 'auto';
@@ -14265,6 +15138,7 @@ function nativeFcmToken() {
   });
 }
 // Application native : ce téléphone reçoit les notifications et les appels de ce compte (même Eaji fermé).
+let PUSH_OK = false, PUSH_KEY = ''; // ce téléphone est prévenu tout seul (messages, appels) : l'appli interroge moins souvent le serveur
 async function enableNativePush(fromUser) {
   if (pushPermission() !== 'granted') {
     refreshPushUi();
@@ -14273,8 +15147,11 @@ async function enableNativePush(fromUser) {
   }
   const token = await nativeFcmToken();
   if (!token) { refreshPushUi(); if (fromUser) showToast(i18nT('Notifications pas encore prêtes : réessaie dans quelques secondes.')); return false; }
+  const key = `${token}|${CREATOR_TOKEN}`;
+  if (!fromUser && PUSH_KEY === key) { refreshPushUi(); return true; } // déjà donné au serveur depuis l'ouverture
   try {
-    await apiCall('/api/push/fcm-register', { method: 'POST', body: { token } });
+    const r = await apiCall('/api/push/fcm-register', { method: 'POST', body: { token } });
+    PUSH_KEY = key; PUSH_OK = r.enabled !== false;
     refreshPushUi();
     if (fromUser) { showToast('🔔 Notifications activées sur ce téléphone. Une notification de test arrive…'); apiCall('/api/push/test', { method: 'POST' }).catch(() => {}); }
     return true;
@@ -14361,6 +15238,7 @@ async function enablePush(fromUser) {
     }
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(publicKey) });
     await apiCall('/api/push/subscribe', { method: 'POST', body: { subscription: sub.toJSON() } });
+    PUSH_OK = true;
     refreshPushUi();
     if (fromUser) { showToast('🔔 Notifications activées sur ce téléphone. Une notification de test arrive…'); apiCall('/api/push/test', { method: 'POST' }).catch(() => {}); }
     return true;
@@ -14483,7 +15361,7 @@ function openReel(fromVideo) {
   const box = document.getElementById('reel-scroll');
   box.innerHTML = list.map((x, i) => `
     <div class="reel-slide" data-i="${i}" data-cid="${escapeHtml(x.id || '')}">
-      <video playsinline controlsList="nodownload" oncontextmenu="return false" preload="${Math.abs(i - start) <= 1 ? 'auto' : 'none'}" src="${escapeHtml(x.src)}"></video>
+      <video playsinline controlsList="nodownload" oncontextmenu="return false" preload="${i === start ? 'auto' : Math.abs(i - start) === 1 ? (lightOn() ? 'metadata' : 'auto') : 'none'}" src="${escapeHtml(x.src)}"></video>
       <div class="reel-info"><div class="reel-who">${x.creatorId ? `<span class="reel-av" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId)}')" ${x.photo ? `style="background-image:url('${escapeHtml(x.photo)}');color:transparent;"` : ''}>${escapeHtml((x.creator || '?')[0].toUpperCase())}</span>` : ''}<b translate="no" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId || '')}')">${escapeHtml(x.creator)}</b>${x.creatorId && !x.mine && CREATOR_ID !== x.creatorId ? `<span onclick="event.stopPropagation()"><button class="follow-btn add-btn reel-follow${followingSet.has(x.creatorId) ? ' following' : ''}" onclick="toggleFollow('${escapeHtml(x.creatorId)}', this)">${escapeHtml(i18nT(followingSet.has(x.creatorId) ? 'Suivi' : 'Ajouter'))}</button></span>` : ''}</div><span class="reel-cap" translate="no" onclick="event.stopPropagation();reelMore(this.nextElementSibling)">${escapeHtml(x.title)}</span><button class="reel-more" style="display:none;" onclick="event.stopPropagation();reelMore(this)">${escapeHtml(i18nT('Voir plus'))}</button>${x.repostId ? `<small>🔁 ${escapeHtml(i18nT('Republication'))}</small>` : ''}</div>
       <div class="reel-count">${i + 1} / ${list.length}</div>
       ${x.id ? `<div class="reel-actions">
@@ -14543,7 +15421,7 @@ function reelActivate(i, startTime) {
   reelPlay(v);
   const id = REEL.list[i].id;
   if (id && !REEL.viewed.has(id)) { REEL.viewed.add(id); countView(id, REEL.list[i].repostId || REEL.list[i].el); }
-  [i - 1, i + 1].forEach((j) => { if (vids[j]) vids[j].preload = 'auto'; });
+  [i - 1, i + 1].forEach((j) => { if (vids[j] && vids[j].preload !== 'auto') vids[j].preload = lightOn() ? 'metadata' : 'auto'; }); // données mobiles : la suivante n'est chargée en entier qu'au moment de la voir
 }
 function reelGo(step) {
   if (!REEL) return;
@@ -14701,7 +15579,7 @@ function eajiBack() {
   const simple = [['msg-menu', closeMsgMenu], ['picker', closePicker], ['ginfo', closeGroupInfo], ['sup-overlay', closeSupport],
     ['shared-view', closeSharedContent], ['st-new', closeStatusComposer], ['share-sheet', closeShareSheet], ['se-sheet', closeShareEaji]];
   for (const [id, fn] of simple) if (backById(id) && typeof fn === 'function') { fn(); return true; }
-  if (backById('notif-panel')) { document.getElementById('notif-panel').style.display = 'none'; return true; }
+  if (backById('notif-panel')) { document.getElementById('notif-panel').style.display = 'none'; notifCloseReply(); return true; }
   if (backById('app-menu')) { document.getElementById('app-menu').style.display = 'none'; return true; }
   if (document.body.classList.contains('search-open')) { searchClose(); return true; }
   // Connexion : de l'étape du code à l'étape précédente
@@ -14991,8 +15869,11 @@ function goToMessages() { document.querySelector('.tab[data-target="s-messages"]
 function startUnreadWatch() {
   refreshUnread();
   clearInterval(UNREAD_TIMER);
-  UNREAD_TIMER = setInterval(() => { if (document.visibilityState === 'visible') refreshUnread(); }, 8000);
+  let n = 0;
+  UNREAD_TIMER = setInterval(() => { if (document.visibilityState === 'visible' && ++n % (PUSH_OK ? 3 : 1) === 0) refreshUnread(); }, 8000);
 }
+// De retour dans Eaji : compteurs et appels tout de suite à jour.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && CREATOR_TOKEN && PUSH_OK) { refreshUnread(); loadNotifications(); checkIncomingCall(); } });
 
 // ==== Détection automatique de la nudité (photos et vidéos), sur le téléphone ====
 // Modèle libre NSFWJS (MobileNetV2), chargé une seule fois quand quelqu'un publie une photo ou une vidéo.
@@ -15223,19 +16104,28 @@ if (PLAY_APP) {
 <div class="toast" id="toast"></div>
 <div class="sheet pin-sheet" id="pin-sheet" onclick="if (event.target === this) pinCancel()">
   <div class="sheet-card pin-card">
-    <div class="pin-lock">🔐</div>
-    <div class="section-title" id="pin-title" style="margin:0 0 4px;color:var(--text);text-align:center;">Code secret</div>
-    <p class="feed-type" id="pin-sub" style="text-align:center;margin:0 0 12px;"></p>
-    <input class="field" id="pin-pass" type="password" autocomplete="current-password" placeholder="Mot de passe de ton compte" style="display:none;">
+    <div class="pin-title" id="pin-title">Code secret</div>
+    <p class="pin-sub" id="pin-sub"></p>
+    <input class="field" id="pin-pass" type="password" autocomplete="current-password" placeholder="Mot de passe de ton compte" style="display:none;margin-top:14px;">
     <div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="form-error" id="pin-error" style="text-align:center;min-height:18px;margin:6px 0;"></p>
-    <div class="pin-pad">
-      <button onclick="pinKey(1)">1</button><button onclick="pinKey(2)">2</button><button onclick="pinKey(3)">3</button>
-      <button onclick="pinKey(4)">4</button><button onclick="pinKey(5)">5</button><button onclick="pinKey(6)">6</button>
-      <button onclick="pinKey(7)">7</button><button onclick="pinKey(8)">8</button><button onclick="pinKey(9)">9</button>
-      <button class="pin-soft" onclick="pinCancel()">Annuler</button><button onclick="pinKey(0)">0</button><button class="pin-soft" onclick="pinBack()">⌫</button>
-    </div>
-    <button class="mini-btn" id="pin-forgot" style="width:100%;margin-top:10px;" onclick="forgotPin()">J'ai oublié mon code</button>
+    <button class="pin-finger" id="pin-finger" type="button" onclick="pinFinger(true)" aria-label="Utiliser mon empreinte"></button>
+    <p class="form-error" id="pin-error"></p>
+    <div class="pin-pad" id="pin-pad" translate="no"></div>
+    <button class="pin-quit" type="button" onclick="pinCancel()">Quitter</button>
+    <button class="pin-forgot" id="pin-forgot" type="button" onclick="forgotPin()">J'ai oublié mon code</button>
+  </div>
+</div>
+<!-- Empreinte du téléphone : proposée une fois, après la connexion ou après le code secret -->
+<div class="sheet" id="bio-sheet" onclick="if (event.target === this) bioOfferClose(true)">
+  <div class="sheet-card" style="text-align:center;">
+    <span class="bio-big" id="bio-big"></span>
+    <div class="section-title" style="margin:0 0 6px;color:var(--text);">Utiliser l'empreinte de cet appareil ?</div>
+    <p class="feed-type" style="margin:0 0 10px;line-height:1.5;">L'empreinte qui déverrouille déjà cet appareil pourra aussi ouvrir ton compte Eaji et ton portefeuille. Plus besoin de taper ton mot de passe ni ton code.</p>
+    <p class="feed-type" style="margin:0 0 12px;line-height:1.5;">⚠️ Toutes les empreintes enregistrées sur cet appareil pourront l'ouvrir : ne l'active pas sur l'appareil d'une autre personne.</p>
+    <input class="field" id="bio-pass" type="password" autocomplete="current-password" placeholder="Mot de passe de ton compte" style="display:none;">
+    <p class="form-error" id="bio-error" style="min-height:18px;margin:4px 0 8px;"></p>
+    <button class="primary-btn" id="bio-yes" onclick="bioActivate()">👆 Activer l'empreinte</button>
+    <button class="secondary-btn" style="margin-top:8px;" onclick="bioOfferClose(true)">Pas maintenant</button>
   </div>
 </div>
 <div class="reel" id="reel" style="display:none;">
@@ -15311,13 +16201,16 @@ if (PLAY_APP) {
   </div>
 </div>
 <div class="gcall" id="gcall">
+  <button class="call-min" type="button" onclick="callMinimize()">⌄ Réduire</button>
   <div class="call-title" id="gcall-title">Appel de groupe</div>
   <div class="call-status" id="gcall-status">Connexion…</div>
+  <div id="gcall-timer"></div>
   <div class="gcall-people" id="gcall-people"></div>
   <div id="gcall-audios"></div>
-  <div style="display:flex;gap:10px;">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
     <button id="gcall-mute" style="background:var(--surface2);color:var(--text);" onclick="toggleGcallMute()">🎙️ Micro</button>
     <button class="speaker-btn" onclick="toggleSpeaker()" aria-pressed="false">🔈 Haut-parleur</button>
+    <button id="gcall-add" style="background:var(--surface2);color:var(--text);display:none;" onclick="callAddOpen()">➕ Ajouter</button>
     <button style="background:var(--coral);color:#fff;" onclick="leaveGroupCall()">Raccrocher</button>
   </div>
 </div>
@@ -15969,7 +16862,17 @@ if (PLAY_APP) {
     </div>
   </div>
 </div>
+<!-- Deuxième appel reçu pendant une communication -->
+<div class="call2" id="call2" style="display:none;">
+  <div><b id="call2-name" translate="no"></b> <span>t'appelle aussi</span></div>
+  <div class="call2-acts">
+    <button type="button" id="call2-add" onclick="secondCallAdd()">➕ Ajouter à l'appel</button>
+    <button type="button" class="alt" onclick="secondCallSwitch()">Raccrocher et répondre</button>
+    <button type="button" class="no" onclick="secondCallRefuse()">Refuser</button>
+  </div>
+</div>
 <div class="call-overlay" id="call-overlay">
+  <button class="call-min" id="call-min" type="button" onclick="callMinimize()">⌄ Réduire</button>
   <div class="call-title" id="call-title"></div>
   <div class="call-status" id="call-status"></div>
   <div id="call-timer"></div>
@@ -15985,6 +16888,7 @@ if (PLAY_APP) {
     <button id="call-reject" onclick="rejectCall()">Refuser</button>
     <button id="call-mute" onclick="toggleMute()">🎙️ Micro</button>
     <button id="call-speaker" class="speaker-btn" onclick="toggleSpeaker()" aria-pressed="false">🔈 Haut-parleur</button>
+    <button id="call-add" onclick="callAddOpen()">➕ Ajouter</button>
     <button id="call-hangup" onclick="hangUp()">Raccrocher</button>
   </div>
 </div>

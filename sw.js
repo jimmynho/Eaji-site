@@ -3,9 +3,9 @@
 // la copie gardée sur le téléphone ne sert que si la connexion est coupée.
 // Les échanges avec le serveur (API) ne sont pas mis en cache ici (l'application garde elle-même le fil et les messages).
 // Les images déjà vues (photos des publications, photos de profil) sont gardées pour le mode hors connexion.
-const CACHE_NAME = 'eaji-v75';
+const CACHE_NAME = 'eaji-v76';
 const IMG_CACHE = 'eaji-images';
-const IMG_MAX = 120; // images gardées au maximum (les plus anciennes sont retirées)
+const IMG_MAX = 160; // images gardées au maximum (les plus anciennes sont retirées)
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -21,6 +21,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
+  if (url.pathname.startsWith('/_partage/')) return; // fichier donné par l'application Android : jamais gardé ici
   // « Partager » vers Eaji depuis une autre application (galerie, TikTok…) : le fichier ou le lien est gardé,
   // puis Eaji s'ouvre sur « Publier ».
   if (req.method === 'POST' && url.origin === self.location.origin && url.pathname.endsWith('/share-target')) {
@@ -38,21 +39,29 @@ self.addEventListener('fetch', (event) => {
     })());
     return;
   }
-  // Images d'autres adresses (stockage des photos) : Internet d'abord ; sans connexion, la copie gardée.
-  // Les liens de stockage changent avec le temps : la copie est retrouvée sans tenir compte de la fin du lien (?…).
+  // Images d'autres adresses (stockage des photos) : la copie déjà gardée sur le téléphone d'abord (moins de mégas), sinon Internet.
+  // Une image du stockage ne change jamais (une nouvelle photo a une nouvelle adresse) ; seule la fin du lien (?…) change
+  // avec le temps : la copie est retrouvée sans en tenir compte.
   if (req.method === 'GET' && url.origin !== self.location.origin && req.destination === 'image' && /^https:/.test(url.protocol)) {
-    event.respondWith(
-      fetch(req).then((res) => {
+    event.respondWith((async () => {
+      const cache = await caches.open(IMG_CACHE).catch(() => null);
+      const kept = cache ? await cache.match(req, { ignoreSearch: true }).catch(() => null) : null;
+      const stored = /\/[0-9a-f-]{36}\/[0-9a-f-]{36}(\.\w+)?$/i.test(url.pathname);
+      if (stored && kept && kept.type !== 'opaque') return kept; // image complète, déjà vérifiée quand elle a été gardée
+      let res = stored ? await fetch(req.url, { mode: 'cors', credentials: 'omit' }).then((r) => (r.ok ? r : null)).catch(() => null) : null;
+      if (!res) res = await fetch(req).catch(() => null);
+      if (!res) return kept || Response.error();
+      if (cache) {
         const copy = res.clone();
-        caches.open(IMG_CACHE).then(async (cache) => {
+        event.waitUntil((async () => {
           for (const old of await cache.keys(req, { ignoreSearch: true })) await cache.delete(old);
           await cache.put(req, copy);
           const keys = await cache.keys();
           for (let i = 0; i < keys.length - IMG_MAX; i++) await cache.delete(keys[i]);
-        }).catch(() => {});
-        return res;
-      }).catch(() => caches.open(IMG_CACHE).then((cache) => cache.match(req, { ignoreSearch: true })).then((r) => r || Response.error()))
-    );
+        })().catch(() => {}));
+      }
+      return res;
+    })());
     return;
   }
   if (req.method !== 'GET' || url.origin !== self.location.origin) return; // API, fichiers, appels : jamais en cache
