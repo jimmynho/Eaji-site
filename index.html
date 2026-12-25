@@ -887,8 +887,10 @@ body.on-decouvrir.search-open .top-search-x{display:block;}
 .dob-row{display:flex;gap:8px;}
 .dob-row select{flex:1;min-width:0;padding-left:10px;padding-right:6px;}
 .dob-row select[id$="-m"]{flex:1.8;}
-.ar-box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;text-align:left;}
-.ar-ch{width:100%;margin-top:8px;text-align:left;}
+.ar-box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;text-align:start;}
+.ar-ch{width:100%;margin-top:8px;text-align:start;}
+.mail-fix{display:block;width:100%;margin:-6px 0 14px;padding:9px 12px;border-radius:12px;border:1px dashed var(--teal);background:rgba(46,196,182,.12);color:var(--text);font:inherit;font-size:13px;text-align:start;cursor:pointer;}
+.np-other{margin:0 0 6px;} .np-other summary{cursor:pointer;color:var(--teal);font-size:13px;font-weight:600;padding:10px 0;text-align:center;}
 .ar-pass{font-size:24px;font-weight:800;letter-spacing:2px;text-align:center;background:rgba(46,196,182,.12);border:2px dashed var(--teal);border-radius:12px;padding:12px;margin:8px 0;user-select:all;-webkit-user-select:all;}
 .qa-log{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:6px 0 10px;}
 .qa-msg{padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-line;max-width:88%;}
@@ -1405,7 +1407,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2026.12.24b`, `i18n/${I18N.lang}.js?v=2026.12.24b`];
+  const tries = [`lang-${I18N.lang}.js?v=2026.12.25`, `i18n/${I18N.lang}.js?v=2026.12.25`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -1557,8 +1559,10 @@ window.eajiLoader = (function () {
       <input class="field" id="reg-password" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
 
       <label class="field-label">Email (facultatif)</label>
-      <input class="field" id="reg-email" type="email" placeholder="toi@exemple.com" />
-      <p class="feed-type" style="margin:-8px 0 14px;font-size:12px;">Pas d'email ? Laisse vide : tu te connecteras avec ton num&eacute;ro de t&eacute;l&eacute;phone.</p>
+      <input class="field" id="reg-email" type="email" autocapitalize="off" placeholder="toi@exemple.com" oninput="regMailFix()" onchange="regMailFix()" />
+      <button type="button" class="mail-fix" id="reg-email-fix" style="display:none;" onclick="regMailApply()"></button>
+      <p class="feed-type" style="margin:-8px 0 4px;font-size:12px;">Avec un email, un nouveau mot de passe t'arrive tout de suite si tu l'oublies.</p>
+      <p class="feed-type" style="margin:0 0 14px;font-size:12px;">Pas d'email ? Laisse vide : tu te connecteras avec ton num&eacute;ro de t&eacute;l&eacute;phone.</p>
       <!-- Zone et devise : choisies automatiquement d'après le pays (modifiables ensuite dans le profil) -->
       <div style="display:none;">
         <label class="field-label">Zone</label>
@@ -1609,6 +1613,12 @@ window.eajiLoader = (function () {
         <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialit&eacute;</a> d'Eaji.</span></label>
     </div>
 
+    <!-- Email déjà utilisé par un autre compte : on choisit, sans rien réécrire -->
+    <div class="ar-box" id="reg-taken" style="display:none;">
+      <p class="avatar-edit-label" id="reg-taken-text" style="margin:0 0 10px;text-align:start;"></p>
+      <button class="primary-btn" type="button" onclick="regTakenLogin()">C'est mon compte : me connecter</button>
+      <button class="secondary-btn" type="button" style="margin-top:8px;" onclick="regTakenNoMail()">Créer mon compte sans cet email</button>
+    </div>
     <p class="form-error" id="reg-error">Merci de remplir tous les champs.</p>
     <p class="form-success" id="reg-success">Compte cr&eacute;&eacute; — v&eacute;rification en cours&hellip;</p>
     <div class="reg-nav">
@@ -1660,6 +1670,30 @@ window.eajiLoader = (function () {
     </div>
 
     <div id="login-step-forgot" style="display:none;">
+      <!-- En un geste : le numéro ou l'email suffit, un nouveau mot de passe part tout de suite par email ou par SMS -->
+      <div class="ar-box" id="np-box">
+        <div class="section-title" style="margin:0 0 4px;">🔑 Recevoir un nouveau mot de passe</div>
+        <p class="avatar-edit-label" style="margin:0 0 10px;text-align:start;">Écris ton numéro de téléphone ou ton email : un nouveau mot de passe t'est envoyé tout de suite, par email ou par SMS.</p>
+        <label class="field-label">Numéro de téléphone ou email du compte</label>
+        <input class="field" id="np-id" type="text" autocapitalize="off" autocomplete="username" placeholder="0812 345 678 ou toi@exemple.com" onkeydown="if(event.key==='Enter')npSend()" />
+        <button class="primary-btn" id="np-btn" onclick="npSend()">Recevoir un nouveau mot de passe</button>
+        <p class="avatar-edit-label" id="np-status" style="margin:10px 0 0;" aria-live="polite"></p>
+        <button class="secondary-btn" id="np-new" style="display:none;margin-top:8px;" onclick="npToRegister()">Créer mon compte</button>
+        <div id="np-sms" style="display:none;margin-top:12px;">
+          <label class="field-label">Code reçu par SMS (6 chiffres)</label>
+          <input class="field" id="np-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" oninput="if (this.value.replace(/\D/g, '').length === 6) npSmsVerify()" />
+          <button class="primary-btn" id="np-code-btn" onclick="npSmsVerify()">Valider et entrer</button>
+        </div>
+        <div id="np-recaptcha"></div>
+        <div id="np-login" style="display:none;margin-top:12px;">
+          <label class="field-label">Nouveau mot de passe reçu</label>
+          <input class="field" id="np-pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no" placeholder="kivo-4827-malu" onkeydown="if(event.key==='Enter')npEnter()" />
+          <button class="primary-btn" id="np-enter-btn" onclick="npEnter()">Me connecter</button>
+        </div>
+        <a class="secondary-btn" id="np-wa" href="#" target="_blank" rel="noopener" style="display:none;margin-top:8px;text-align:center;text-decoration:none;">💬 Écrire aussi à l'administrateur sur WhatsApp</a>
+        <div id="np-more" style="display:none;margin-top:14px;"></div>
+      </div>
+      <details class="np-other" id="np-other"><summary>Autres solutions</summary>
       <!-- Nouveau mot de passe automatique : nom complet + numéro (ou email) + date de naissance -->
       <div class="ar-box" id="ar-box">
         <div class="section-title" style="margin:0 0 4px;">🔑 Nouveau mot de passe automatique</div>
@@ -1704,6 +1738,7 @@ window.eajiLoader = (function () {
         <a class="secondary-btn" id="forgot-wa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;">💬 &Eacute;crire aussi &agrave; l'administrateur sur WhatsApp</a>
         <p class="avatar-edit-label" style="margin-top:8px;font-size:12px;">⚠️ L'&eacute;quipe Eaji ne te demandera jamais ton mot de passe ni de l'argent pour le changer.</p>
       </div>
+      </details>
       <p class="avatar-edit-label" style="margin-top:10px;"><a href="#" onclick="backToLogin();return false;" style="color:var(--teal);">&larr; Retour &agrave; la connexion</a></p>
     </div>
 
@@ -1723,6 +1758,8 @@ window.eajiLoader = (function () {
       <p class="form-error" id="login-error-2">Code invalide.</p>
       <button class="primary-btn" id="otp-btn" onclick="verifyLoginCode()">Valider et entrer</button>
       <button class="secondary-btn" id="otp-resend-btn" onclick="resendLoginCode()" style="margin-top:10px;">Recevoir un nouveau code</button>
+      <button class="secondary-btn" id="otp-help-btn" onclick="loginNoCode()" style="margin-top:10px;display:none;">😕 Je ne reçois pas le code</button>
+      <button class="secondary-btn" id="otp-forgot-btn" onclick="loginCodeToForgot()" style="margin-top:10px;display:none;">🔑 Recevoir un nouveau mot de passe</button>
       <p class="avatar-edit-label" style="margin-top:14px;"><span id="login-spam-hint">Pas re&ccedil;u par email ? Regarde aussi dans les spams. </span><a href="#" onclick="backToLogin();return false;" style="color:var(--teal);">&larr; Changer d'email ou de num&eacute;ro</a></p>
       <p class="avatar-edit-label" style="margin-top:8px;font-size:12px;">🔒 Ne donne jamais ce code &agrave; personne, m&ecirc;me &agrave; quelqu'un qui dit &ecirc;tre de l'&eacute;quipe Eaji.</p>
     </div>
@@ -2358,6 +2395,17 @@ window.eajiLoader = (function () {
         <div class="section-title">Adresse e-mail</div>
         <p class="feed-type" style="margin:-6px 0 4px;">Adresse actuelle : <b id="cur-email" translate="no">&ndash;</b></p>
         <p class="feed-type" style="margin:0;font-size:12px;">Tes codes de connexion arrivent &agrave; cette adresse.</p>
+        <button class="mini-btn" id="email-open-btn" style="margin-top:10px;" onclick="emailForm(true)">Ajouter mon email</button>
+        <div id="email-form" style="display:none;margin-top:12px;">
+          <input class="field" id="new-email" type="email" autocapitalize="off" autocomplete="email" placeholder="toi@exemple.com" />
+          <input class="field" id="email-pwd" type="password" autocomplete="current-password" placeholder="Ton mot de passe (confirmation)" />
+          <button class="mini-btn" id="email-send-btn" onclick="emailSend()">Recevoir le code</button>
+          <div id="email-code-row" style="display:none;margin-top:12px;">
+            <input class="field" id="email-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+            <button class="mini-btn" id="email-ok-btn" onclick="emailConfirm()">Confirmer mon email</button>
+          </div>
+        </div>
+        <p class="feed-type" id="email-status" style="margin:10px 0 0;" aria-live="polite"></p>
       </div>
 
       <div class="settings-block">
@@ -2514,7 +2562,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.24b';
+const APP_VERSION = '2026.12.25';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -3293,6 +3341,16 @@ async function bioLogin(keyId) {
     if (x.code !== 'annule') { err.textContent = x.message; err.style.display = 'block'; }
   } finally { BIO_BUSY = false; }
 }
+// Application Android : l'empreinte est demandée toute seule à l'ouverture (jamais juste après « Se déconnecter », ni pendant qu'on écrit).
+async function bioAuto() {
+  if (CREATOR_TOKEN || !bioNative()) return;
+  let out = null; try { out = sessionStorage.getItem('eaji_sortie'); sessionStorage.removeItem('eaji_sortie'); } catch (e) {}
+  const e = bioRead(BIO_KEY)[0];
+  if (out || !e || !(await bioReady())) return;
+  const seen = (id) => getComputedStyle(document.getElementById(id)).display !== 'none';
+  if (document.hidden || !seen('login-screen') || !seen('login-step-credentials') || seen('onboarding-screen') || document.getElementById('login-password').value) return;
+  bioLogin(e.keyId);
+}
 function bioForget(keyId) {
   const e = bioRead(BIO_KEY).find((x) => x.keyId === keyId); if (!e) return;
   if (window.confirm(i18nF('Oublier {0} sur cet appareil ? Tu pourras toujours te connecter avec ton mot de passe.', e.name || 'Eaji'))) bioDrop(e);
@@ -3320,13 +3378,15 @@ async function bioActivate() {
   } finally { BIO_BUSY = false; btn.disabled = false; }
 }
 const bioFreeScreen = () => !document.hidden && ![...document.querySelectorAll('.sheet, .call-overlay, .gcall, .reel, .live-overlay, .cam-overlay')].some((el) => getComputedStyle(el).display !== 'none');
+// Seulement sur « Découvrir » ou « Accueil » : jamais au milieu d'une publication, d'un message ou d'une saisie.
+const bioQuiet = () => { const t = document.querySelector('.tab.active'); return bioFreeScreen() && (!t || ['s-decouvrir', 's-accueil'].includes(t.dataset.target)) && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ''); };
 function bioOfferSoon() {
   let n = 0;
   const t = setInterval(async () => {
     if (++n > 60 || !CREATOR_TOKEN || bioMine() || bioRead(BIO_NO).includes(CREATOR_ID)) return clearInterval(t);
-    if (n < 3 || !bioFreeScreen()) return; // rien d'autre d'ouvert à l'écran
+    if (n < 3 || !bioQuiet()) return; // rien d'autre d'ouvert à l'écran
     clearInterval(t);
-    if (await bioReady() && bioFreeScreen()) bioOfferOpen();
+    if (await bioReady() && bioQuiet()) bioOfferOpen();
   }, 1200);
 }
 // Le code secret vient d'être donné : l'empreinte le remplace la prochaine fois (ou est proposée si elle n'est pas activée).
@@ -3344,7 +3404,15 @@ async function bioAfterPin(wanted) {
 async function updateBioBlock() {
   const box = document.getElementById('bio-block'); if (!box) return;
   const ok = Boolean(CREATOR_TOKEN) && await bioReady(), e = bioMine();
-  box.style.display = ok ? '' : 'none';
+  // Application Android : si l'empreinte n'est pas possible, on dit pourquoi, au lieu de ne rien montrer.
+  let st = ''; try { st = bioNative() ? window.EajiNative.bioState() : ''; } catch (x) { st = 'non'; }
+  const why = !CREATOR_TOKEN || ok || !window.EajiNative ? ''
+    : !bioNative() ? i18nT("L'empreinte marche à partir de la version 3.1.0 de l'application Eaji. Mets l'application à jour dans le Play Store dès qu'elle est proposée.")
+    : st === 'aucune' ? i18nT("Aucune empreinte n'est enregistrée dans ce téléphone : ajoute ton doigt dans les réglages du téléphone (Sécurité → Empreinte), puis reviens ici.")
+    : i18nT("Ce téléphone ne permet pas à Eaji d'utiliser l'empreinte.");
+  box.style.display = ok || why ? '' : 'none';
+  document.getElementById('bio-btn').style.display = why ? 'none' : '';
+  if (why) document.getElementById('bio-state').textContent = why;
   if (!ok) return;
   document.getElementById('bio-state').textContent = i18nT(!e ? 'Connecte-toi et ouvre ton portefeuille avec ton doigt, sans taper de mot de passe ni de code.'
     : e.forPin ? '✅ Activée : ton doigt ouvre ton compte, ton portefeuille et tes groupes.' : '✅ Activée pour te connecter. Elle ouvrira aussi ton portefeuille dès que tu auras tapé ton code secret une fois.');
@@ -3394,7 +3462,13 @@ async function openWallet() {
   try { st = await pinStatus(true); } catch (e) { return setWalletLocked(true, 'offline'); }
   if (!st.hasPin && window.__eajiSkipPinSetup) { setWalletLocked(false); return refreshWallet(); } // tests automatiques
   if (!st.hasPin) return setWalletLocked(true, 'create');
-  if (!pinValid()) return setWalletLocked(true);
+  if (!pinValid()) {
+    setWalletLocked(true);
+    // Empreinte activée : elle est demandée toute seule en ouvrant l'onglet, sans toucher « Ouvrir mon portefeuille ».
+    const e = bioMine();
+    if (e && e.forPin && !PIN_UI && await bioReady() && !PIN_UI && document.getElementById('s-paiements').classList.contains('active')) unlockWallet();
+    return;
+  }
   setWalletLocked(false); refreshWallet();
 }
 async function unlockWallet() {
@@ -4810,6 +4884,8 @@ function regGo(n) {
   document.getElementById('reg-next').style.display = REG_STEP < 3 ? '' : 'none';
   document.getElementById('reg-create').style.display = REG_STEP === 3 ? '' : 'none';
   document.getElementById('reg-error').style.display = 'none';
+  document.getElementById('reg-taken').style.display = 'none';
+  regDraftSave();
   const card = document.querySelector('#onboarding-screen .onboarding-card');
   if (card && card.scrollIntoView) card.scrollIntoView({ block: 'start' });
 }
@@ -4828,8 +4904,95 @@ function regCheck(step) {
   if (step === 2) {
     if (document.getElementById('reg-phone').value.replace(/\D/g, '').length < 6) return regFail(i18nT('Écris ton numéro de téléphone.'));
     if (document.getElementById('reg-password').value.length < 8) return regFail(i18nT('Le mot de passe doit avoir au moins 8 caractères.'));
+    // Une adresse mal écrite ne recevrait jamais le code : on le dit tout de suite.
+    const mail = document.getElementById('reg-email');
+    mail.value = mailClean(mail.value);
+    if (mail.value && !MAIL_RE.test(mail.value)) { regMailFix(); return regFail(i18nT('Cet email n\'est pas complet (exemple : nom@gmail.com). Corrige-le, ou laisse la case vide.')); }
   }
   return true;
+}
+// ---- Email mal écrit (« gmial.com », « gmail,com », « jimmygmail.com ») : la bonne adresse est proposée ----
+const MAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const mailClean = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.').replace(/@{2,}/, '@').replace(/\.{2,}/g, '.').replace(/\.+$/, '');
+const MAIL_DOMAINS = ('gmail.com yahoo.fr yahoo.com hotmail.com hotmail.fr outlook.com outlook.fr icloud.com live.com live.fr msn.com aol.com '
+  + 'orange.fr free.fr sfr.fr laposte.net wanadoo.fr protonmail.com proton.me').split(' ');
+const MAIL_REAL = ('mail.com email.com ymail.com rocketmail.com googlemail.com gmx.com gmx.net gmx.fr gmx.de me.com mac.com mail.ru yandex.ru yandex.com qq.com live.be live.ca yahoo.ca '
+  + 'yahoo.de yahoo.es yahoo.it yahoo.in hotmail.be hotmail.ca hotmail.es hotmail.it hotmail.de outlook.es outlook.de outlook.be aol.fr zoho.com tutanota.com').split(' ');
+function mailDistance(a, b) { // nombre de lettres à changer (deux lettres inversées = 1)
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+function mailSuggest(raw) {
+  const v = mailClean(raw).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (!v.includes('@')) { const m = /^(.+?)\.?(gmail|yahoo|hotmail|outlook|icloud)\.?(com|fr)?$/.exec(v); return m ? `${m[1]}@${m[2]}.${m[3] || 'com'}` : ''; }
+  const at = v.lastIndexOf('@'), user = v.slice(0, at), dom = v.slice(at + 1);
+  if (!user || !dom || MAIL_DOMAINS.includes(dom) || MAIL_REAL.includes(dom)) return '';
+  if (!dom.includes('.')) { const k = MAIL_DOMAINS.find((x) => x.split('.')[0] === dom || mailDistance(x.split('.')[0], dom) === 1); return k ? `${user}@${k}` : ''; }
+  let best = '', n = 3;
+  for (const k of MAIL_DOMAINS) { const x = mailDistance(dom, k); if (x < n && x <= (k.length > 8 ? 2 : 1)) { n = x; best = k; } }
+  return best ? `${user}@${best}` : '';
+}
+function regMailFix() {
+  const v = document.getElementById('reg-email').value, fix = mailSuggest(v), b = document.getElementById('reg-email-fix');
+  b.dataset.fix = fix; b.style.display = fix ? 'block' : 'none';
+  if (fix) b.textContent = i18nF('Tu voulais écrire {0} ? Touche ici pour corriger.', fix);
+}
+function regMailApply() {
+  const b = document.getElementById('reg-email-fix');
+  if (b.dataset.fix) document.getElementById('reg-email').value = b.dataset.fix;
+  b.style.display = 'none'; document.getElementById('reg-error').style.display = 'none'; regDraftSave();
+}
+// ---- Rien n'est perdu : certains téléphones ferment Eaji pendant qu'on prend la photo ou qu'on lit un message ----
+// Ce qui est déjà écrit reste sur le téléphone (24 heures au plus, effacé dès que le compte est ouvert). Le mot de passe n'est jamais gardé.
+const REG_DRAFT_KEY = 'eaji_reg_draft', REG_DRAFT_IDS = ['name', 'city', 'dob-d', 'dob-m', 'dob-y', 'phone', 'email', 'content-type', 'terms'];
+let REG_RESTORED = false, REG_DRAFT_T = null;
+function regDraftRead() { try { return JSON.parse(localStorage.getItem(REG_DRAFT_KEY) || 'null'); } catch (e) { return null; } }
+function regDraftForget() { clearTimeout(REG_DRAFT_T); try { localStorage.removeItem(REG_DRAFT_KEY); } catch (e) {} }
+function regDraftSave(open = true) {
+  if (CREATOR_TOKEN) return;
+  const el = (k) => document.getElementById('reg-' + k), v = {};
+  for (const k of REG_DRAFT_IDS) { const x = el(k); if (x) v[k] = x.type === 'checkbox' ? x.checked : x.value; }
+  if (![v.name, v.city, v.phone, v.email].some((x) => String(x || '').trim())) return;
+  v.country = el('country').value; v.language = el('language').value;
+  try { localStorage.setItem(REG_DRAFT_KEY, JSON.stringify({ at: Date.now(), step: REG_STEP, open, v })); } catch (e) { /* mémoire pleine : l'inscription continue */ }
+}
+document.getElementById('onboarding-screen').addEventListener('input', () => { clearTimeout(REG_DRAFT_T); REG_DRAFT_T = setTimeout(regDraftSave, 400); });
+document.getElementById('onboarding-screen').addEventListener('change', () => regDraftSave());
+document.addEventListener('visibilitychange', () => { if (document.hidden && document.getElementById('onboarding-screen').style.display !== 'none') regDraftSave(); });
+function regDraftRestore() {
+  const d = CREATOR_TOKEN ? null : regDraftRead();
+  if (!d || !d.v || Date.now() - d.at > 864e5) return regDraftForget();
+  const el = (k) => document.getElementById('reg-' + k);
+  if (d.v.country) regSetCountry(d.v.country);
+  for (const k of REG_DRAFT_IDS) { const x = el(k); if (!x) continue; if (x.type === 'checkbox') x.checked = Boolean(d.v[k]); else if (!x.value || x.tagName === 'SELECT') x.value = d.v[k] || x.value; }
+  if (d.v.language) el('language').value = d.v.language;
+  const ph = regPhotoRead();
+  if (ph && ph.data && !ph.creatorId) {
+    const prev = el('photo-preview'); prev.textContent = ''; prev.style.backgroundImage = `url("${ph.data}")`;
+    el('photo-note').textContent = i18nT('Photo choisie : elle sera ajoutée à ton profil dès la création du compte.');
+  }
+  REG_RESTORED = true;
+  // Fermée par le téléphone au milieu de l'inscription : on revient à la même étape.
+  if (d.open && Date.now() - d.at < 30 * 60000 && !document.getElementById('login-email').value && document.getElementById('login-step-credentials').style.display !== 'none') {
+    showRegisterForm(); regGo(d.step || 1);
+  }
+}
+// ---- Email déjà utilisé : c'est mon compte, ou je continue sans cet email ----
+function regTakenLogin() {
+  const email = document.getElementById('reg-email').value.trim(), password = document.getElementById('reg-password').value;
+  showLoginForm(); backToLogin();
+  document.getElementById('login-email').value = email;
+  document.getElementById('login-password').value = password;
+}
+function regTakenNoMail() {
+  document.getElementById('reg-email').value = '';
+  document.getElementById('reg-taken').style.display = 'none';
+  registerCreator();
 }
 function regNext() { if (regCheck(REG_STEP)) regGo(REG_STEP + 1); }
 // Photo de profil : appareil photo ou galerie (aperçu tout de suite, envoi après la création du compte).
@@ -4988,7 +5151,7 @@ function regCityTyped(now) {
 
 async function registerCreator() {
   const name = document.getElementById('reg-name').value.trim();
-  const email = document.getElementById('reg-email').value.trim();
+  const email = mailClean(document.getElementById('reg-email').value);
   const phoneLocal = document.getElementById('reg-phone').value.trim();
   const phone = phoneLocal ? composePhone(document.getElementById('reg-dial').textContent, phoneLocal) : '';
   const language = document.getElementById('reg-language').value;
@@ -5002,9 +5165,11 @@ async function registerCreator() {
   const errorEl = document.getElementById('reg-error');
   const successEl = document.getElementById('reg-success');
 
-  if (!name || !phone || !password || city.length < 2) {
+  if (!name || !phone || password.length < 8 || city.length < 2) {
     regGo(!name || city.length < 2 ? 1 : 2);
-    errorEl.textContent = 'Merci de remplir ton nom, ta ville, ton téléphone et ton mot de passe (l\'email est facultatif).';
+    errorEl.textContent = name && phone && city.length >= 2 && !password && REG_RESTORED ? i18nT('Écris à nouveau ton mot de passe : par sécurité, il n\'est jamais gardé sur le téléphone.')
+      : password && password.length < 8 ? i18nT('Le mot de passe doit avoir au moins 8 caractères.')
+      : 'Merci de remplir ton nom, ta ville, ton téléphone et ton mot de passe (l\'email est facultatif).';
     errorEl.style.display = 'block';
     successEl.style.display = 'none';
     return;
@@ -5028,16 +5193,34 @@ async function registerCreator() {
   const zoneByCountry = { CD: 'afrique', NG: 'afrique', KE: 'afrique', SN: 'afrique', HT: 'caraibes', JM: 'caraibes',
     DO: 'caraibes', PH: 'asie', BD: 'asie', IN: 'asie', ID: 'asie', PL: 'europe', CZ: 'europe', HU: 'europe' };
 
+  if (REG_BUSY) return; // bouton touché deux fois
+  REG_BUSY = true;
+  document.getElementById('reg-taken').style.display = 'none';
   eajiLoader.show(); // petite animation « Eaji » pendant la création du compte
+  let loginWith = phone;
   try {
-    const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Eaji-Device': eajiDeviceId() },
-      body: JSON.stringify({ name, email, phone, password, countryCode, city, zone: COUNTRY_BY_CODE[countryCode]?.zone || zone, primaryContentType, language, currency, birthDate, acceptTerms: true }),
-    });
+    let res = null;
+    // Réseau coupé un instant : deux nouveaux essais tout seuls (le serveur ne crée jamais deux comptes).
+    for (let n = 0; !res; n++) {
+      try {
+        res = await fetch(`${API_BASE_URL}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Eaji-Device': eajiDeviceId() },
+          body: JSON.stringify({ name, email, phone, password, countryCode, city, zone: COUNTRY_BY_CODE[countryCode]?.zone || zone, primaryContentType, language, currency, birthDate, acceptTerms: true }),
+        });
+      } catch (x) { if (n >= 2) throw x; await new Promise((r) => setTimeout(r, 1500 * (n + 1))); }
+    }
     const data = await res.json().catch(() => ({}));
+    if (res.status === 409 && data.code === 'compte_existe' && data.champ === 'email') {
+      // Le numéro est libre, seul l'email est déjà pris : on choisit, sans rien réécrire.
+      eajiLoader.hide(); REG_BUSY = false;
+      document.getElementById('reg-taken-text').textContent = i18nF('L\'email {0} a déjà un compte Eaji.', email);
+      document.getElementById('reg-taken').style.display = 'block';
+      document.getElementById('reg-taken').scrollIntoView({ block: 'center' });
+      return;
+    }
     if (res.status === 409 && data.code === 'compte_existe') {
-      eajiLoader.hide();
+      eajiLoader.hide(); REG_BUSY = false;
       // Compte déjà confirmé avec ce numéro/email : on passe à la connexion, déjà remplie.
       document.getElementById('onboarding-screen').style.display = 'none';
       showLoginForm();
@@ -5051,10 +5234,12 @@ async function registerCreator() {
     }
     if (!res.ok) throw new Error(data.error || 'Inscription impossible pour le moment.');
     CREATOR_ID = data.creatorId;
+    loginWith = data.identifier || phone;
     regPhotoTag(data.creatorId); // la photo choisie appartient à ce nouveau compte
+    regDraftSave(false); // la suite se passe sur l'écran du code
   } catch (e) {
     // On affiche la vraie raison et on s'arrête : pas de faux « compte créé ».
-    eajiLoader.hide();
+    eajiLoader.hide(); REG_BUSY = false;
     errorEl.textContent = e.message === 'Failed to fetch'
       ? 'Impossible de joindre le serveur. Réessaie dans une minute.'
       : e.message;
@@ -5071,13 +5256,16 @@ async function registerCreator() {
 
   // Le compte est créé mais pas encore de session ouverte : on enchaîne
   // directement sur une vraie connexion pour obtenir un vrai jeton.
-  document.getElementById('login-email').value = phone; // connexion avec le numéro : le code s'affiche aussitôt à l'écran
+  document.getElementById('login-email').value = loginWith; // connexion avec le numéro : le code s'affiche aussitôt à l'écran
   document.getElementById('login-password').value = password;
   setTimeout(() => {
+    REG_BUSY = false;
+    successEl.style.display = 'none';
     document.getElementById('onboarding-screen').style.display = 'none';
     loginCreator();
   }, 600);
 }
+let REG_BUSY = false;
 
 // ==== Connexion (compte existant) ====
 function showRegisterForm() {
@@ -5086,6 +5274,7 @@ function showRegisterForm() {
 }
 
 function showLoginForm() {
+  if (document.getElementById('onboarding-screen').style.display !== 'none') regDraftSave(false); // retour voulu à la connexion : l'inscription n'est plus rouverte toute seule
   document.getElementById('onboarding-screen').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
 }
@@ -5093,6 +5282,17 @@ function showLoginForm() {
 // Mot de passe gardé en mémoire (jamais enregistré) le temps de la confirmation, pour pouvoir
 // redemander un code autant de fois que nécessaire sans tout retaper.
 let LOGIN_PENDING = null;
+// Preuve donnée par le serveur (30 minutes) que le bon mot de passe a été tapé : un nouveau code, ou de l'aide, sans rien retaper.
+let LOGIN_TICKET = null;
+// Demande au serveur avant d'être connecté : le vrai message du serveur, et son code.
+async function authPost(path, body) {
+  let res;
+  try { res = await fetch(`${API_BASE_URL}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Eaji-Device': eajiDeviceId() }, body: JSON.stringify(body) }); }
+  catch (e) { throw new Error(i18nT('Impossible de joindre le serveur. Vérifie ta connexion internet.')); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.error || i18nT('Connexion impossible pour le moment. Réessaie.')); e.status = res.status; e.code = data.code; throw e; }
+  return data;
+}
 async function loginCreator() {
   const email = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
@@ -5111,35 +5311,76 @@ async function requestLoginCode(identifier, password, isResend, { skipFirebase =
   const loginBtn = document.getElementById('login-btn');
   const resendBtn = document.getElementById('otp-resend-btn');
   const btn = isResend ? resendBtn : loginBtn;
-  const label = btn ? btn.textContent : '';
   if (btn) { btn.disabled = true; btn.textContent = i18nT('Envoi du code…'); }
   try {
-    const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Eaji-Device': eajiDeviceId() },
-      body: JSON.stringify({ identifier, password, countryCode: MY_COUNTRY, ...(skipFirebase ? { skipFirebase: true } : {}) }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || i18nT('Connexion impossible pour le moment. Réessaie.'));
-    LOGIN_PENDING = { identifier, password };
-    FB_LOGIN.confirm = null;
-    PENDING_LOGIN_ID = data.creatorId;
-    loginWaitSave(data);
-    document.getElementById('login-error-1').style.display = 'none';
-    document.getElementById('login-error-2').style.display = 'none';
-    document.getElementById('login-step-credentials').style.display = 'none';
-    document.getElementById('login-step-forgot').style.display = 'none';
-    document.getElementById('login-step-2fa').style.display = 'block';
-    showLoginCode(data, identifier, isResend);
+    let data = null;
+    if (isResend && LOGIN_TICKET) {
+      data = await authPost('/api/auth/login/aide', { ticket: LOGIN_TICKET, encore: true, ...(skipFirebase ? { skipFirebase: true } : {}) })
+        .catch((e) => { if (password && (e.status === 404 || e.code === 'ticket_expire')) return null; throw e; });
+    }
+    if (!data) data = await authPost('/api/auth/login', { identifier, password, countryCode: MY_COUNTRY, direct: true, ...(skipFirebase ? { skipFirebase: true } : {}) });
+    // Mot de passe reçu par email ou SMS : le compte s'ouvre tout de suite, sans deuxième code.
+    if (data.direct) { loginEnter(data, { password, suggested: data.suggested }); return; }
+    if (password) LOGIN_PENDING = { identifier, password };
+    loginCodeStep(data, identifier, isResend);
   } catch (e) {
-    errorEl.textContent = e.message === 'Failed to fetch'
-      ? i18nT('Impossible de joindre le serveur. Vérifie ta connexion internet.')
-      : (e.message || i18nT('Connexion impossible.'));
+    errorEl.textContent = e.message || i18nT('Connexion impossible.');
     errorEl.style.display = 'block';
+    if (isResend && e.code === 'ticket_expire') { backToLogin(); document.getElementById('login-error-1').textContent = e.message; document.getElementById('login-error-1').style.display = 'block'; }
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = isResend ? i18nT('Recevoir un nouveau code') : i18nT('Continuer'); }
     eajiLoader.hide();
   }
+}
+// Écran du code, avec ce que le serveur vient d'envoyer.
+function loginCodeStep(data, identifier, isResend, helped = false) {
+  LOGIN_HELPED = helped;
+  FB_LOGIN.before = PENDING_LOGIN_ID === data.creatorId ? FB_LOGIN.confirm || FB_LOGIN.before : null; // un SMS en retard marche aussi (même compte)
+  FB_LOGIN.confirm = null;
+  PENDING_LOGIN_ID = data.creatorId;
+  LOGIN_TICKET = data.ticket || null;
+  loginWaitSave(data);
+  document.getElementById('login-error-1').style.display = 'none';
+  document.getElementById('login-error-2').style.display = 'none';
+  document.getElementById('login-step-credentials').style.display = 'none';
+  document.getElementById('login-step-forgot').style.display = 'none';
+  document.getElementById('login-step-2fa').style.display = 'block';
+  showLoginCode(data, identifier, isResend);
+  loginHelp(data.devCode ? null : 15000);
+}
+// « Je ne reçois pas le code » : montré après 15 secondes, ou tout de suite après un code faux.
+let LOGIN_HELP_T = null;
+function loginHelp(ms) {
+  clearTimeout(LOGIN_HELP_T);
+  const b = document.getElementById('otp-help-btn');
+  b.style.display = 'none'; document.getElementById('otp-forgot-btn').style.display = 'none';
+  if (ms !== null && LOGIN_TICKET) LOGIN_HELP_T = setTimeout(() => { b.style.display = ''; }, ms);
+}
+// Personne ne reste bloqué : une nouvelle inscription entre tout de suite (l'email pas confirmé est retiré) ; un compte déjà ouvert
+// reçoit son code autrement (SMS, puis son autre téléphone), sinon un nouveau mot de passe.
+let LOGIN_HELPED = false; // l'étape en cours vient de cette aide
+async function loginNoCode(noSms) {
+  const btn = document.getElementById('otp-help-btn'), err = document.getElementById('login-error-2');
+  err.style.display = 'none'; btn.disabled = true;
+  try {
+    const d = await authPost('/api/auth/login/aide', { ticket: LOGIN_TICKET, ...(noSms === true ? { skipFirebase: true } : {}) });
+    if (d.direct) {
+      loginEnter(d);
+      if (d.emailRemoved) showToast(i18nF('✅ Ton compte est ouvert. Ton email {0} n\'est pas confirmé : tu pourras l\'ajouter dans Profil.', d.emailRemoved), 9000);
+      return;
+    }
+    if (d.channel === 'aucun') { document.getElementById('login-dev-hint').textContent = ''; err.textContent = d.error; err.style.display = 'block'; document.getElementById('otp-forgot-btn').style.display = ''; return; }
+    loginCodeStep(d, (LOGIN_PENDING || {}).identifier || '', true, true);
+  } catch (e) {
+    err.textContent = e.message; err.style.display = 'block';
+    if (e.code === 'ticket_expire') document.getElementById('otp-forgot-btn').style.display = '';
+  } finally { btn.disabled = false; }
+}
+function loginCodeToForgot() {
+  const id = (LOGIN_PENDING || {}).identifier || document.getElementById('login-email').value;
+  backToLogin();
+  if (id) document.getElementById('login-email').value = id;
+  showForgotForm();
 }
 
 // Le code est affiché en grand et déjà écrit dans la case : il suffit d'appuyer sur « Valider et entrer ».
@@ -5202,19 +5443,34 @@ async function startFirebaseSms(data, identifier) {
     document.getElementById('fb-recaptcha').innerHTML = '';
     FB_LOGIN.verifier = new M.RecaptchaVerifier(auth, 'fb-recaptcha', { size: 'invisible' });
     FB_LOGIN.confirm = await M.signInWithPhoneNumber(auth, data.firebasePhone, FB_LOGIN.verifier);
+    loginWaitSave({ ...data, channel: 'sms', vid: FB_LOGIN.confirm.verificationId }); // appli fermée en lisant le SMS : l'étape reste
     hint.textContent = i18nF('Code envoyé par SMS au {0}. Il arrive en quelques secondes.', maskPhone(data.firebasePhone));
     document.getElementById('login-otp').focus();
   } catch (e) {
     // Firebase indisponible (réseau, limite de Google…) : le code part autrement, sans rien demander.
     console.warn('SMS Firebase impossible :', e && (e.code || e.message));
     FB_LOGIN.confirm = null;
-    if (LOGIN_PENDING) await requestLoginCode(LOGIN_PENDING.identifier, LOGIN_PENDING.password, true, { skipFirebase: true });
+    if (LOGIN_HELPED) await loginNoCode(true); else await resendLoginCode({ skipFirebase: true });
+  }
+}
+// Le code tapé est-il celui du SMS de Google ? Renvoie son jeton, ou null si ce n'est pas ce code.
+async function fbCodeToken(sms, code) {
+  try {
+    let cred;
+    if (sms.confirm) cred = await sms.confirm(code);
+    else { const auth = await firebaseAuth(); cred = await FB_LOGIN.mod.signInWithCredential(auth, FB_LOGIN.mod.PhoneAuthProvider.credential(sms.verificationId, code)); }
+    const token = await cred.user.getIdToken();
+    FB_LOGIN.auth && FB_LOGIN.auth.signOut().catch(() => {});
+    return token;
+  } catch (fe) {
+    if (fe && /invalid-verification-code|missing-verification-code|code-expired|session-expired/.test(fe.code || '')) return null;
+    throw fe;
   }
 }
 
-async function resendLoginCode() {
-  if (!LOGIN_PENDING) { backToLogin(); return; }
-  await requestLoginCode(LOGIN_PENDING.identifier, LOGIN_PENDING.password, true);
+async function resendLoginCode(opts = {}) {
+  if (!LOGIN_PENDING && !LOGIN_TICKET) { backToLogin(); return; }
+  await requestLoginCode((LOGIN_PENDING || {}).identifier || '', (LOGIN_PENDING || {}).password || '', true, { skipFirebase: opts.skipFirebase === true });
 }
 
 async function logoutCreator() {
@@ -5224,19 +5480,20 @@ async function logoutCreator() {
   await disablePushForThisDevice(); // ce téléphone ne reçoit plus les notifications de ce compte
   await offWipe(); // publications et messages gardés pour le mode hors connexion : effacés de ce téléphone
   storeClear();
+  try { sessionStorage.setItem('eaji_sortie', '1'); } catch (e) {} // déconnexion voulue : l'empreinte n'est pas demandée tout de suite
   CREATOR_TOKEN = null;
   CREATOR_ID = 'creator_demo';
   location.reload();
 }
 
 // ==== Code de connexion : on ne perd plus l'étape en allant le chercher dans Gmail ====
-// Certains téléphones (Samsung…) ferment Eaji en arrière-plan : au retour, l'écran du code est remis tel quel (15 minutes).
-// Le mot de passe n'est jamais gardé.
+// Certains téléphones (Samsung…) ferment Eaji en arrière-plan : au retour, l'écran du code est remis tel quel (30 minutes).
+// Le mot de passe n'est jamais gardé ; le ticket permet seulement de redemander un code pendant ces 30 minutes.
 const LOGIN_WAIT_KEY = 'eaji_login_wait';
 function loginWaitSave(data) {
   if (!data || data.channel === 'firebase' || data.devCode) return; // SMS Firebase ou code affiché : rien à aller chercher
   setTimeout(() => {
-    try { localStorage.setItem(LOGIN_WAIT_KEY, JSON.stringify({ id: PENDING_LOGIN_ID, hint: document.getElementById('login-dev-hint').textContent, at: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(LOGIN_WAIT_KEY, JSON.stringify({ id: PENDING_LOGIN_ID, hint: document.getElementById('login-dev-hint').textContent, at: Date.now(), t: LOGIN_TICKET, ...(data.vid ? { vid: data.vid } : {}) })); } catch (e) {}
   }, 0);
 }
 function loginWaitClear() { try { localStorage.removeItem(LOGIN_WAIT_KEY); } catch (e) {} }
@@ -5264,8 +5521,11 @@ function loginResume() {
   }
   let w = null;
   try { w = JSON.parse(localStorage.getItem(LOGIN_WAIT_KEY) || 'null'); } catch (e) {}
-  if (!w || !w.id || Date.now() - w.at > 15 * 60000) { loginWaitClear(); return false; }
+  if (!w || !w.id || Date.now() - w.at > 30 * 60000) { loginWaitClear(); return false; }
   loginShowCodeStep(w.id, w.hint);
+  LOGIN_TICKET = w.t || null;
+  if (w.vid) FB_LOGIN.confirm = { verificationId: w.vid };
+  loginHelp(Math.max(0, 15000 - (Date.now() - w.at)));
   return true;
 }
 // « 📋 Coller le code » : le code copié dans Gmail (bouton « Copier le code ») est écrit et validé.
@@ -5294,71 +5554,70 @@ async function verifyLoginCodeOnce() {
   eajiLoader.show(); // petite animation « Eaji » en passant à l'application
 
   try {
-    let res;
+    const send = (path, body) => fetch(`${API_BASE_URL}/api/auth/login/${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Eaji-Device': eajiDeviceId() },
+      body: JSON.stringify({ creatorId: PENDING_LOGIN_ID, ...body }),
+    });
+    // Tous les codes reçus depuis 30 minutes marchent : celui du SMS de Google, et ceux envoyés par Eaji (même un ancien).
+    const google = async (sms) => { const idToken = await fbCodeToken(sms, code); return idToken ? send('verify-firebase', { idToken }) : null; };
+    let res = null;
     if (FB_LOGIN.confirm) {
-      // Code du SMS Firebase : Google le vérifie, puis le serveur vérifie le jeton de Google.
-      let idToken;
-      try {
-        const cred = await FB_LOGIN.confirm.confirm(code);
-        idToken = await cred.user.getIdToken();
-        FB_LOGIN.auth && FB_LOGIN.auth.signOut().catch(() => {});
-      } catch (fe) {
-        if (fe && /invalid-verification-code|missing-verification-code/.test(fe.code || '')) throw new Error(i18nT('Ce code ne correspond pas. Vérifie les 6 chiffres.'));
-        if (fe && /code-expired/.test(fe.code || '')) { eajiLoader.hide(); await resendLoginCode(); return; }
+      try { res = await google(FB_LOGIN.confirm); }
+      catch (fe) {
         // Autre problème de Firebase : le code part tout de suite autrement (personne n'est bloqué).
         FB_LOGIN.confirm = null; eajiLoader.hide();
-        if (LOGIN_PENDING) { await requestLoginCode(LOGIN_PENDING.identifier, LOGIN_PENDING.password, true, { skipFirebase: true }); return; }
+        if (LOGIN_PENDING || LOGIN_TICKET) { await resendLoginCode({ skipFirebase: true }); return; }
         throw new Error(i18nT('La vérification du code par SMS a échoué. Réessaie.'));
       }
-      res = await fetch(`${API_BASE_URL}/api/auth/login/verify-firebase`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Eaji-Device': eajiDeviceId() },
-        body: JSON.stringify({ creatorId: PENDING_LOGIN_ID, idToken }),
-      });
+      if (!res) res = await send('verify-2fa', { code });
     } else {
-      res = await fetch(`${API_BASE_URL}/api/auth/login/verify-2fa`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Eaji-Device': eajiDeviceId() },
-        body: JSON.stringify({ creatorId: PENDING_LOGIN_ID, code }),
-      });
+      res = await send('verify-2fa', { code });
+      if (res.status === 401 && FB_LOGIN.before) res = (await google(FB_LOGIN.before).catch(() => null)) || res;
     }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       // Code plus valable : on en crée tout de suite un nouveau, sans rien demander.
-      if (data.code === 'code_expire' && LOGIN_PENDING) {
+      if (data.code === 'code_expire' && (LOGIN_PENDING || LOGIN_TICKET)) {
         await resendLoginCode();
         const hint = document.getElementById('login-dev-hint');
         hint.textContent = i18nT("L'ancien code n'était plus valable : voici un nouveau code.") + ' ' + hint.textContent;
         eajiLoader.hide();
         return;
       }
+      loginHelp(data.code === 'trop_codes' && !data.nouveau ? null : 0); // code faux : l'aide est montrée tout de suite
+      if (data.code === 'trop_codes' && !data.nouveau) document.getElementById('otp-forgot-btn').style.display = ''; // un nouveau mot de passe ouvre sans code
       throw new Error(data.error || i18nT('Ce code ne correspond pas. Vérifie les 6 chiffres.'));
     }
-    const tempPassword = LOGIN_PENDING ? LOGIN_PENDING.password : '';
-    LOGIN_PENDING = null;
-    FB_LOGIN.confirm = null;
-    loginWaitClear();
-
-    CREATOR_TOKEN = data.token;
-    CREATOR_ID = PENDING_LOGIN_ID;
-    storeSet('eaji_creator_token', CREATOR_TOKEN);
-    storeSet('eaji_creator_id', CREATOR_ID);
-
-    errorEl.style.display = 'none';
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app-shell').style.display = 'flex';
-    afterLogin();
-    eajiLoader.hide();
-    // Photo choisie à l'inscription : ajoutée au profil maintenant que le compte est ouvert.
-    regPhotoResume();
-    // Mot de passe provisoire donné par l'administrateur : on choisit le sien tout de suite.
-    if (data.mustChangePassword) openMustChangePassword(tempPassword);
-    else bioOfferSoon();
+    loginEnter({ ...data, creatorId: PENDING_LOGIN_ID }, { password: LOGIN_PENDING ? LOGIN_PENDING.password : '' });
   } catch (e) {
     eajiLoader.hide();
     errorEl.textContent = e.message === 'Failed to fetch' ? 'Impossible de joindre le serveur.' : e.message;
     errorEl.style.display = 'block';
   }
+}
+
+// Le serveur a ouvert la session (bon code, mot de passe reçu par email ou SMS, inscription finie sans code) : on entre dans l'application.
+function loginEnter(data, { password = '', suggested = false } = {}) {
+  LOGIN_PENDING = null; LOGIN_TICKET = null; loginHelp(null);
+  FB_LOGIN.confirm = null; FB_LOGIN.before = null;
+  loginWaitClear(); regDraftForget(); npWaitClear(); stopQrLogin();
+
+  CREATOR_TOKEN = data.token;
+  CREATOR_ID = data.creatorId;
+  storeSet('eaji_creator_token', CREATOR_TOKEN);
+  storeSet('eaji_creator_id', CREATOR_ID);
+
+  ['login-error-1', 'login-error-2', 'login-screen', 'onboarding-screen'].forEach((id) => { document.getElementById(id).style.display = 'none'; });
+  document.getElementById('app-shell').style.display = 'flex';
+  afterLogin();
+  eajiLoader.hide();
+  // Photo choisie à l'inscription : ajoutée au profil maintenant que le compte est ouvert.
+  regPhotoResume();
+  // Mot de passe provisoire donné par l'administrateur : on choisit le sien tout de suite. Mot de passe reçu par email ou SMS : on peut le garder.
+  if (data.mustChangePassword) openMustChangePassword(password);
+  else if (suggested) openMustChangePassword(npClean(password), true);
+  else bioOfferSoon();
 }
 
 // ==== Profil ====
@@ -5496,6 +5755,7 @@ async function loadProfile() {
   if (p.primaryContentType) document.getElementById('prof-content-type').value = p.primaryContentType;
   if (p.phone) document.getElementById('cur-phone').textContent = p.phone;
   document.getElementById('cur-email').textContent = p.email || i18nT('Aucune adresse e-mail enregistrée.');
+  emailBlock(Boolean(p.email));
   document.getElementById('pref-subcount').checked = Boolean(p.subscriberCountPublic);
   document.getElementById('megas-pref').value = storeGet(MEGAS_KEY) || 'auto';
   const zones = ZONE_LABELS;
@@ -5725,6 +5985,49 @@ async function deleteMyContent(btn) {
 
 // ==== Paramètres : numéro, retrait, confidentialité, abonnés, blocages, mot de passe (point 9) ====
 // Changer de numéro : confirmé avec le mot de passe du compte.
+// ==== Email du compte : l'ajouter ou le changer (un code est envoyé à la nouvelle adresse) ====
+const EMAIL_WAIT_KEY = 'eaji_email_wait'; // demande en cours : la case du code reste, même si on ferme Eaji pour lire l'email
+function emailBlock(has) {
+  document.getElementById('email-open-btn').textContent = i18nT(has ? 'Changer mon email' : 'Ajouter mon email');
+  let w = null; try { w = JSON.parse(localStorage.getItem(EMAIL_WAIT_KEY) || 'null'); } catch (e) {}
+  if (!w || w.id !== CREATOR_ID || Date.now() - w.at > 30 * 60000) return;
+  emailForm(true); document.getElementById('email-code-row').style.display = 'block';
+  document.getElementById('email-status').textContent = i18nF('Code envoyé à {0}. Écris-le ci-dessus (regarde aussi dans les spams).', w.to);
+}
+function emailForm(on) {
+  document.getElementById('email-form').style.display = on ? 'block' : 'none';
+  document.getElementById('email-open-btn').style.display = on ? 'none' : '';
+}
+async function emailSend() {
+  const st = document.getElementById('email-status'), btn = document.getElementById('email-send-btn'), pwd = document.getElementById('email-pwd'), box = document.getElementById('new-email');
+  const email = box.value = mailClean(box.value);
+  if (!MAIL_RE.test(email)) { st.textContent = i18nT('Cet email n\'est pas complet (exemple : nom@gmail.com).'); return; }
+  if (!pwd.value) { st.textContent = i18nT('Écris ton mot de passe pour confirmer.'); pwd.focus(); return; }
+  btn.disabled = true; st.textContent = i18nT('Envoi en cours…');
+  try {
+    const d = await apiCall('/api/auth/email/send', { method: 'POST', body: { email, password: pwd.value } });
+    try { localStorage.setItem(EMAIL_WAIT_KEY, JSON.stringify({ id: CREATOR_ID, at: Date.now(), to: d.emailTo })); } catch (e) {}
+    st.textContent = i18nF('Code envoyé à {0}. Écris-le ci-dessus (regarde aussi dans les spams).', d.emailTo);
+    document.getElementById('email-code-row').style.display = 'block'; document.getElementById('email-code').focus();
+  } catch (e) { st.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+async function emailConfirm() {
+  const st = document.getElementById('email-status'), btn = document.getElementById('email-ok-btn'), box = document.getElementById('email-code');
+  const code = box.value.replace(/\D/g, '');
+  if (code.length !== 6) { st.textContent = i18nT('Écris les 6 chiffres reçus par email.'); return; }
+  btn.disabled = true;
+  try {
+    const d = await apiCall('/api/auth/email/confirm', { method: 'POST', body: { code } });
+    try { localStorage.removeItem(EMAIL_WAIT_KEY); } catch (e) {}
+    ['new-email', 'email-pwd', 'email-code'].forEach((id) => { document.getElementById(id).value = ''; });
+    document.getElementById('email-code-row').style.display = 'none'; emailForm(false);
+    document.getElementById('cur-email').textContent = d.email; emailBlock(true);
+    st.textContent = i18nT('✅ Email enregistré.');
+  } catch (e) { st.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+
 async function changePhone() {
   const status = document.getElementById('phone-status'), btn = document.getElementById('phone-change-btn'), pwd = document.getElementById('phone-pwd');
   const local = document.getElementById('new-phone').value.trim();
@@ -5992,9 +6295,9 @@ function arLoginNow() {
 // ==== « Posez votre question » : aide automatique pour se connecter et créer son compte ====
 const QA = [
   { q: "J'ai oublié mon mot de passe", k: ['oubli', 'mot de passe', 'password', 'forgot', 'reset', 'reinitialis', 'mdp', 'perdu', 'lost', 'contrasena', 'senha', 'nenosiri', 'passwort'],
-    a: "Appuie sur « Mot de passe oublié ? ». Dans « Nouveau mot de passe automatique », écris ton nom complet (comme à l'inscription), ton numéro ou ton email, et ta date de naissance, puis « Continuer ». Si tout est correct, choisis où recevoir ton mot de passe provisoire : par email, par SMS, sur WhatsApp, en notification sur ton autre téléphone connecté à Eaji, ou à l'écran (seulement sur un téléphone déjà utilisé avec ton compte). Connecte-toi avec, puis choisis ton propre mot de passe." },
+    a: "Appuie sur « Mot de passe oublié ? » et écris ton numéro ou ton email : un nouveau mot de passe t'est envoyé tout de suite, par email ou par SMS. Écris-le dans la case « Nouveau mot de passe reçu », puis touche « Me connecter » : tu peux le garder ou choisir le tien. Rien reçu ? Touche « Renvoyer », choisis un autre moyen, ou ouvre « Autres solutions »." },
   { q: 'Je ne reçois pas le code de confirmation', k: ['code', 'recu', 'recoi', 'arrive', 'sms', 'spam', 'confirmation', 'otp', 'verification', 'chiffres', 'receive', 'codigo'],
-    a: "Sur un téléphone déjà connecté à ton compte, le code s'affiche à l'écran. Sur un nouvel appareil, il part par email (regarde aussi dans les spams) ou en notification sur ton autre téléphone connecté à Eaji. Tu peux aussi appuyer sur « Recevoir un nouveau code »." },
+    a: "Regarde tes emails, et aussi les spams : tous les codes reçus depuis 30 minutes marchent, même un ancien. Toujours rien ? Touche « Je ne reçois pas le code » (il apparaît après 15 secondes) : une nouvelle inscription s'ouvre sans code, et un compte déjà ouvert reçoit son code autrement. Sur un téléphone déjà connecté à ton compte, le code s'affiche à l'écran." },
   { q: '« Aucun compte avec ce numéro »', k: ['aucun compte', 'introuvable', 'indicatif', 'not found', 'no account', 'existe pas', 'numero', 'number', 'numéro'],
     a: "Écris ton numéro avec l'indicatif du pays, par exemple +243 812 345 678, ou essaie avec l'email de ton compte. Si tu n'as jamais créé de compte, appuie sur « Créer mon compte »." },
   { q: '« Mot de passe incorrect »', k: ['mot de passe incorrect', 'incorrect', 'faux', 'wrong', 'invalide', 'majuscule', 'errone', 'mauvais'],
@@ -6716,12 +7019,25 @@ function remoteSignedOut() {
 
 // ==== Nouveau mot de passe obligatoire (après un mot de passe provisoire de l'administrateur) ====
 let MCP_TEMP = '';
-function openMustChangePassword(temp) {
+// keep : mot de passe reçu par email ou SMS (« Mot de passe oublié ») ; on peut le garder ou en choisir un autre.
+function openMustChangePassword(temp, keep = false) {
   MCP_TEMP = temp || '';
+  document.getElementById('mcp-choose').style.display = keep ? 'none' : '';
+  document.getElementById('mcp-suggest').style.display = keep ? '' : 'none';
+  document.getElementById('mcp-pass').textContent = keep ? MCP_TEMP : '';
   ['mcp-new', 'mcp-new2'].forEach((id) => { document.getElementById(id).value = ''; });
   document.getElementById('mcp-status').textContent = '';
   document.getElementById('mcp-sheet').style.display = 'flex';
-  setTimeout(() => document.getElementById('mcp-new').focus(), 50);
+  if (!keep) setTimeout(() => document.getElementById('mcp-new').focus(), 50);
+}
+function keepSuggestedPassword() {
+  MCP_TEMP = ''; document.getElementById('mcp-pass').textContent = '';
+  document.getElementById('mcp-sheet').style.display = 'none';
+  showToast(i18nT('Mot de passe gardé. Tu peux le changer quand tu veux dans Profil.'), 5000);
+  bioOfferSoon();
+}
+function copySuggestedPassword() {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MCP_TEMP).then(() => showToast(i18nT('Mot de passe copié.')), () => {});
 }
 async function saveMustChangePassword() {
   const status = document.getElementById('mcp-status');
@@ -6737,6 +7053,7 @@ async function saveMustChangePassword() {
   MCP_TEMP = '';
   document.getElementById('mcp-sheet').style.display = 'none';
   showToast(i18nT('Mot de passe changé. Garde-le pour toi.'));
+  bioOfferSoon();
 }
 
 // ==== Messages vocaux (accès au micro) ====
@@ -12196,8 +12513,135 @@ async function sendSupportMessage() {
   renderSupportThread();
 }
 
-// ==== Mot de passe oublié ====
+// ==== Mot de passe oublié : un nouveau mot de passe part tout de suite (email, sinon SMS), sans attendre l'administrateur ====
+const NP = { id: '', ticket: null, sms: null, tried: [] };
+const npEl = (k) => document.getElementById('np-' + k);
+const npShow = (k, on) => { npEl(k).style.display = on ? 'block' : 'none'; };
+function npStatus(text, color) { npEl('status').style.color = `var(--${color || 'text'})`; npEl('status').textContent = text; }
+function npReset() { ['new', 'sms', 'login', 'wa', 'more'].forEach((k) => npShow(k, false)); npStatus('', 'muted'); NP.ticket = null; NP.sms = null; npEl('code').value = ''; npEl('pass').value = ''; }
+// « Kivo 4827 malu » → « kivo-4827-malu » (majuscule du clavier, espace, tirets oubliés).
+const npClean = (v) => { const t = String(v || '').trim(), m = /^([a-z]{4})(\d{4})([a-z]{4})$/.exec(t.toLowerCase().replace(/[^a-z0-9]/g, '')); return m ? `${m[1]}-${m[2]}-${m[3]}` : t; };
+// Eaji fermé par le téléphone pendant qu'on lit l'email ou le SMS : on revient au même endroit (30 minutes).
+const NP_WAIT_KEY = 'eaji_np_wait';
+function npWaitSave(d) { try { localStorage.setItem(NP_WAIT_KEY, JSON.stringify({ id: NP.id, at: Date.now(), t: npEl('status').textContent, more: { channel: d.channel, autres: d.autres || [] }, ...(d.firebase ? { vid: NP.sms.verificationId, ticket: NP.ticket } : {}) })); } catch (e) {} }
+function npWaitClear() { try { localStorage.removeItem(NP_WAIT_KEY); } catch (e) {} }
+function npResume() {
+  let w = null; try { w = JSON.parse(localStorage.getItem(NP_WAIT_KEY) || 'null'); } catch (e) {}
+  if (!w || !w.id || Date.now() - w.at > 30 * 60000) { npWaitClear(); return false; }
+  document.getElementById('login-email').value = w.id;
+  showForgotForm();
+  NP.id = w.id; npStatus(w.t);
+  if (w.vid) { NP.ticket = w.ticket; NP.sms = { verificationId: w.vid }; npShow('sms', true); } else npShow('login', true);
+  npMore(w.more || {});
+  return true;
+}
+async function npSend(way) {
+  const id = npEl('id').value.trim(), btn = npEl('btn');
+  if (btn.disabled) return;
+  npReset();
+  if (!id) return npStatus(i18nT('Écris ton numéro de téléphone ou ton email.'), 'coral');
+  if (id !== NP.id || !way) NP.tried = [];
+  npWaitClear();
+  NP.id = id; btn.disabled = true;
+  npStatus(i18nT('Envoi en cours…'), 'muted');
+  try {
+    npSent(await apiCall('/api/auth/nouveau-mot-de-passe', { method: 'POST', body: { identifier: id, countryCode: MY_COUNTRY, ...(way ? { moyen: way } : {}) } }));
+  } catch (e) {
+    npStatus(e.message, 'coral');
+    if (e.code === 'compte_introuvable' || e.code === 'inscription_pas_finie') npShow('new', true);
+    else if (e.status === 404) { npEl('other').open = true; npStatus(i18nT('Choisis une des solutions ci-dessous.'), 'muted'); document.getElementById('forgot-email').value = id; } // serveur pas encore à jour
+  } finally { btn.disabled = false; }
+}
+function npSent(d) {
+  const to = d.label ? (I18N.lang === 'ar' ? `\u2066${d.label}\u2069` : d.label) : ''; // en arabe : adresse ou numéro dans le bon sens
+  if (d.firebase) {
+    NP.ticket = d.ticket;
+    npStatus(i18nT('Envoi du SMS…'), 'muted');
+    npSmsStart(d.firebasePhone).then(() => {
+      npStatus(i18nF('Code envoyé par SMS au {0}. Tape-le ci-dessous : il arrive en quelques secondes.', to));
+      npShow('sms', true); npEl('code').focus(); npMore(d); npWaitSave(d);
+    }).catch((e) => {
+      // Google n'a pas pu envoyer le SMS : on passe tout de suite au moyen suivant.
+      console.warn('SMS Firebase impossible :', e && (e.code || e.message));
+      NP.tried.push('sms');
+      const next = (d.autres || []).find((c) => !NP.tried.includes(c.id));
+      npSend(next ? next.id : 'admin');
+    });
+    return;
+  }
+  if (d.toAdmin) {
+    npStatus(i18nT("Ta demande est envoyée à l'administrateur Eaji : il va vérifier ton identité et t'envoyer un mot de passe provisoire sur ton numéro."));
+    if (d.adminWhatsapp) {
+      npEl('wa').href = `https://wa.me/${String(d.adminWhatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(i18nF("Bonjour, j'ai oublié mon mot de passe Eaji. Mon compte : {0}", NP.id))}`;
+      npShow('wa', true);
+    }
+    if (d.dejaEnvoye) npShow('login', true); // les messages déjà envoyés marchent encore
+    return npMore(d);
+  }
+  npStatus(d.channel === 'email' ? i18nF('✅ Nouveau mot de passe envoyé par email à {0}. Regarde aussi dans les spams. Il marche pendant 30 minutes.', to)
+    : d.channel === 'whatsapp' ? i18nF('✅ Nouveau mot de passe envoyé sur WhatsApp au {0}. Il marche pendant 30 minutes.', to)
+    : d.channel === 'appareil' ? i18nT('✅ Nouveau mot de passe envoyé en notification sur ton autre téléphone connecté à Eaji. Il marche pendant 30 minutes.')
+    : i18nF('✅ Nouveau mot de passe envoyé par SMS au {0}. Il marche pendant 30 minutes.', to));
+  npShow('login', true); npEl('pass').focus();
+  npMore(d); npWaitSave(d);
+}
+// « Rien reçu ? » : le renvoyer, ou choisir un autre moyen. L'administrateur reste le tout dernier recours.
+function npMore(d) {
+  const list = (d.autres || []).filter((c) => c.id !== 'admin').concat(d.toAdmin ? [] : [{ id: 'admin' }]);
+  if (!list.length) return;
+  npEl('more').innerHTML = `<p class="avatar-edit-label" style="margin:0;">${escapeHtml(i18nT('Rien reçu ?'))}</p>`
+    + (d.toAdmin ? '' : `<button class="secondary-btn ar-ch" onclick="npSend('${escapeHtml(d.channel)}')">🔁 ${escapeHtml(i18nT('Renvoyer'))}</button>`)
+    + list.map((c) => `<button class="secondary-btn ar-ch" onclick="npSend('${escapeHtml(c.id)}')">${AR_ICON[c.id] || '•'} ${escapeHtml(arLabel(c))}</button>`).join('');
+  npShow('more', true);
+}
+async function npSmsStart(phone) {
+  const auth = await firebaseAuth(), M = FB_LOGIN.mod;
+  if (FB_LOGIN.npVerifier) { try { FB_LOGIN.npVerifier.clear(); } catch (e) {} }
+  npEl('recaptcha').innerHTML = '';
+  FB_LOGIN.npVerifier = new M.RecaptchaVerifier(auth, 'np-recaptcha', { size: 'invisible' });
+  NP.sms = await M.signInWithPhoneNumber(auth, phone, FB_LOGIN.npVerifier);
+}
+// Code du SMS juste : le serveur donne le nouveau mot de passe, et le compte s'ouvre aussitôt.
+async function npSmsVerify() {
+  const btn = npEl('code-btn'), code = npEl('code').value.replace(/\D/g, '');
+  if (btn.disabled || !NP.sms) return;
+  if (code.length !== 6) return npStatus(i18nT('Ce code ne correspond pas. Vérifie les 6 chiffres.'), 'coral');
+  btn.disabled = true;
+  try {
+    let idToken;
+    try { idToken = await fbCodeToken(NP.sms, code); } catch (e) { throw new Error(i18nT('La vérification du code par SMS a échoué. Réessaie.')); }
+    if (!idToken) throw new Error(i18nT('Ce code ne correspond pas. Vérifie les 6 chiffres.'));
+    const d = await apiCall('/api/auth/auto-reset/firebase', { method: 'POST', body: { ticket: NP.ticket, idToken } });
+    npShow('sms', false); npShow('login', true); npEl('pass').value = d.password; npStatus(i18nT('Code SMS correct : connexion…'));
+    await npEnter();
+  } catch (e) { npStatus(e.code === 'ticket_expire' ? i18nT('Ta demande a expiré : touche « Recevoir un nouveau mot de passe ».') : e.message, 'coral'); }
+  finally { btn.disabled = false; }
+}
+// Connexion directe avec le mot de passe reçu : pas de deuxième code.
+async function npEnter() {
+  const btn = npEl('enter-btn'), password = npClean(npEl('pass').value);
+  if (btn.disabled) return;
+  if (!password) return npStatus(i18nT('Écris le mot de passe que tu as reçu.'), 'coral');
+  btn.disabled = true;
+  try {
+    const d = await authPost('/api/auth/login', { identifier: NP.id, password, countryCode: MY_COUNTRY, direct: true });
+    npReset();
+    if (d.direct) return loginEnter(d, { password, suggested: d.suggested });
+    LOGIN_PENDING = { identifier: NP.id, password }; // c'était son ancien mot de passe : étape du code, comme d'habitude
+    loginCodeStep(d, NP.id, false);
+  } catch (e) { npStatus(e.code === 'mot_de_passe' ? i18nT('Ce n\'est pas le mot de passe reçu. Recopie-le exactement (exemple : kivo-4827-malu).') : e.message, 'coral'); }
+  finally { btn.disabled = false; }
+}
+// Pas de compte, ou inscription jamais finie : on y va, numéro ou email déjà écrit.
+function npToRegister() {
+  const id = NP.id, mail = id.includes('@'), box = document.getElementById(mail ? 'reg-email' : 'reg-phone');
+  if (!box.value) box.value = mail ? id : id.replace(/^(\+|00)/, '').replace(new RegExp('^' + document.getElementById('reg-dial').textContent.replace(/\D/g, '')), '');
+  backToLogin(); showRegisterForm(); regGo(1);
+}
 function showForgotForm() {
+  npReset(); NP.tried = [];
+  npEl('id').value = document.getElementById('login-email').value.trim();
+  npEl('other').open = false;
   document.getElementById('login-step-credentials').style.display = 'none';
   document.getElementById('login-step-2fa').style.display = 'none';
   document.getElementById('login-step-forgot').style.display = 'block';
@@ -12211,7 +12655,7 @@ function showForgotForm() {
   document.getElementById('ar-result').style.display = 'none';
 }
 function backToLogin() {
-  FB_LOGIN.confirm = null;
+  FB_LOGIN.confirm = null; FB_LOGIN.before = null; LOGIN_TICKET = null; loginHelp(null); npWaitClear();
   loginWaitClear();
   document.getElementById('login-step-forgot').style.display = 'none';
   document.getElementById('login-step-2fa').style.display = 'none';
@@ -16169,10 +16613,12 @@ function reelUnmute() {
 
 document.addEventListener('DOMContentLoaded', () => { const v = document.getElementById('app-version'); if (v) v.textContent = APP_VERSION; });
 window.addEventListener('load', async () => {
+  const opened = Boolean(CREATOR_TOKEN); // session déjà ouverte en arrivant (une connexion faite pendant ce démarrage passe par afterLogin)
   updateUploadAccept(true);
   fillUiLangSelects();
   wireCountryPicker('reg-zone', 'reg-country', 'reg-dial', 'reg-language', MY_COUNTRY, I18N.wanted || I18N.lang);
   regAllCountries();
+  if (!CREATOR_TOKEN && !loginResume() && !npResume()) { regDraftRestore(); bioAuto(); } // étape du code, mot de passe attendu, inscription commencée, ou empreinte
   wireCountryPicker('prof-zone', 'prof-country', null, 'prof-language', MY_COUNTRY, I18N.wanted || I18N.lang);
   await loadCurrencies();
   fillCurrencySelect(document.getElementById('reg-currency'), document.getElementById('reg-country').value);
@@ -16189,7 +16635,7 @@ window.addEventListener('load', async () => {
 
   if (!navigator.onLine) setOffline(true);
   try { if (sessionStorage.getItem('eaji_session_expiree')) { sessionStorage.removeItem('eaji_session_expiree'); showToast(i18nT('Ta connexion a expiré : reconnecte-toi.')); } } catch (e) {}
-  if (CREATOR_TOKEN) {
+  if (opened && CREATOR_TOKEN) {
     // Session déjà ouverte (rechargement de page) : on saute directement dans l'app.
     CREATOR_ID = storeGet('eaji_creator_id') || CREATOR_ID;
     refreshOutbox().then(() => { if (navigator.onLine) flushOutbox(); }); // envois restés en attente
@@ -16214,8 +16660,9 @@ window.addEventListener('load', async () => {
     pubResumeAfterKill(); // publication interrompue par le téléphone
     openSharedIntoEaji(); // fichier ou lien partagé vers Eaji depuis une autre application
     loadStatuses();
+    if (bioNative()) bioOfferSoon(); // application Android mise à jour : l'empreinte est proposée une fois, sans devoir se reconnecter
   }
-  if (!CREATOR_TOKEN) loginResume(); // étape du code de connexion (retour depuis Gmail) ou lien de l'email
+  if (CREATOR_TOKEN) loginResume(); // étape du code finie : rien à garder
   setTimeout(openContentFromHash, 800); // lien d'une publication partagée (…#content-…)
   // Chiffres de l'accueil chargés tout de suite, en parallèle (plus rapide sur un réseau mobile lent).
   const realData = loadRealData().catch(() => {
@@ -16589,8 +17036,19 @@ if (PLAY_APP) {
 <div class="sheet" id="mcp-sheet" style="z-index:90;">
   <div class="sheet-card">
     <div style="font-size:34px;text-align:center;">🔑</div>
+    <div id="mcp-choose">
     <div class="section-title" style="margin:6px 0;color:var(--text);text-align:center;">Choisis ton nouveau mot de passe</div>
     <p class="feed-type" style="margin:0 0 12px;text-align:center;">Tu es entré avec un mot de passe provisoire. Choisis maintenant ton propre mot de passe et garde-le pour toi.</p>
+    </div>
+    <!-- Mot de passe reçu par email ou SMS : on peut le garder -->
+    <div id="mcp-suggest" style="display:none;">
+      <div class="section-title" style="margin:6px 0;color:var(--text);text-align:center;">Voici ton nouveau mot de passe</div>
+      <div class="ar-pass" id="mcp-pass" translate="no"></div>
+      <p class="feed-type" style="margin:0 0 12px;text-align:center;">Note-le : il te servira la prochaine fois. Tu peux le garder, ou choisir le tien.</p>
+      <button class="primary-btn" onclick="keepSuggestedPassword()">Garder ce mot de passe</button>
+      <button class="secondary-btn" style="margin-top:8px;" onclick="copySuggestedPassword()">📋 Copier le mot de passe</button>
+      <p class="feed-type" style="margin:16px 0 8px;text-align:center;">Ou choisis le tien :</p>
+    </div>
     <label class="field-label">Nouveau mot de passe (8 caract&egrave;res minimum)</label>
     <input class="field" id="mcp-new" type="password" autocomplete="new-password" />
     <label class="field-label">Confirmer le nouveau mot de passe</label>

@@ -718,11 +718,30 @@ let API_BASE_URL = (() => {
   // Sur le secours : on vérifie toutes les minutes si le principal est revenu.
   setInterval(() => { if (API_BASE_URL !== API_PRIMARY_URL && !document.hidden) alive(API_PRIMARY_URL).then((ok) => { if (ok) setBase(API_PRIMARY_URL); }); }, 60000);
 })();
-let ADMIN_ID = sessionStorage.getItem('eaji_admin_id');
-let ADMIN_TOKEN = sessionStorage.getItem('eaji_admin_token');
+// ==== Session de l'administrateur ====
+// Elle reste ouverte tant qu'on se sert de la page, même si on la ferme, la recharge ou change d'application, et se ferme après
+// 30 minutes sans rien toucher. Le jeton gardé sur l'appareil ne vit que 36 minutes : la page en demande un neuf pendant qu'on travaille.
+const ADMIN_IDLE_MS = 30 * 60 * 1000, ADMIN_RENEW_MS = 5 * 60 * 1000, ADMIN_KEY = 'eaji_admin_session';
+function adminRead() {
+  try {
+    const r = JSON.parse(localStorage.getItem(ADMIN_KEY) || 'null');
+    return r && r.token && r.id && Date.now() - r.used < ADMIN_IDLE_MS && r.used <= Date.now() + 60000 ? r : null;
+  } catch (e) { return null; }
+}
+function adminSave() {
+  if (!ADMIN_TOKEN) return;
+  try { localStorage.setItem(ADMIN_KEY, JSON.stringify({ id: ADMIN_ID, token: ADMIN_TOKEN, got: ADMIN_GOT, used: ADMIN_USED })); } catch (e) { /* navigation privée : la session reste en mémoire */ }
+}
+const ADMIN_START = adminRead();
+let ADMIN_ID = ADMIN_START ? ADMIN_START.id : sessionStorage.getItem('eaji_admin_id');
+let ADMIN_TOKEN = ADMIN_START ? ADMIN_START.token : sessionStorage.getItem('eaji_admin_token');
+let ADMIN_GOT = ADMIN_START ? ADMIN_START.got : 0;             // heure du jeton
+let ADMIN_USED = ADMIN_START ? ADMIN_START.used : Date.now();  // dernière fois que l'administrateur a touché la page
 let PENDING_LOGIN_ID = null;
 
 function normalizePhone(v){ return (v || '').replace(/[\s.-]/g, ''); }
+// Numéro pour WhatsApp : au Congo-Brazzaville, en Côte d'Ivoire et au Bénin, le 0 du début fait partie du numéro (+242 06…).
+const waDigits = (p) => String(p || '').replace(/\D/g, '').replace(/^242([456]\d{7})$/, '2420$1').replace(/^225([157]\d{8})$/, '2250$1').replace(/^229(1\d{8})$/, '2290$1').replace(/^229([2-9]\d{7})$/, '22901$1');
 
 function showBootstrap(){
   document.getElementById('login-screen').style.display = 'none';
@@ -807,7 +826,7 @@ async function checkOtp(){
     const res = await fetch(`${API_BASE_URL}/api/admin/auth/login/verify-2fa`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Eaji-Admin-Device': adminDeviceId() },
-      body: JSON.stringify({ adminId: PENDING_LOGIN_ID, code }),
+      body: JSON.stringify({ adminId: PENDING_LOGIN_ID, code, keep: true }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Code invalide.');
@@ -819,18 +838,14 @@ async function checkOtp(){
   }
 }
 
-// Entrée dans le tableau de bord. L'administrateur principal n'est jamais gardé connecté :
-// son jeton reste en mémoire seulement, donc chaque ouverture de la page redemande le mot de passe.
+// Entrée dans le tableau de bord : la session est gardée sur cet appareil (30 minutes sans rien toucher au plus).
 function enterDashboard(data) {
   ADMIN_ID = data.adminId;
   ADMIN_TOKEN = data.token;
-  if (data.role === 'admin_principal') {
-    sessionStorage.removeItem('eaji_admin_id');
-    sessionStorage.removeItem('eaji_admin_token');
-  } else {
-    sessionStorage.setItem('eaji_admin_id', ADMIN_ID);
-    sessionStorage.setItem('eaji_admin_token', ADMIN_TOKEN);
-  }
+  ADMIN_GOT = ADMIN_USED = Date.now();
+  sessionStorage.removeItem('eaji_admin_id');
+  sessionStorage.removeItem('eaji_admin_token');
+  adminSave();
   document.getElementById('login-error-2').style.display = 'none';
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app-shell').style.display = 'block';
@@ -854,7 +869,7 @@ async function loginWithFingerprint() {
     } });
     const res = await fetch(`${API_BASE_URL}/api/admin/auth/login/webauthn`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Eaji-Admin-Device': adminDeviceId() },
-      body: JSON.stringify({ adminId: PENDING_LOGIN_ID, credential: { id: cred.id, rawId: bufToB64u(cred.rawId), type: cred.type, response: {
+      body: JSON.stringify({ adminId: PENDING_LOGIN_ID, keep: true, credential: { id: cred.id, rawId: bufToB64u(cred.rawId), type: cred.type, response: {
         clientDataJSON: bufToB64u(cred.response.clientDataJSON), authenticatorData: bufToB64u(cred.response.authenticatorData),
         signature: bufToB64u(cred.response.signature), userHandle: cred.response.userHandle ? bufToB64u(cred.response.userHandle) : null } } }),
     });
@@ -875,25 +890,63 @@ function authHeaders(){
   };
 }
 
-// Session déjà ouverte (rechargement de page) : on saute directement dans le tableau de bord —
-// sauf pour l'administrateur principal, qui doit toujours se reconnecter (mot de passe + email ou empreinte).
+// Session encore ouverte (page fermée puis rouverte, rechargée…) : on revient directement dans le tableau de bord.
 if (ADMIN_TOKEN && ADMIN_ID) {
   window.addEventListener('DOMContentLoaded', async () => {
-    let role = null;
-    try { const r = await fetch(`${API_BASE_URL}/api/admin/me`, { headers: authHeaders() }); if (r.ok) role = (await r.json()).role; } catch (e) { /* hors ligne */ }
-    if (role === 'admin_principal' && !window.EAJI_ADMIN_TEST_RESUME) { logout(); return; }
+    let refused = false;
+    try { const r = await fetch(`${API_BASE_URL}/api/admin/me`, { headers: authHeaders() }); refused = r.status === 401; } catch (e) { /* hors ligne : la session reste ouverte */ }
+    if (refused) { logout('Ta session est terminée : reconnecte-toi.'); return; }
+    if (!ADMIN_TOKEN) return;
+    ADMIN_USED = Date.now(); adminSave(); adminRenew(); // la page vient d'être ouverte : c'est de l'activité
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-shell').style.display = 'block';
     loadAdminData();
     openTabFromUrl();
   });
 }
-// Administrateur principal parti plus de 5 minutes (autre application, téléphone en veille) : reconnexion obligatoire.
-let HIDDEN_AT = 0;
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { HIDDEN_AT = Date.now(); return; }
-  if (HIDDEN_AT && Date.now() - HIDDEN_AT > 5 * 60 * 1000 && ADMIN_ROLE === 'admin_principal' && ADMIN_TOKEN) logout();
-  HIDDEN_AT = 0;
+// Toucher, taper, faire défiler ou bouger la souris : l'administrateur est là. (Les mises à jour automatiques de la page ne comptent pas.)
+let ADMIN_SAVED = 0;
+function adminActive() {
+  if (!ADMIN_TOKEN || Date.now() - ADMIN_USED < 1000) return;
+  if (adminExpired()) return; // déjà plus de 30 minutes : la session se ferme, elle ne repart pas
+  ADMIN_USED = Date.now();
+  if (Date.now() - ADMIN_SAVED > 10000) { ADMIN_SAVED = Date.now(); adminSave(); }
+  if (Date.now() - ADMIN_GOT > ADMIN_RENEW_MS) adminRenew();
+}
+['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchmove'].forEach((ev) => document.addEventListener(ev, adminActive, { passive: true, capture: true }));
+// 30 minutes sans rien toucher (dans aucun onglet) : la session se ferme.
+function adminExpired() {
+  if (!ADMIN_TOKEN) return false;
+  let other = null; try { other = JSON.parse(localStorage.getItem(ADMIN_KEY) || 'null'); } catch (e) { /* stockage refusé */ }
+  if (other && other.id === ADMIN_ID && other.used > ADMIN_USED) ADMIN_USED = other.used; // travail dans un autre onglet
+  if (Date.now() - ADMIN_USED < ADMIN_IDLE_MS) return false;
+  logout('Session fermée après 30 minutes sans activité : reconnecte-toi.');
+  return true;
+}
+setInterval(() => { if (!adminExpired() && ADMIN_TOKEN && ADMIN_USED > ADMIN_GOT && Date.now() - ADMIN_GOT > ADMIN_RENEW_MS) adminRenew(); }, 15000);
+['visibilitychange', 'pageshow', 'focus'].forEach((ev) => window.addEventListener(ev, () => { if (!document.hidden) adminExpired(); }, true));
+// Jeton neuf pendant qu'on travaille. Réseau coupé ou serveur qui redémarre : on garde la session et on réessaie.
+let ADMIN_RENEWING = null, ADMIN_NO_RENEW = false;
+function adminRenew() {
+  if (ADMIN_RENEWING || ADMIN_NO_RENEW || !ADMIN_TOKEN) return ADMIN_RENEWING || Promise.resolve();
+  const token = ADMIN_TOKEN;
+  ADMIN_RENEWING = (async () => {
+    try {
+      const r = await fetch(`${API_BASE_URL}/api/admin/auth/renew`, { method: 'POST', headers: authHeaders() });
+      const d = await r.json().catch(() => ({}));
+      if (ADMIN_TOKEN !== token) return; // déconnecté, ou jeton changé par un autre onglet
+      if (r.ok && d.token) { ADMIN_TOKEN = d.token; ADMIN_GOT = Date.now(); adminSave(); }
+      else if (r.status === 401) logout(d.error || 'Ta session est terminée : reconnecte-toi.');
+      else if (r.status === 404) ADMIN_NO_RENEW = true; // serveur pas encore à jour : son jeton dure 12 heures
+    } catch (e) { /* hors ligne */ } finally { ADMIN_RENEWING = null; }
+  })();
+  return ADMIN_RENEWING;
+}
+// Plusieurs onglets : même session partout (jeton neuf, déconnexion).
+window.addEventListener('storage', (e) => {
+  if (e.key !== ADMIN_KEY || !ADMIN_TOKEN) return;
+  if (!e.newValue) return logout('Déconnecté dans un autre onglet.');
+  try { const r = JSON.parse(e.newValue); if (r.id === ADMIN_ID && r.got >= ADMIN_GOT) { ADMIN_TOKEN = r.token; ADMIN_GOT = r.got; ADMIN_USED = Math.max(ADMIN_USED, r.used); } } catch (x) { /* rien */ }
 });
 
 // ==== Application Eaji Admin : installation et alertes sur le téléphone ====
@@ -954,9 +1007,9 @@ async function changePassword(){
     return;
   }
   try {
-    const r = await adminApi('/api/admin/auth/change-password', { method: 'POST', body: { currentPassword: current, newPassword: next } });
+    const r = await adminApi('/api/admin/auth/change-password', { method: 'POST', body: { currentPassword: current, newPassword: next, keep: true } });
     // Les autres connexions sont coupées : celle-ci continue avec son nouveau jeton.
-    if (r && r.token) { ADMIN_TOKEN = r.token; if (sessionStorage.getItem('eaji_admin_token')) sessionStorage.setItem('eaji_admin_token', r.token); }
+    if (r && r.token) { ADMIN_TOKEN = r.token; ADMIN_GOT = Date.now(); adminSave(); }
   } catch (e) {
     errorEl.textContent = e.message;
     errorEl.style.display = 'block';
@@ -968,16 +1021,17 @@ async function changePassword(){
   document.getElementById('pwd-confirm').value = '';
 }
 
-function logout(){
+function logout(why){
   sessionStorage.removeItem('eaji_admin_id');
   sessionStorage.removeItem('eaji_admin_token');
   ADMIN_ID = null;
   ADMIN_TOKEN = null;
+  try { localStorage.removeItem(ADMIN_KEY); } catch (e) { /* stockage refusé */ }
   document.getElementById('app-shell').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('step-2fa').style.display = 'none';
   document.getElementById('step-credentials').style.display = 'block';
-  document.getElementById('login-step-label').textContent = "Réservé aux numéros de l'administrateur principal.";
+  document.getElementById('login-step-label').textContent = typeof why === 'string' ? why : "Réservé aux numéros de l'administrateur principal.";
   document.getElementById('admin-phone').value = '';
   document.getElementById('admin-password').value = '';
   document.getElementById('admin-otp').value = '';
@@ -1526,7 +1580,7 @@ async function loadThreats() {
       <td>${!e.resolved && e.level !== 'info' ? `<button class="btn approve" onclick="resolveThreat('${e.id}')">Traitée</button>` : ''}
         ${thBlockBtns({ ip: e.ip_address, relay: e.relay, ipBlocked: e.ip_blocked, device: e.device, deviceBlocked: e.device_blocked, model: e.phone_model })}</td></tr>`).join('');
     const tb = document.getElementById('th-blocks');
-    tb.innerHTML = tb.rows[0].outerHTML + d.blocklist.map((b) => `<tr><td>${b.ip_address ? thIp(b.ip_address) : `<b>📱 ${escapeHtml(b.phone_model || 'Téléphone')}</b>`}</td><td>${escapeHtml(b.reason)}${b.agent_scope === 'robots' ? '<div class="small">Robots seulement : l\'application Eaji d\'un vrai téléphone passe.</div>' : ''}</td><td>${fmtDate(b.blocked_at)}</td>
+    tb.innerHTML = tb.rows[0].outerHTML + d.blocklist.map((b) => `<tr><td>${b.ip_address ? thIp(b.ip_address) : `<b>📱 ${escapeHtml(b.phone_model || 'Téléphone')}</b>`}</td><td>${escapeHtml(b.reason)}${b.agent_scope === 'robots' ? '<div class="small">Robots seulement : l\'application Eaji d\'un vrai téléphone passe.</div>' : b.agent_scope === 'admin' ? '<div class="small">Administration seulement : les comptes Eaji de cette adresse continuent.</div>' : ''}</td><td>${fmtDate(b.blocked_at)}</td>
       <td><button class="btn approve" onclick="unblockIp('${escapeHtml(b.id)}')">Débloquer</button></td></tr>`).join('');
     msg.textContent = d.events.length ? '' : 'Rien de suspect pour le moment.';
     document.getElementById('th-me').innerHTML = d.myIp ? `Ton adresse en ce moment : ${thIp(d.myIp)}` : '';
@@ -2051,8 +2105,8 @@ function pwSend(btn, how) {
   const temp = (PW_INFO[row.dataset.creatorId] || {}).temp;
   if (!temp) return;
   const msg = pwMessage(row.dataset.creatorName, temp), phone = cell.dataset.phone, email = cell.dataset.email;
-  const url = how === 'whatsapp' ? `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`
-    : how === 'sms' ? `sms:${phone}?body=${encodeURIComponent(msg)}`
+  const url = how === 'whatsapp' ? `https://wa.me/${waDigits(phone)}?text=${encodeURIComponent(msg)}`
+    : how === 'sms' ? `sms:+${waDigits(phone)}?body=${encodeURIComponent(msg)}`
     : `mailto:${email}?subject=${encodeURIComponent('Eaji — ton mot de passe provisoire')}&body=${encodeURIComponent(msg)}`;
   window.open(url, '_blank', 'noopener');
 }
@@ -2132,7 +2186,7 @@ async function loadAdvertise(){
       + k('Actifs 30 jours (affich\u00e9)', kfmt(a.active30)) + k('Vues 30 jours (affich\u00e9)', kfmt(a.views30));
     const c = document.getElementById('adv-count');
     c.textContent = d.pending; c.style.display = d.pending ? 'inline-block' : 'none';
-    const wa = (contact) => { const digits = String(contact).replace(/\D/g, ''); return digits.length >= 8 && !/@/.test(contact) ? `https://wa.me/${digits.replace(/^0+/, '')}` : null; };
+    const wa = (contact) => { const digits = String(contact).replace(/\D/g, ''); return digits.length >= 8 && !/@/.test(contact) ? `https://wa.me/${waDigits(digits.replace(/^0+/, ''))}` : null; };
     const t = document.getElementById('adv-table');
     t.innerHTML = t.rows[0].outerHTML + (d.requests.map(r => {
       const w = wa(r.contact);
@@ -2484,8 +2538,17 @@ async function adminApi(path, { method = 'GET', body } = {}) {
     throw new Error('Impossible de joindre le serveur.');
   }
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && ADMIN_TOKEN) adminRefused();
   if (!res.ok) throw new Error(data.error || 'Action impossible.');
   return data;
+}
+// Jeton refusé : confirmé une deuxième fois avant de revenir à l'écran de connexion (jamais pour une coupure ou un redémarrage).
+let ADMIN_CHECKING = false;
+async function adminRefused() {
+  if (ADMIN_CHECKING) return; ADMIN_CHECKING = true;
+  await new Promise((r) => setTimeout(r, 1500));
+  try { const r = await fetch(`${API_BASE_URL}/api/admin/me`, { headers: authHeaders() }); if (r.status === 401 && ADMIN_TOKEN) logout('Ta session est terminée : reconnecte-toi.'); } catch (e) { /* hors ligne */ }
+  ADMIN_CHECKING = false;
 }
 
 function fmtDate(d){ try { return new Date(d).toLocaleDateString('fr-FR'); } catch { return ''; } }
