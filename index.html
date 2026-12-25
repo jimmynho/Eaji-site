@@ -1407,7 +1407,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2026.12.25`, `i18n/${I18N.lang}.js?v=2026.12.25`];
+  const tries = [`lang-${I18N.lang}.js?v=2026.12.25.2`, `i18n/${I18N.lang}.js?v=2026.12.25.2`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -2562,7 +2562,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.25';
+const APP_VERSION = '2026.12.25.2';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -5324,6 +5324,8 @@ async function requestLoginCode(identifier, password, isResend, { skipFirebase =
     if (password) LOGIN_PENDING = { identifier, password };
     loginCodeStep(data, identifier, isResend);
   } catch (e) {
+    // Plusieurs essais ratés : on ne fait pas attendre, on propose tout de suite un nouveau mot de passe.
+    if (e.status === 429 && !isResend) { errorEl.style.display = 'none'; showForgotForm(); npStatus(i18nT('Pour protéger ton compte, reçois un nouveau mot de passe par email ou par SMS : tu entres tout de suite.')); return; }
     errorEl.textContent = e.message || i18nT('Connexion impossible.');
     errorEl.style.display = 'block';
     if (isResend && e.code === 'ticket_expire') { backToLogin(); document.getElementById('login-error-1').textContent = e.message; document.getElementById('login-error-1').style.display = 'block'; }
@@ -6302,8 +6304,8 @@ const QA = [
     a: "Écris ton numéro avec l'indicatif du pays, par exemple +243 812 345 678, ou essaie avec l'email de ton compte. Si tu n'as jamais créé de compte, appuie sur « Créer mon compte »." },
   { q: '« Mot de passe incorrect »', k: ['mot de passe incorrect', 'incorrect', 'faux', 'wrong', 'invalide', 'majuscule', 'errone', 'mauvais'],
     a: "Vérifie les majuscules et la langue du clavier, et que le mot de passe a au moins 8 caractères. Si tu ne t'en souviens plus, utilise « Mot de passe oublié ? »." },
-  { q: '« Trop de tentatives »', k: ['trop', 'tentative', 'bloque', 'attempts', 'too many', 'attendre', '15 minutes'],
-    a: "Après plusieurs essais ratés, le compte est protégé pendant 15 minutes. Attends un peu, puis réessaie, ou utilise « Mot de passe oublié ? »." },
+  { q: 'Je n\'arrive pas à me connecter', k: ['trop', 'tentative', 'bloque', 'attempts', 'too many', 'attendre', '15 minutes'],
+    a: "Touche « Mot de passe oublié ? » : un nouveau mot de passe arrive par email ou par SMS et tu entres tout de suite. Pas besoin d'attendre." },
   { q: 'Mon compte est suspendu', k: ['suspendu', 'suspend', 'desactive', 'banni', 'ferme', 'closed', 'banned'],
     a: "Un compte suspendu ne peut pas se connecter. Écris à l'administrateur Eaji sur WhatsApp : +243 850 171 480." },
   { q: 'Comment créer un compte ?', k: ['creer', 'inscri', 'register', 'sign up', 'signup', 'nouveau compte', 'ouvrir un compte', 'create', 'crear', 'criar'],
