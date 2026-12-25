@@ -540,13 +540,22 @@ a.primary-btn.adv-wa{display:block;text-align:center;text-decoration:none;backgr
 .ed-overlay.studio .ed-side{top:calc(64px + env(safe-area-inset-top,0px));bottom:calc(30vh + 60px);z-index:4;}
 /* Découvrir : publications bord à bord, vidéos et photos sur toute la largeur (sans jaune ni cadre autour) */
 #s-decouvrir #feed-list .feed-card{margin:0 -20px;border-radius:0;border-left:0;border-right:0;border-top:0;border-bottom:6px solid #0b0b10;}
-/* La vidéo est montrée en entier, avec un peu de place autour : largeur de la carte si elle est horizontale ;
-   si elle est verticale, sa hauteur s'arrête avant la barre du haut et celle du bas (on voit aussi le nom et les boutons) */
-#s-decouvrir #feed-list .fv-wrap{--vh:calc(100vh - 240px);width:min(100%, calc(var(--vh) * var(--ar)));margin:8px auto;border-radius:14px;max-height:none;background:var(--diamond,#dbe9f7);}
-@supports (height:100dvh){#s-decouvrir #feed-list .fv-wrap{--vh:calc(100dvh - 240px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));}}
-#s-decouvrir #feed-list .fv-wrap video{object-fit:contain;}
+/* La vidéo prend toute la largeur (rien à gauche ni à droite) et se voit en entier entre l'heure du téléphone et la barre du bas,
+   avec un peu de place. Sur un petit écran où elle serait trop haute, elle reste entière : ses côtés sont remplis par son image floue. */
+#s-decouvrir #feed-list{--place:calc(100vh - 80px - 20px);--photo:56vh;}
+@supports (height:100dvh){#s-decouvrir #feed-list{--place:calc(100dvh - 68px - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--photo:56dvh;}}
+#s-decouvrir #feed-list .fv-wrap{width:calc(100% + 32px);max-width:none;margin:8px -16px;border-radius:0;max-height:var(--place);background:#0b0b10;}
+#s-decouvrir #feed-list .fv-wrap video{position:relative;object-fit:contain;}
+/* La photo aussi prend toute la largeur, mais un peu plus de la moitié de l'écran au plus : le nom, le texte, la photo et les boutons
+   se voient ensemble. La toucher la montre en entier. */
 #s-decouvrir #feed-list .ph-wrap{margin:8px -16px;border-radius:0;}
-#s-decouvrir #feed-list .ph-wrap img{border-radius:0;}
+#s-decouvrir #feed-list .ph-wrap img{border-radius:0;max-height:min(125vw,640px,var(--photo));object-fit:cover;object-position:50% 35%;}
+.flou::before{content:"";position:absolute;inset:-24px;background:var(--flou) center/cover;filter:blur(20px) brightness(.8);}
+/* Barre du haut : elle se range quand on descend dans Découvrir (pour voir la vidéo en entier) et revient dès qu'on remonte */
+body.on-decouvrir .app{position:relative;overflow:hidden;}
+body.on-decouvrir .call-mini[style*="none"] ~ .topbar{position:absolute;top:0;left:0;right:0;z-index:20;margin:0;transition:transform .28s ease;}
+body.on-decouvrir .call-mini[style*="none"] ~ .screens{padding-top:calc(var(--barre,92px) + 10px);}
+body.on-decouvrir.barre-rangee .call-mini[style*="none"] ~ .topbar{transform:translateY(calc(-100% - 6px));}
 #s-contenu.pub-focus > *:not(#pub-form){display:none!important;}
 .pub-more{display:none;margin:2px 0 8px;}
 #s-contenu.pub-focus .pub-more{display:inline-block;}
@@ -1396,7 +1405,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2026.12.24a`, `i18n/${I18N.lang}.js?v=2026.12.24a`];
+  const tries = [`lang-${I18N.lang}.js?v=2026.12.24b`, `i18n/${I18N.lang}.js?v=2026.12.24b`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -2505,7 +2514,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.24a';
+const APP_VERSION = '2026.12.24b';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -2601,6 +2610,7 @@ let API_BASE_URL = (() => {
   const backup = () => window.EAJI_API_BACKUP || API_BACKUP_URL;
   if (!backup() || !window.fetch) return; // pas de serveur de secours : rien ne change
   const rawFetch = window.fetch.bind(window);
+  window.eajiRawFetch = rawFetch; // sans passer par le secours (vérification de la connexion)
   const setBase = (b) => { if (API_BASE_URL !== b) { API_BASE_URL = b; try { sessionStorage.setItem('eaji_api', b); } catch (e) {} } };
   async function alive(base) {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
@@ -2632,7 +2642,7 @@ let API_BASE_URL = (() => {
   setInterval(() => { if (API_BASE_URL !== API_PRIMARY_URL && !document.hidden) alive(API_PRIMARY_URL).then((ok) => { if (ok) setBase(API_PRIMARY_URL); }); }, 60000);
 })();
 let CREATOR_ID = 'creator_demo'; // en prod : l'id du créateur connecté
-// La session est gardée sur l'appareil (30 jours) : plus besoin de se reconnecter à chaque visite.
+// La connexion est gardée sur l'appareil : on ne retape son mot de passe qu'après s'être déconnecté soi-même.
 function storeGet(k) { try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch (e) { return null; } }
 function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { try { sessionStorage.setItem(k, v); } catch (e2) {} } }
 function storeClear() { ['eaji_creator_token', 'eaji_creator_id'].forEach(k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} }); }
@@ -3544,7 +3554,36 @@ window.addEventListener('online', () => {
 });
 setInterval(() => { if (OUTBOX.some((x) => x.status !== 'echec') && navigator.onLine) flushOutbox(); }, 30000);
 
-async function apiCall(path, { method = 'GET', body, pin = false, _again = false } = {}) {
+// La connexion est gardée : un jeton neuf chaque jour d'utilisation, et jamais de déconnexion (mise à jour, coupure, serveur de secours)
+// sans la réponse claire du serveur principal. Réponses : 'bonne', 'finie' (vraiment terminée) ou 'incertain' (pas de réponse).
+let SESSION_CHECK = null;
+async function sessionRenew() {
+  const token = CREATOR_TOKEN;
+  if (!token) return 'finie';
+  try {
+    const res = await (window.eajiRawFetch || fetch)(`${API_PRIMARY_URL}/api/auth/renew`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'X-Eaji-Device': eajiDeviceId() } });
+    const d = await res.json().catch(() => ({}));
+    if (res.ok && d.token) {
+      if (CREATOR_TOKEN === token) { CREATOR_TOKEN = d.token; storeSet('eaji_creator_token', d.token); storeSet('eaji_renouv', String(Date.now())); }
+      return 'bonne';
+    }
+    return res.status === 401 || res.status === 404 ? 'finie' : 'incertain';
+  } catch (e) { return 'incertain'; }
+}
+function sessionCheck() {
+  if (!SESSION_CHECK) SESSION_CHECK = (async () => {
+    for (const wait of [0, 2500, 6000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      const st = await sessionRenew();
+      if (st !== 'incertain') return st;
+    }
+    return 'incertain';
+  })().finally(() => { SESSION_CHECK = null; });
+  return SESSION_CHECK;
+}
+function sessionDaily() { if (CREATOR_TOKEN && navigator.onLine && Date.now() - (Number(storeGet('eaji_renouv')) || 0) > 20 * 3600 * 1000) sessionRenew(); }
+
+async function apiCall(path, { method = 'GET', body, pin = false, _again = false, _checked = false } = {}) {
   // Fil, conversations, messages, profils : la dernière réponse est gardée sur le téléphone pour le mode hors connexion.
   const keep = method === 'GET' && OFFLINE_GET.test(path) && !(PIN_STATUS && PIN_STATUS.groupsLocked && LOCKABLE_GET.test(path));
   let res;
@@ -3565,11 +3604,19 @@ async function apiCall(path, { method = 'GET', body, pin = false, _again = false
   const data = await res.json().catch(() => ({}));
   // Ce téléphone a été déconnecté à distance par le propriétaire du compte (« Mes connexions »).
   if (res.status === 401 && data.code === 'appareil_deconnecte' && CREATOR_TOKEN) { remoteSignedOut(); throw new Error(data.error); }
-  // Connexion expirée (ou mot de passe changé ailleurs) : retour propre à l'écran de connexion, pas une appli vide.
-  if (res.status === 401 && CREATOR_TOKEN && data.error === 'Session invalide ou expirée.') { sessionExpired(); throw new Error(data.error); }
+  // Connexion refusée : le serveur principal confirme d'abord. Vraiment finie (mot de passe changé ailleurs…) : retour à l'écran de connexion.
+  if (res.status === 401 && CREATOR_TOKEN && data.error === 'Session invalide ou expirée.') {
+    const st = _checked ? 'incertain' : await sessionCheck();
+    if (st === 'bonne') return apiCall(path, { method, body, pin, _again, _checked: true });
+    if (st === 'finie') { sessionExpired(); throw new Error(data.error); }
+    if (keep) { const c = await offGet(offKey(path)); if (c) return c.data; } // en attendant : ce qui est enregistré
+    const wait = new Error(i18nT('Eaji se met à jour. Réessaie dans un instant.')); wait.status = 503; throw wait;
+  }
+  // Serveur en train de redémarrer (mise à jour) : on redemande une fois, sans rien montrer.
+  if (res.status === 503 && (data.code === 'demarrage' || data.code === 'occupe') && method === 'GET' && !_checked) { await new Promise((r) => setTimeout(r, 2500)); return apiCall(path, { method, body, pin, _again, _checked: true }); }
   // Portefeuille ou groupes protégés : code secret demandé (pour une action, ou quand l'écran le demande), puis on refait la demande.
   if (res.status === 423 && data.code === 'pin_requis') {
-    if (!_again && (method !== 'GET' || pin) && await askPin(data.what === 'groupes' ? 'groupes' : 'portefeuille')) return apiCall(path, { method, body, pin, _again: true });
+    if (!_again && (method !== 'GET' || pin) && await askPin(data.what === 'groupes' ? 'groupes' : 'portefeuille')) return apiCall(path, { method, body, pin, _again: true, _checked });
     const err = new Error(data.error || 'Code secret demandé.'); err.status = 423; err.pin = data.what || 'portefeuille'; throw err;
   }
   if (!res.ok) { const err = new Error(res.status === 401 ? 'Connecte-toi pour faire cette action.' : (data.error || 'Action impossible.')); err.status = res.status; err.code = data.code; throw err; }
@@ -3635,7 +3682,8 @@ function renderMedia(item) {
   {
     // Format d'origine connu : le cadre a tout de suite la bonne forme. Sinon, il la prend dès que la vidéo est lue.
     const w = Number(item.media_width), h = Number(item.media_height), known = w > 0 && h > 0;
-    return `<div class="fv-wrap" onclick="openReel(this.querySelector('video'))" role="button" aria-label="Plein écran"${known ? ` style="--ar:${(w / h).toFixed(4)}"` : ''}>
+    const css = `${known ? `--ar:${(w / h).toFixed(4)};` : ''}${item.thumbUrl ? `--flou:url('${escapeHtml(item.thumbUrl)}');` : ''}`;
+    return `<div class="fv-wrap${item.thumbUrl ? ' flou' : ''}" onclick="openReel(this.querySelector('video'))" role="button" aria-label="Plein écran"${css ? ` style="${css}"` : ''}>
         <video playsinline muted controlsList="nodownload" oncontextmenu="return false" data-dl="${free ? 1 : 0}" preload="${known ? 'none' : 'metadata'}"${item.thumbUrl ? ` data-poster="${escapeHtml(item.thumbUrl)}"` : ''} src="${url}" data-dims="${known ? 1 : 0}" onloadedmetadata="fvRatio(this, '${id}')" onplay="countView('${id}', this)" onended="onFeedVideoEnded(this)"></video>
         <button class="fv-snd" onclick="fvSound(event)" aria-label="Activer le son">${FEED_SOUND ? '🔊' : '🔇'}</button>
       </div>`;
@@ -3725,9 +3773,11 @@ async function fileFingerprint(file) {
 }
 
 // Envoi du fichier avec suivi de l'avancement (onProgress reçoit 0 → 1).
+let SENDING = 0; // fichiers en cours d'envoi
 function xhrPut(url, headers, body, onProgress) {
   return new Promise((resolve, reject) => {
     const x = new XMLHttpRequest();
+    SENDING++; x.onloadend = () => { SENDING--; };
     x.open('PUT', url);
     Object.entries(headers || {}).forEach(([k, v]) => x.setRequestHeader(k, v));
     if (onProgress && x.upload) x.upload.onprogress = (e) => { if (e.lengthComputable && e.total) onProgress(e.loaded / e.total); };
@@ -4126,10 +4176,67 @@ function renderFeed(items) {
     list.innerHTML = '<p class="feed-empty">Aucune publication pour le moment. Publie le premier contenu depuis l\'onglet Contenu&nbsp;!</p>';
     return;
   }
-  // Plus de publicité entre les publications : elle apparaît à la fin des vidéos (comptes ordinaires),
-  // et les membres premium n'en voient qu'une, discrète, tout en bas du fil.
-  list.innerHTML = items.map(feedCardHtml).join('') + (VIEWER_PREMIUM && FEED_ADS[0] ? renderAdCard(FEED_ADS[0]) : '');
+  // Publicité : à la fin des vidéos, et après les publications récentes (comptes ordinaires) ;
+  // les membres premium n'en voient qu'une, discrète, tout en bas du fil.
+  list.innerHTML = orderFeed(items) + (VIEWER_PREMIUM && FEED_ADS[0] ? renderAdCard(FEED_ADS[0]) : '');
   if (VIEWER_PREMIUM && FEED_ADS[0]) fetch(`${API_BASE_URL}/api/business-ads/${FEED_ADS[0].id}/view`, { method: 'POST' }).catch(() => {});
+  uneObserve();
+}
+
+// Ordre du fil : 1) les publications récentes (moins de 2 jours, les plus nouvelles d'abord) ;
+// 2) les vidéos des comptes Premium qui ont le plus de j'aime, et les publications sponsorisées ; 3) les publications plus anciennes.
+// Une vidéo populaire ou une publication sponsorisée déjà vue disparaît, et revient après 2 jours.
+const UNE_MS = 2 * 24 * 3600 * 1000, UNE_KEY = 'eaji_une';
+let FEED_POPULAR = [], UNE_IO = null, UNE_ADS = new Map(); // UNE_ADS : publicités affichées (id → publicité)
+function uneSeen() {
+  try {
+    const o = JSON.parse(localStorage.getItem(UNE_KEY) || '{}') || {}, now = Date.now();
+    for (const k of Object.keys(o)) if (!(now - o[k] < UNE_MS)) delete o[k];
+    return o;
+  } catch (e) { return {}; }
+}
+function uneMark(key) {
+  const o = uneSeen(); if (o[key]) return false;
+  o[key] = Date.now(); try { localStorage.setItem(UNE_KEY, JSON.stringify(o)); } catch (e) { /* stockage plein */ }
+  return true;
+}
+function orderFeed(items) {
+  const seen = uneSeen(), now = Date.now(), sc = document.querySelector('.screens');
+  // La personne est au milieu du fil : rien de ce qui est à l'écran ne disparaît sous ses yeux (ce sera à la prochaine ouverture).
+  const here = new Set(sc && sc.scrollTop > 400 ? [...document.querySelectorAll('#feed-list [data-une]')].map((el) => el.dataset.une) : []);
+  const gone = (key) => seen[key] && !here.has(key);
+  const fresh = items.filter((it) => now - new Date(it.repost ? it.repost.at : it.created_at).getTime() < UNE_MS).length;
+  const n = Math.min(items.length, Math.max(3, Math.min(fresh, 12))); // 3 publications au moins avant les autres, 12 au plus
+  const recent = items.slice(0, n), older = items.slice(n), top = new Set(recent.map((it) => it.id));
+  const pop = FEED_POPULAR.filter((it) => !top.has(it.id) && !gone('v:' + it.id)).slice(0, 3);
+  const kept = [...here].map((key) => UNE_ADS.get(key)).filter(Boolean); // déjà à l'écran : même place
+  const ads = VIEWER_PREMIUM ? [] : [...kept, ...FEED_ADS.filter((a) => !here.has('p:' + a.id) && !gone('p:' + a.id))].slice(0, 3);
+  UNE_ADS = new Map(ads.map((a) => ['p:' + a.id, a]));
+  const away = new Set([...pop, ...FEED_POPULAR.filter((it) => gone('v:' + it.id))].map((it) => it.id));
+  const une = [];
+  for (let i = 0; i < Math.max(pop.length, ads.length); i++) {
+    if (pop[i]) une.push(feedCardHtml({ ...pop[i], une: 'v:' + pop[i].id }));
+    if (ads[i]) une.push(renderAdCard(ads[i], 'p:' + ads[i].id));
+  }
+  return recent.map(feedCardHtml).join('') + une.join('') + older.filter((it) => it.repost || !away.has(it.id)).map(feedCardHtml).join('');
+}
+// « Vue » : restée 2 secondes à l'écran.
+function uneObserve() {
+  if (!('IntersectionObserver' in window)) return;
+  if (!UNE_IO) UNE_IO = new IntersectionObserver((entries) => entries.forEach((x) => {
+    const el = x.target; clearTimeout(el.uneT);
+    if (x.isIntersecting && x.intersectionRatio >= 0.35) el.uneT = setTimeout(() => {
+      if (!el.isConnected || document.hidden) return;
+      UNE_IO.unobserve(el);
+      if (uneMark(el.dataset.une) && el.dataset.une.startsWith('p:')) fetch(`${API_BASE_URL}/api/business-ads/${el.dataset.une.slice(2)}/view`, { method: 'POST' }).catch(() => {});
+    }, 2000);
+  }), { threshold: [0, 0.35, 0.6] });
+  document.querySelectorAll('#feed-list [data-une]').forEach((el) => UNE_IO.observe(el));
+}
+// Vidéos populaires reçues du serveur, dans l'ordre (les plus aimées d'abord).
+function popularOf(data) {
+  const all = new Map([...(data.items || []).filter((it) => !it.repost), ...(data.popularItems || [])].map((it) => [it.id, it]));
+  return (data.popular || []).map((id) => all.get(id)).filter(Boolean);
 }
 
 // Texte long (publication ou message) : les 200 premiers mots, puis « … » ; toucher le texte ou « Voir plus » affiche tout.
@@ -4218,7 +4325,8 @@ function feedCardHtml(item) {
     if (item.liked) likedSet.add(item.id);
     const rp = item.repost;
     return `
-    <div class="feed-card" data-id="${id}"${rp ? ` data-repost="${escapeHtml(rp.id)}"` : ''}>
+    <div class="feed-card" data-id="${id}"${rp ? ` data-repost="${escapeHtml(rp.id)}"` : ''}${item.une ? ` data-une="${escapeHtml(item.une)}"` : ''}>
+      ${item.une ? `<div class="feed-type"><span class="ad-tag">🔥 ${escapeHtml(i18nT('Populaire'))}</span></div>` : ''}
       ${rp ? `<div class="repost-line" onclick="openCreatorProfile('${escapeHtml(rp.byId)}')">🔁 <b translate="no">${escapeHtml(rp.byId === CREATOR_ID ? i18nT('Toi') : rp.byName)}</b> ${escapeHtml(i18nT('a republié'))}${rp.text ? ` : <span translate="no">${escapeHtml(rp.text)}</span>` : ''}${rp.views !== undefined ? ` · ${escapeHtml(i18nF('{0} vues (pour Eaji)', kfmt(rp.views)))}` : ''}</div>` : ''}
       <div class="feed-head">
         <div class="feed-avatar" onclick="openCreatorProfile('${cid}')" ${item.creator_photo ? `style="background-image:url('${escapeHtml(item.creator_photo)}');color:transparent;"` : ''}>${escapeHtml((item.creator_name || '?')[0])}</div>
@@ -4423,7 +4531,7 @@ async function showSavedFeed() {
     if (!c || !c.data || !(c.data.items || []).length) return false;
     if (document.querySelector('#feed-list .feed-card')) return true;
     (c.data.following || []).forEach(id => followingSet.add(id));
-    FEED_ADS = c.data.ads || [];
+    FEED_ADS = c.data.ads || []; FEED_POPULAR = popularOf(c.data); VIEWER_PREMIUM = Boolean(c.data.viewerPremium);
     renderFeed(c.data.items);
     return true;
   } catch (e) { return false; }
@@ -4437,7 +4545,7 @@ async function loadFeed() {
     const data = await apiCall(FEED_SCOPE === 'pays' ? `/api/feed?country=${MY_COUNTRY}`
       : FEED_SCOPE === 'choix' && FEED_CHOICE.size ? `/api/feed?country=${[...FEED_CHOICE].join(',')}` : '/api/feed');
     (data.following || []).forEach(id => followingSet.add(id));
-    FEED_ADS = data.ads || [];
+    FEED_ADS = data.ads || []; FEED_POPULAR = popularOf(data);
     VIEWER_PREMIUM = Boolean(data.viewerPremium);
     if (!(data.items || []).length && FEED_SCOPE === 'pays') {
       list.innerHTML = '<p class="feed-empty">Aucune publication dans ton pays pour le moment. Sois le premier à publier, ou regarde <a href="#" onclick="setFeedScope(\'tout\');return false;" style="color:var(--teal);">partout</a>.</p>';
@@ -7929,14 +8037,14 @@ async function loadMyAds() {
   } catch (e) { /* hors ligne */ }
 }
 
-function renderAdCard(ad) {
+function renderAdCard(ad, une) {
   const media = ad.mediaUrl
     ? (ad.media_type === 'video'
       ? `<video controls muted playsinline preload="none" style="width:100%;border-radius:12px;margin:8px 0;" src="${escapeHtml(ad.mediaUrl)}"></video>`
       : `<img loading="lazy" style="width:100%;border-radius:12px;margin:8px 0;" src="${escapeHtml(ad.mediaUrl)}" alt="">`)
     : '';
   return `
-    <div class="feed-card ad-card">
+    <div class="feed-card ad-card"${une ? ` data-une="${escapeHtml(une)}"` : ''}>
       <div class="feed-type"><span class="ad-tag">Sponsoris&eacute;</span> ${escapeHtml(ad.company)}</div>
       ${media}
       ${ad.message ? `<p class="feed-title" translate="no" style="margin-top:4px;">${escapeHtml(ad.message)}</p>` : ''}
@@ -12344,6 +12452,86 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+// ==== Mise à jour sans que personne ne s'en rende compte ====
+// Une nouvelle version d'Eaji est en ligne : elle se télécharge toute seule, et la page la prend quand Eaji est en arrière-plan
+// et que rien n'est en cours (appel, live, envoi, texte commencé, fenêtre ouverte…). On revient sur le même onglet, toujours connecté.
+// Jamais sous les yeux de la personne ; si le moment ne vient pas, c'est à la prochaine ouverture d'Eaji.
+let UPDATE_READY = false, UPDATE_ASKED = Date.now(), UPDATE_T = null, UPDATE_ON = false;
+const TYPED = new Set(); // cases où la personne a écrit quelque chose
+document.addEventListener('input', (e) => { const t = e.target; if (e.isTrusted && t && typeof t.value === 'string' && !/^(checkbox|radio|range|file)$/.test(t.type || '') && t.id !== 'search-input') TYPED.add(t); }, true);
+function eajiQuiet() {
+  try {
+    if (!CREATOR_TOKEN || SENDING || OUTBOX_BUSY || callBusy() || incomingCall || LIVE || TAG_VIEW || mpPlaying() || document.body.classList.contains('search-open')) return false;
+    if (['call-overlay', 'gcall', 'call-mini', 'call2', 'cam-overlay', 'ed-overlay', 'cl-overlay', 'reel', 'reel-cm', 'st-view', 'msg-menu', 'picker', 'ginfo', 'sup-overlay', 'shared-view', 'st-new',
+      'share-sheet', 'se-sheet', 'notif-panel', 'app-menu', 'dm-thread-view', 'login-screen', 'onboarding-screen', 'mp', 'mp-mini', 'dv', 'pv', 'cpick', 'live-type-sheet', 'pub-form'].some(backById)) return false;
+    if ([...document.querySelectorAll('[onclick*="event.target === this"], .pub-wait, .dl-choice')].some(backVisible)) return false;
+    const a = document.querySelector('.screen.active'), up = document.getElementById('up-btn'), file = document.getElementById('up-file');
+    if (!a || a.id === 's-creator' || a.classList.contains('pub-focus') || (up && up.disabled) || (file && file.files.length)) return false;
+    if ([...TYPED].some((el) => el.isConnected && el.value.trim())) return false;
+    return ![...document.querySelectorAll('audio, video')].some((m) => !m.paused && !m.muted);
+  } catch (e) { return false; }
+}
+// Au milieu du fil, on garde la place de la personne : la nouvelle version attend 10 minutes d'absence au lieu de 8 secondes.
+function updateSoon() {
+  const sc = document.querySelector('.screens'), page = document.scrollingElement, from = Date.now();
+  const middle = Math.max(sc ? sc.scrollTop : 0, page ? page.scrollTop : 0) >= 400, wait = middle ? 10 * 60000 : 8000;
+  clearTimeout(UPDATE_T);
+  // Minuteur très en retard = téléphone qui dormait et que la personne vient de rouvrir (parfois par une notification) : on ne touche à rien.
+  UPDATE_T = setTimeout(() => { if (document.hidden && Date.now() - from < wait + (middle ? 70000 : 3000)) takeUpdate(); }, wait);
+}
+function takeUpdate() {
+  if (!UPDATE_READY || UPDATE_ON || !navigator.onLine || !eajiQuiet()) return;
+  UPDATE_ON = true;
+  // La nouvelle page est déjà gardée sur le téléphone ? Sinon on attend : jamais d'écran vide si le réseau coupe à ce moment-là.
+  caches.match('./index.html').then((page) => {
+    if (!page || !UPDATE_ON || !document.hidden || !eajiQuiet()) { UPDATE_ON = false; return; }
+    try { sessionStorage.setItem('eaji_retour', JSON.stringify({ t: document.querySelector('.screen.active').id, at: Date.now() })); } catch (e) { /* on revient sur Découvrir */ }
+    location.replace(location.pathname);
+  }).catch(() => { UPDATE_ON = false; });
+}
+function askUpdate() {
+  if (!('serviceWorker' in navigator) || !navigator.onLine || Date.now() - UPDATE_ASKED < 20 * 60000) return;
+  UPDATE_ASKED = Date.now();
+  navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
+}
+if ('serviceWorker' in navigator) {
+  let had = Boolean(navigator.serviceWorker.controller); // la toute première installation n'est pas une mise à jour
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { UPDATE_READY = true; if (document.hidden) updateSoon(); } had = true; });
+}
+document.addEventListener('visibilitychange', () => {
+  clearTimeout(UPDATE_T);
+  if (document.hidden) return updateSoon();
+  // Revenue avant la fin (réseau lent) : elle garde la page qu'elle a, la nouvelle version attendra la prochaine fois.
+  if (UPDATE_ON) { UPDATE_ON = false; window.stop(); try { sessionStorage.removeItem('eaji_retour'); } catch (e) {} }
+  askUpdate(); sessionDaily();
+});
+setInterval(() => { if (!document.hidden) askUpdate(); }, 5 * 60000);
+// Après une mise à jour : le même onglet qu'avant.
+function backToSameTab() {
+  try {
+    const r = JSON.parse(sessionStorage.getItem('eaji_retour') || 'null'); sessionStorage.removeItem('eaji_retour');
+    const tab = r && r.t !== 's-decouvrir' && Date.now() - r.at < 12 * 3600 * 1000 && document.querySelector(`.tab[data-target="${r.t}"]`);
+    if (tab) tab.click();
+  } catch (e) { /* Découvrir */ }
+}
+
+
+// Découvrir : la barre du haut se range quand on descend, et revient dès qu'on remonte un peu (ou tout en haut).
+(function barreDuHaut() {
+  const sc = document.querySelector('.screens'), bar = document.querySelector('.app > .topbar'), b = document.body.classList;
+  if (!sc || !bar) return;
+  const size = () => { if (bar.offsetHeight) document.documentElement.style.setProperty('--barre', bar.offsetHeight + 'px'); };
+  size(); if (window.ResizeObserver) new ResizeObserver(size).observe(bar);
+  let last = 0, moved = 0;
+  sc.addEventListener('scroll', () => {
+    const y = sc.scrollTop, d = y - last; last = y;
+    if (!b.contains('on-decouvrir')) return;
+    moved = (d > 0) === (moved > 0) ? moved + d : d;
+    if (y < 60 || moved < -30 || b.contains('search-open')) b.remove('barre-rangee');
+    else if (moved > 30) b.add('barre-rangee');
+  }, { passive: true });
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { b.remove('barre-rangee'); last = 0; moved = 0; }));
+})();
 
 // ==== Menu ⋮ (actions importantes, visibles aussi dans l'application installée) ====
 function toggleAppMenu() {
@@ -16021,6 +16209,7 @@ window.addEventListener('load', async () => {
     startIncomingCallWatch();
     loadMoney(); loadMyAds();
     startNotifications();
+    backToSameTab(); sessionDaily();
     openPendingLink(); // ouvert en touchant une notification du téléphone
     pubResumeAfterKill(); // publication interrompue par le téléphone
     openSharedIntoEaji(); // fichier ou lien partagé vers Eaji depuis une autre application
