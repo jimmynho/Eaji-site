@@ -206,6 +206,7 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
     <div class="tab" data-target="v-creators">Cr&eacute;ateurs</div>
     <div class="tab" data-target="v-moderation">Mod&eacute;ration</div>
     <div class="tab" data-target="v-identities">Identit&eacute;s</div>
+    <div class="tab" data-target="v-zando">🌐 Zando</div>
     <div class="tab" data-target="v-broadcast">Annonces</div>
     <div class="tab" data-target="v-support">Support<span class="pill-count" id="sup-count" style="display:none;"></span></div>
     <div class="tab" data-target="v-rates">Tarifs</div>
@@ -407,6 +408,17 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
     </div>
     <p class="login-hint" id="id-msg" style="margin:0 0 12px;text-align:left;"></p>
     <div id="id-list"></div>
+  </section>
+
+  <!-- ZANDO : vendeurs, livreurs, problèmes -->
+  <section class="view" id="v-zando">
+    <div class="section-title">🌐 Zando : vendeurs et livreurs</div>
+    <p class="login-hint" style="margin:0 0 12px;text-align:left;">V&eacute;rifie que le visage correspond &agrave; la pi&egrave;ce, que le nom et le num&eacute;ro sont lisibles, et que les 2 adresses vont avec la pi&egrave;ce (ou celle du responsable). Appelle le num&eacute;ro avant de valider. Une personne valid&eacute;e peut vendre ou livrer tout de suite.</p>
+    <div class="filter-row" id="zd-filter">
+      <div class="ftab active" data-status="en_attente">En attente</div><div class="ftab" data-status="verifie">Valid&eacute;s</div><div class="ftab" data-status="rejete">Refus&eacute;s</div><div class="ftab" data-status="suspendu">Suspendus</div><div class="ftab" data-status="problemes">⚠️ Probl&egrave;mes</div>
+    </div>
+    <p class="login-hint" id="zd-msg" style="margin:0 0 12px;text-align:left;"></p>
+    <div id="zd-list"></div>
   </section>
 
   <!-- RÉMUNÉRATION MENSUELLE (administrateur principal uniquement) -->
@@ -660,6 +672,13 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
       <button class="login-btn" id="bk-btn" onclick="downloadBackup()">⬇️ T&eacute;l&eacute;charger une copie compl&egrave;te de la base</button>
       <p class="login-hint" id="bk-msg" style="margin:8px 0 0;text-align:left;"></p>
     </div>
+    <div class="section-title" style="margin-top:26px;">🌙 Sauvegarde automatique de chaque nuit</div>
+    <p class="login-hint" style="margin:0 0 10px;text-align:left;">Faite toute seule vers 2 h (Kinshasa), chiffr&eacute;e et rang&eacute;e dans ton stockage. Les 14 derniers jours sont gard&eacute;s. Pour en t&eacute;l&eacute;charger une, &eacute;cris ton mot de passe administrateur.</p>
+    <input class="field" id="ab-pw" type="password" autocomplete="current-password" placeholder="Mot de passe administrateur" style="max-width:320px;">
+    <div id="ab-list" style="margin:10px 0;"></div>
+    <button class="btn approve" onclick="runAutoBackup(this)">Faire une sauvegarde maintenant</button>
+    <p class="login-hint" id="ab-msg" style="margin:8px 0 0;text-align:left;"></p>
+
     <div class="section-title" style="margin-top:26px;">Remettre une sauvegarde</div>
     <div style="max-width:600px;">
       <p class="login-hint" style="margin:0 0 10px;text-align:left;">Sert uniquement en cas de d&eacute;m&eacute;nagement vers une <b>base neuve</b> (nouvel h&eacute;bergeur) : la copie y est recharg&eacute;e telle quelle.
@@ -2522,6 +2541,54 @@ async function rejectIdentity(btn) {
   loadIdentities();
 }
 
+// ==== 🌐 Zando ====
+let ZD_FILTER = 'en_attente';
+document.querySelectorAll('#zd-filter .ftab').forEach((t) => t.addEventListener('click', () => { document.querySelectorAll('#zd-filter .ftab').forEach((x) => x.classList.toggle('active', x === t)); ZD_FILTER = t.dataset.status; loadZando(); }));
+async function loadZando() {
+  const msg = document.getElementById('zd-msg'), box = document.getElementById('zd-list'), e = (v) => escapeHtml(String(v == null ? '' : v)); msg.textContent = 'Chargement…';
+  const img = (u, l) => u ? `<a href="${e(u)}" target="_blank" rel="noopener" style="text-align:center;font-size:11px;color:var(--muted);"><img src="${e(u)}" alt="${l}" style="width:150px;height:110px;object-fit:cover;border-radius:10px;display:block;">${l}</a>` : '';
+  const card = 'border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;';
+  try {
+    if (ZD_FILTER === 'problemes') {
+      const d = await adminApi('/api/admin/zando/problems');
+      box.innerHTML = d.orders.map((o) => `<div style="${card}"><b>${e(o.number)}</b> ${e(o.item || 'Livraison')} <span class="small">(${e(o.status)})</span><div style="margin:6px 0;">⚠️ ${e(o.dispute)}</div><div class="small">Acheteur : ${e(o.buyer)} · Vendeur : ${e(o.seller || '—')} · Livreur : ${e(o.courier || '—')}${o.held ? ` · <b>${e(o.held)} $ gardés par Eaji</b>` : ''}</div>
+        <div style="margin-top:10px;">${o.status === 'litige' ? `<button class="btn approve" onclick="zdClose('${e(o.id)}', true)">${o.held ? 'Payer le vendeur / livreur' : 'Terminer : tout est bon'}</button> <button class="btn remove" onclick="zdClose('${e(o.id)}', false)">${o.held ? "Rembourser l'acheteur" : 'Annuler la commande'}</button>` : `<button class="btn approve" onclick="zdClose('${e(o.id)}', true)">Marquer comme traité</button>`}</div></div>`).join('')
+        + d.items.map((i) => `<div style="${card}"><div style="display:flex;gap:10px;">${img(i.photoUrl, 'Article')}<div><b>${e(i.title)}</b> · ${e(i.price)} ${e(i.currency)}<div class="small">Vendeur : ${e(i.seller)}</div><div>🚩 ${i.reasons.map(e).join(' · ')}</div></div></div><div style="margin-top:10px;"><button class="btn remove" onclick="zdPost('/api/admin/zando/items/${e(i.id)}/remove')">Retirer l'article</button> <button class="btn approve" onclick="zdPost('/api/admin/zando/items/${e(i.id)}/keep')">Garder</button></div></div>`).join('');
+      msg.textContent = d.orders.length + d.items.length ? '' : 'Aucun problème.'; return;
+    }
+    const { partners } = await adminApi('/api/admin/zando/partners?status=' + ZD_FILTER);
+    box.innerHTML = partners.map((p) => `<div style="${card}"><div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">${img(p.selfieUrl, 'Visage')}${img(p.idFrontUrl, 'Pièce — recto')}${img(p.idBackUrl, 'Pièce — verso')}${img(p.guardianIdUrl, 'Pièce du responsable')}</div>
+      <div><b>${e(p.full_name)}</b> · ${[p.is_seller && '🛍️ Vendeur', p.is_courier && '🛵 Livreur (' + e(p.vehicle) + ')'].filter(Boolean).join(' · ')}${p.business_name ? ' · ' + e(p.business_name) : ''}</div><div class="small">Compte : ${e(p.account_name)} · ${e(p.email)} · ${e(p.account_phone)} — Téléphone donné : <b>${e(p.phone)}</b></div>
+      <div class="small">${e(p.idTypeLabel)} n° <b>${e(p.id_number)}</b> · né(e) le ${fmtDate(p.birth_date)}</div><div class="small">Adresse 1 : ${e(p.address1)}<br>Adresse 2 : ${e(p.address2)}<br>${e([p.area, p.city, p.country_code].filter(Boolean).join(', '))} · adresses ${p.address_owner === 'responsable' ? `du responsable : <b>${e(p.guardian_name)}</b>, ${e(p.guardian_phone)}` : 'à son nom'}</div>${p.admin_note ? `<div class="small">Note : ${e(p.admin_note)}</div>` : ''}
+      <div style="margin-top:10px;">${{ en_attente: `<button class="btn approve" onclick="zdDecide('${e(p.creator_id)}', 'approve')">Valider</button> <button class="btn remove" onclick="zdDecide('${e(p.creator_id)}', 'reject')">Refuser</button>`, verifie: `<button class="btn remove" onclick="zdDecide('${e(p.creator_id)}', 'suspend')">Suspendre</button>`, suspendu: `<button class="btn approve" onclick="zdDecide('${e(p.creator_id)}', 'restore')">Rétablir</button>`, rejete: '' }[p.status]}</div></div>`).join('');
+    msg.textContent = partners.length ? `${partners.length} dossier(s).` : 'Aucun dossier dans cette liste.';
+  } catch (x) { msg.textContent = x.message; }
+}
+async function zdPost(path, body) { try { await adminApi(path, { method: 'POST', body: body || {} }); } catch (x) { document.getElementById('zd-msg').textContent = x.message; return; } loadZando(); }
+function zdDecide(id, d) {
+  let note = '';
+  if (d === 'approve' && !window.confirm('Le visage, la pièce et les 2 adresses sont corrects, et tu as appelé le numéro ?')) return;
+  if (d === 'reject' || d === 'suspend') { note = window.prompt("Raison (visible par l'utilisateur) :", d === 'reject' ? 'Photo floue ou adresse non conforme.' : ''); if (note === null) return; }
+  zdPost(`/api/admin/zando/partners/${id}/${d}`, { note });
+}
+function zdClose(id, pay) { const note = window.prompt("Message pour les personnes de la commande :", pay ? "Problème traité par l'équipe Eaji." : "Commande annulée par l'équipe Eaji."); if (note !== null) zdPost(`/api/admin/zando/orders/${id}/close`, { pay, note }); }
+
+// ==== Sauvegardes automatiques ====
+async function loadAutoBackups() {
+  const box = document.getElementById('ab-list');
+  try { const d = await adminApi('/api/admin/backup/auto');
+    box.innerHTML = !d.active ? '<p class="small">Le stockage de fichiers n\'est pas activé sur le serveur.</p>' : d.list.map((x) => `<div style="display:flex;gap:10px;align-items:center;margin:6px 0;"><span>${fmtDate(x.at)} · ${Math.max(1, Math.round(x.size / 1024))} Ko</span><button class="btn approve" onclick="getAutoBackup('${escapeHtml(x.day)}')">Télécharger</button></div>`).join('') || '<p class="small">La première sauvegarde sera faite cette nuit.</p>';
+  } catch (x) { box.textContent = x.message; }
+}
+async function runAutoBackup(b) { const m = document.getElementById('ab-msg'); b.disabled = true; m.textContent = 'Sauvegarde en cours…'; try { await adminApi('/api/admin/backup/auto/run', { method: 'POST', body: {} }); m.textContent = '✅ Sauvegarde faite.'; loadAutoBackups(); } catch (x) { m.textContent = x.message; } b.disabled = false; }
+async function getAutoBackup(day) {
+  const m = document.getElementById('ab-msg'), pw = document.getElementById('ab-pw'); if (!pw.value) { m.textContent = 'Écris ton mot de passe administrateur.'; return pw.focus(); }
+  m.textContent = 'Préparation du fichier…';
+  try { const r = await fetch(`${API_BASE_URL}/api/admin/backup/auto/${day}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ password: pw.value }) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Téléchargement impossible.');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `eaji-sauvegarde-${day}.jsonl.gz`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); m.textContent = '✅ Fichier téléchargé.'; pw.value = '';
+  } catch (x) { m.textContent = x.message; }
+}
+
 // Le compteur de paiements à vérifier se met à jour tout seul toutes les 30 secondes.
 setInterval(() => {
   if (ADMIN_ROLE !== 'admin_principal' || document.getElementById('app-shell').style.display === 'none') return;
@@ -2559,7 +2626,7 @@ const TAB_TASKS = {
   'v-creators': ['gerer_comptes_utilisateurs'], 'v-moderation': ['moderer_contenu'], 'v-watch': ['moderer_contenu'],
   'v-identities': ['gerer_comptes_utilisateurs', 'verifier_identites'], 'v-support': ['repondre_signalements'],
   'v-threats': ['gerer_comptes_utilisateurs', 'alertes_securite'], 'v-broadcast': ['envoyer_annonces'],
-  'v-advertise': ['gerer_annonceurs'], 'v-backgrounds': ['gerer_arriere_plans'],
+  'v-zando': ['gerer_comptes_utilisateurs', 'verifier_identites'], 'v-advertise': ['gerer_annonceurs'], 'v-backgrounds': ['gerer_arriere_plans'],
 };
 const PRINCIPAL_TABS = ['v-commissions', 'v-admins', 'v-payments', 'v-revenue', 'v-payouts', 'v-rates', 'v-finance', 'v-backup'];
 const hasTask = (k) => ADMIN_ROLE === 'admin_principal' || ADMIN_PERMS.includes(k);
@@ -2762,7 +2829,7 @@ function loadAdminData(){
 }
 
 const VIEW_LOADERS = { 'v-overview': loadOverview, 'v-creators': () => loadCreators(), 'v-broadcast': loadBroadcastView, 'v-rates': loadRates, 'v-backgrounds': loadBackgrounds, 'v-support': loadSupport, 'v-threats': loadThreats, 'v-watch': loadWatchView, 'v-finance': loadFinance, 'v-moderation': () => { loadReview(); loadReports(); }, 'v-admins': loadAdmins, 'v-commissions': loadFinances,
-  'v-payments': loadPaymentsView, 'v-identities': loadIdentities, 'v-revenue': loadRevenue, 'v-payouts': () => loadPayouts(), 'v-advertise': () => loadAdvertise() };
+  'v-payments': loadPaymentsView, 'v-identities': loadIdentities, 'v-zando': () => loadZando(), 'v-backup': () => loadAutoBackups(), 'v-revenue': loadRevenue, 'v-payouts': () => loadPayouts(), 'v-advertise': () => loadAdvertise() };
 VIEW_LOADERS['v-security'] = loadLoginSettings;
 // ==== 🤖 Agent Eaji ====
 const AG_KINDS = { blocage: '🛑 Blocage', masquage: '⏸️ Mise de côté', retrait: '🚫 Retrait (IA)', validation: '✅ Validée (IA)', suspension: '🔒 Compte suspendu' };

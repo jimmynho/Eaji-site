@@ -1281,6 +1281,95 @@ textarea.grow-ta.tp-live.tp-panel{text-shadow:0 1px 3px rgba(0,0,0,.85);color:#f
 .top-search .field{background:#ffffff;color:var(--text);border:1.5px solid #bfe6ff;}
 .top-search .field::placeholder{color:#6B7488;}
 </style>
+<style>
+/* ===== 3.2.0 : Messages en 4 symboles, Zando, profil en images, brouillons, mode sombre ===== */
+.msg-tabs.msg-home{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 10px;}
+.msg-home .msg-tab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 4px 12px;border-radius:18px;min-width:0;font-size:12.5px;background:var(--diamond) padding-box,var(--diamond-edge) border-box;border:1.5px solid transparent;box-shadow:0 4px 14px rgba(60,40,0,.14);}
+.msg-home .msg-tab i{font-style:normal;font-size:38px;line-height:1;}
+.msg-home .msg-tab b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.msg-home .msg-tab-badge{top:-7px;right:-3px;font-size:13px;min-width:24px;height:24px;line-height:24px;border-radius:12px;font-weight:800;}
+.pane-top{display:none;margin:14px 0 10px;}
+.pane-top.on{display:block;}
+.pane-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--on-gold);font-size:17px;font-weight:700;}
+.pane-head button{background:rgba(255,255,255,.3);border:1px solid rgba(43,29,3,.3);color:var(--on-gold);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;}
+.pane-top .field{margin:0;}
+.pane-found{margin:0 0 10px;}
+.conv-row .ct-acts,.call-row .ct-acts{margin-left:auto;}
+.srch-hide{display:none!important;}
+/* Lecture : plus de fond noir ni de compteur ; l'image de la vidéo, floue, remplit l'écran */
+.reel-count{display:none!important;}
+#pv-count{visibility:hidden;}
+.reel-slide{overflow:hidden;background:#1B1E29;}
+.reel-slide::before{content:"";position:absolute;inset:-30px;background:var(--flou,linear-gradient(160deg,#3a3f57,#1B1E29)) center/cover no-repeat;filter:blur(24px) brightness(.72);}
+.reel-slide video{position:relative;background:transparent;}
+/* Profil : publications en images */
+.cp-tabs{display:flex;margin:0 -16px;border-bottom:1px solid rgba(43,29,3,.25);}
+.cp-tabs button{flex:1;background:none;border:none;border-bottom:3px solid transparent;padding:10px 0;font-size:22px;cursor:pointer;opacity:.55;color:var(--on-gold);}
+.cp-tabs button.sel{border-bottom-color:var(--on-gold);opacity:1;}
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:2px -16px 14px;}
+.cp-cell{position:relative;aspect-ratio:3/4;border:none;padding:0;overflow:hidden;cursor:pointer;background:#2a2f45 center/cover no-repeat;color:#fff;font:inherit;}
+.cp-cell .cp-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px 8px 26px;font-size:12px;font-weight:600;line-height:1.35;text-align:center;overflow:hidden;overflow-wrap:anywhere;}
+.cp-cell .cp-txt.big{font-size:40px;}
+.cp-cell .cp-k{position:absolute;top:6px;right:6px;font-size:13px;background:rgba(0,0,0,.45);border-radius:8px;padding:3px 6px;}
+.cp-cell .cp-v{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;font-size:13px;font-weight:700;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.6));}
+#cp-contents.grid-on{display:none;}
+/* Brouillons */
+.draft-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--surface);color:var(--text);}
+.draft-row img,.draft-row .draft-ic{width:48px;height:48px;border-radius:10px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--surface2);flex:none;}
+.draft-row div{flex:1;min-width:0;} .draft-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* Zando */
+.zd-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px;}
+.zd-tabs button,.zd-cats button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;position:relative;}
+.zd-tabs button.sel,.zd-cats button.sel{background:var(--gold);border-color:var(--gold);color:#1A1206;}
+.zd-tabs button{border-radius:14px;padding:8px 2px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;} .zd-tabs button i{font-style:normal;font-size:21px;line-height:1;}
+.zd-cats{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none;} .zd-cats button{padding:6px 11px;font-size:12px;font-weight:500;}
+.zd-find{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;} .zd-find .field{margin:0;}
+.zd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.zd-item{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;overflow:hidden;padding:0;text-align:left;cursor:pointer;font:inherit;min-width:0;}
+.zd-item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--surface2);}
+.zd-item div{padding:8px 10px 10px;} .zd-item b{display:block;font-size:15px;} .zd-item span{display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .zd-item small{color:var(--muted);font-size:11px;}
+.zd-card{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.5;}
+.zd-card .zd-line{display:flex;align-items:center;gap:10px;} .zd-card .zd-line > div{flex:1;min-width:0;} .zd-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;} .zd-acts .mini-btn{padding:9px 12px;}
+.zd-ok{display:inline-block;font-size:11px;font-weight:700;color:#0B6B3A;background:#D9F5E5;border-radius:99px;padding:2px 8px;}
+.zd-code{font-size:26px;font-weight:800;letter-spacing:8px;text-align:center;margin:6px 0;}
+.zd-photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 10px;} .zd-photos img{width:100%;max-height:46vh;object-fit:contain;flex:none;scroll-snap-align:center;border-radius:14px;background:var(--surface2);}
+.zd-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;} .zd-thumbs span{position:relative;} .zd-thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;} .zd-thumbs button{position:absolute;top:-6px;right:-6px;border:none;border-radius:50%;width:24px;height:24px;background:var(--coral);color:#fff;cursor:pointer;}
+.zd-warn{background:#FFF4E5;color:#7A3E00;border:1px solid #F5B36B;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:0 0 10px;}
+.zd-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:8px 0;}
+#zd-sheet .sheet-card{color:var(--text);}
+/* Mode sombre : choisi dans Profil */
+html.sombre{color-scheme:dark;--bg:#0E1016;--surface:#1B1E29;--surface2:#262B3B;--line:#343A4D;--text:#F3F1EB;--muted:#A3A9BA;--on-gold:#F3F1EB;--on-gold-muted:#B9BECB;
+  --diamond:linear-gradient(135deg,#1D2130 0%,#1A1E2B 45%,#201F31 75%,#1B202D 100%);--diamond-edge:linear-gradient(120deg,#39415a,#4a6b80,#39415a,#5a4d80,#39415a);}
+html.sombre,html.sombre body{background:#0E1016;}
+html.sombre .app > .topbar{background:linear-gradient(135deg,#1D2130,#181C28 45%,#221F33) padding-box,linear-gradient(120deg,#39415a,#4a8aa5,#39415a,#7a63b5,#39415a) border-box;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+html.sombre .tabbar{background:linear-gradient(135deg,#1D2130,#181C28 45%,#221F33) padding-box,linear-gradient(120deg,#39415a,#4a8aa5,#39415a,#7a63b5,#39415a) border-box;box-shadow:0 -4px 16px rgba(0,0,0,.4);}
+html.sombre .app > .topbar::before,html.sombre .tabbar::before{opacity:.12;} html.sombre .app > .topbar::after,html.sombre .tabbar::after{display:none;}
+html.sombre .topbar .brand span{color:#F0A63C;} html.sombre .tabbar .tab{color:#B9BECB;} html.sombre .tabbar .tab.active{color:#F7C766;}
+html.sombre .topbar .logout-top,html.sombre .app > .topbar .bell{background:#262B3B;color:var(--text);border-color:#4a5168;}
+html.sombre .top-search .field,html.sombre .top-search-x{background:#262B3B;color:var(--text);border-color:#4a5168;}
+html.sombre .screen > .form-error{color:#FF9C88;} html.sombre .more-btn{color:#F7C766;}
+html.sombre .screen > .mini-btn,html.sombre #dm-thread-view .follow-btn,html.sombre #dm-thread-view .call-btn,html.sombre .pane-head button,html.sombre .scope-btn:not(.sel){background:#262B3B;border-color:#4a5168;color:var(--text);}
+html.sombre .notif-msgs div.mine{background:#23406b;color:#EAF2FF;} html.sombre .fete-badge,html.sombre #fete-badge{background:#262B3B!important;color:#F7C766!important;}
+html.sombre .cp-tabs{border-color:#343A4D;} html.sombre select option{background:#1B1E29;color:#F3F1EB;}
+html.sombre .scope-btn.sel{color:#2B1D03;}
+html.sombre .topbar .brand.brand-anim span{-webkit-text-stroke:.7px rgba(255,255,255,.45);}
+html.sombre .feed-card,html.sombre .hero-card,html.sombre .stat-card,html.sombre .settings-block,html.sombre .sheet-card,html.sombre .pay-card,html.sombre .notif-panel,html.sombre .lt-card,html.sombre .cpick,html.sombre .msg-menu-card,html.sombre .onboarding-card,html.sombre .msg-home .msg-tab{box-shadow:0 4px 16px rgba(0,0,0,.35);}
+</style>
+<script>
+// Mode sombre : mis avant l'affichage, pour ne jamais voir un éclair blanc.
+(function () {
+  let m = 'clair'; try { m = localStorage.getItem('eaji_theme') || 'clair'; } catch (e) {}
+  const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  window.applyTheme = function (v) {
+    if (v) m = v;
+    const on = m === 'sombre' || (m === 'auto' && mq && mq.matches);
+    document.documentElement.classList.toggle('sombre', Boolean(on));
+    const t = document.querySelector('meta[name="theme-color"]'); if (t) t.content = on ? '#0E1016' : '#EEF6FF';
+  };
+  if (mq && mq.addEventListener) mq.addEventListener('change', () => applyTheme());
+  applyTheme();
+})();
+</script>
 <style>.i18n-wait body{visibility:hidden;}.lang-pick{display:flex;justify-content:flex-end;margin:-6px 0 8px;}.lang-pick select{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;}
 .lang-list button{display:flex;justify-content:space-between;width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;padding:12px 14px;margin:6px 0;font-size:15px;cursor:pointer;}
 .lang-list button.sel{border-color:var(--gold);font-weight:700;}</style>
@@ -1407,7 +1496,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2026.12.25.2`, `i18n/${I18N.lang}.js?v=2026.12.25.2`];
+  const tries = [`lang-${I18N.lang}.js?v=2026.12.30.1`, `i18n/${I18N.lang}.js?v=2026.12.30.1`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -1874,8 +1963,10 @@ window.eajiLoader = (function () {
           <button class="mini-btn" id="cp-followers" onclick="showFollowers(CP_ID, CP_NAME)">👥 Abonnés</button>
         </div>
       </div>
-      <div class="section-title">Publications</div>
-      <div id="cp-contents"></div>
+      <div class="cp-tabs" id="cp-tabs"><button data-k="tout" aria-label="Toutes les publications" onclick="cpGrid('tout')">▦</button><button data-k="video" aria-label="Vidéos" onclick="cpGrid('video')">🎬</button><button data-k="photo" aria-label="Photos" onclick="cpGrid('photo')">📷</button><button data-k="autre" aria-label="Autres publications" onclick="cpGrid('autre')">📄</button></div>
+      <div class="cp-grid" id="cp-grid"></div>
+      <button class="mini-btn" id="cp-back-grid" style="display:none;margin:0 0 10px;" onclick="cpGrid()">▦ Toutes les publications</button>
+      <div id="cp-contents" class="grid-on"></div>
       <div id="cp-reposts"></div>
     </section>
 
@@ -1896,6 +1987,7 @@ window.eajiLoader = (function () {
       </div>
       <div class="section-title" style="margin-top:14px;">Publier un contenu</div>
       <div class="outbox-box" id="outbox-box" style="display:none;"></div>
+      <div id="drafts-box" style="display:none;margin-bottom:14px;"></div>
       <p class="feed-type" id="pub-hint" style="margin:-4px 0 10px;">Touche ce que tu veux publier.</p>
       <div class="pub-grid" id="pub-grid">
         <button class="pub-tile" data-type="video_courte" onclick="pickPubType('video_courte')"><span class="pub-ic">📹</span><b>Vidéo courte</b><small>Publier</small></button>
@@ -1986,9 +2078,11 @@ window.eajiLoader = (function () {
       <p class="form-error" id="up-error" style="margin-top:8px;"></p>
       <p class="form-success" id="up-success" style="margin-top:8px;">Contenu publié.</p>
       <button class="primary-btn" id="up-btn" onclick="uploadContent()">Publier</button>
+      <button class="mini-btn" id="up-draft" style="width:100%;padding:12px;margin-top:10px;" onclick="saveDraft()">📝 Enregistrer comme brouillon</button>
       </div>
 
       <div class="section-title" style="margin-top:24px;">Voir mes publications</div>
+      <button class="mini-btn" style="width:100%;padding:12px;margin-bottom:10px;" onclick="openCreatorProfile(CREATOR_ID)">▦ Voir en images</button>
       <div class="settings-block" id="my-content"><p class="feed-empty" style="padding:8px;">Aucune publication pour le moment.</p></div>
 
       <div class="section-title" style="margin-top:24px;">Type de contenu</div>
@@ -2255,14 +2349,20 @@ window.eajiLoader = (function () {
     <!-- MESSAGES -->
     <section class="screen" id="s-messages">
       <div id="dm-list-view">
-        <div class="section-title" style="margin-top:14px;margin-bottom:6px;">Statuts <small class="feed-type" style="font-weight:400;">· visibles par tous pendant 35 h</small></div>
+        <div class="section-title" id="status-title" style="margin-top:14px;margin-bottom:6px;">Statuts <small class="feed-type" style="font-weight:400;">· visibles par tous pendant 35 h</small></div>
         <div class="status-row" id="status-row"></div>
         <!-- Messages en 3 parties : messages, appels, groupes (groupes et contacts du téléphone) -->
-        <div class="msg-tabs" role="tablist">
-          <button class="msg-tab" data-pane="dm" onclick="showMsgPane('dm')">💬 Messages<em class="msg-tab-badge" id="mtab-dm"></em></button>
-          <button class="msg-tab" data-pane="calls" onclick="showMsgPane('calls')">📞 Appels<em class="msg-tab-badge" id="mtab-calls"></em></button>
-          <button class="msg-tab" data-pane="groups" onclick="showMsgPane('groups')">👥 Groupes<em class="msg-tab-badge" id="mtab-groups"></em></button>
+        <div class="msg-tabs msg-home" id="msg-home">
+          <button class="msg-tab" data-pane="dm" onclick="showMsgPane('dm')"><i id="mic-dm">📫</i><b>Messages</b><em class="msg-tab-badge" id="mtab-dm"></em></button>
+          <button class="msg-tab" data-pane="calls" onclick="showMsgPane('calls')"><i id="mic-calls">☎️</i><b>Appels</b><em class="msg-tab-badge" id="mtab-calls"></em></button>
+          <button class="msg-tab" data-pane="groups" onclick="showMsgPane('groups')"><i>👥</i><b>Groupes</b><em class="msg-tab-badge" id="mtab-groups"></em></button>
+          <button class="msg-tab" data-pane="zando" onclick="showMsgPane('zando')"><i>🌐</i><b translate="no">Zando</b><em class="msg-tab-badge" id="mtab-zando"></em></button>
         </div>
+        <div class="pane-top" id="pane-top">
+          <div class="pane-head"><button onclick="showMsgPane('home')" aria-label="Retour">←</button><span id="pane-title"></span></div>
+          <input class="field" id="pane-q" type="search" autocomplete="off" oninput="paneSearch()">
+        </div>
+        <div class="pane-found" id="pane-found"></div>
         <div class="msg-pane" id="msg-pane-dm">
           <div id="missed-calls"></div>
           <div id="dm-list"><p class="feed-empty">Aucune conversation. Touche &laquo;&nbsp;&Eacute;crire&nbsp;&raquo; sur une publication du fil pour &eacute;crire &agrave; son cr&eacute;ateur.</p></div>
@@ -2304,6 +2404,12 @@ window.eajiLoader = (function () {
             <div class="section-title ct-others-title" id="contacts-others-title" style="margin-top:12px;display:none;"><span>Pas encore sur Eaji</span><span id="contacts-others-n"></span></div>
             <div id="contacts-others"></div>
           </div>
+        </div>
+        <div class="msg-pane" id="msg-pane-zando" style="display:none;">
+          <div class="zd-tabs"><button data-t="articles" onclick="zdTab('articles')"><i>🛍️</i><span>Articles</span></button><button data-t="livreurs" onclick="zdTab('livreurs')"><i>🛵</i><span>Livreurs</span></button><button data-t="commandes" onclick="zdTab('commandes')"><i>📦</i><span>Commandes</span></button><button data-t="moi" onclick="zdTab('moi')"><i>👤</i><span>Mon espace</span></button></div>
+          <div class="zd-find" id="zd-find"><select class="field" id="zd-country" onchange="zdLoad()"></select><input class="field" id="zd-city" placeholder="Ville, commune, quartier" oninput="paneSearch()"></div>
+          <div class="zd-cats" id="zd-cats"></div>
+          <div id="zd-list"></div>
         </div>
       </div>
       <div id="dm-thread-view" style="display:none;">
@@ -2429,6 +2535,11 @@ window.eajiLoader = (function () {
           <input type="checkbox" id="pref-findable" checked onchange="saveFindable(this.checked)"> Les personnes qui ont mon numéro dans leurs contacts peuvent me trouver sur Eaji
         </label>
         <p class="feed-type" style="margin-top:8px;">Ton profil et tes publications publiques sont visibles par tout le monde, abonn&eacute; ou non, pour qu'on puisse s'abonner. Ton solde reste toujours priv&eacute;.</p>
+      </div>
+
+      <div class="settings-block" id="theme-block">
+        <div class="section-title">🌙 Mode sombre</div>
+        <select class="field" id="theme-pref" onchange="saveTheme(this.value)"><option value="clair">Clair</option><option value="sombre">Sombre</option><option value="auto">Comme le téléphone</option></select>
       </div>
 
       <div class="settings-block" id="megas-block">
@@ -2562,7 +2673,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.25.2';
+const APP_VERSION = '2026.12.30.1';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -2623,7 +2734,7 @@ document.querySelectorAll('.tab').forEach(btn=>{
     document.getElementById(btn.dataset.target).classList.add('active');
     document.querySelector('.screens').scrollTop=0;
     // Messages : liste toujours à jour (nouvelles conversations, groupes, appels en cours).
-    if (btn.dataset.target === 's-messages' && typeof loadConversations === 'function' && !dmContactId && !CHAT_GROUP_ID) { showMsgPane(MSG_PANE); loadStatuses(); }
+    if (btn.dataset.target === 's-messages' && typeof loadConversations === 'function' && !dmContactId && !CHAT_GROUP_ID) { showMsgPane('home'); loadStatuses(); }
     // Paiements : statut de vérification d'identité à jour (validé ou refusé par l'équipe entre-temps).
     // Paiements : soldes et vérification d'identité toujours à jour.
     if (btn.dataset.target === 's-profil' && typeof refreshLikesStat === 'function') refreshLikesStat();
@@ -3034,6 +3145,7 @@ function showToast(msg, ms) {
 }
 // Publication terminée : retour direct sur « Découvrir », avec le message en bas de l'écran.
 function pubGoDiscover(msg) {
+  if (DRAFT_CUR) deleteDraft(DRAFT_CUR); // brouillon publié : retiré de la liste
   if (typeof pubBack === 'function') pubBack();
   const tab = document.querySelector('.tab[data-target="s-decouvrir"]');
   if (tab && !tab.classList.contains('active')) tab.click();
@@ -4012,6 +4124,7 @@ async function pubFilePicked() {
   } finally { pubWait(false); }
 }
 function pubBack() {
+  DRAFT_CUR = null;
   document.getElementById('pub-form').style.display = 'none';
   document.getElementById('pub-grid').style.display = '';
   document.getElementById('pub-hint').style.display = '';
@@ -5863,7 +5976,8 @@ async function openCreatorProfile(creatorId) {
   document.getElementById('cp-contents').innerHTML = p.contents.map(c => feedCardHtml({
     ...c, creator_id: p.id, creator_name: p.name, creator_country: p.countryCode, creator_photo: p.photoUrl,
     creator_premium: p.premium, creator_business: p.business,
-  })).join('') || '<p class="feed-empty">Aucune publication visible.</p>';
+  })).join('').replace(/preload="metadata"/g, 'preload="none"');
+  CP_ITEMS = p.contents; cpGrid('tout');
   const rpBox = document.getElementById('cp-reposts');
   rpBox.innerHTML = '';
   apiCall(`/api/creators/${p.id}/reposts`).then((d) => {
@@ -7850,7 +7964,7 @@ async function showPaymentSheet(p, numbers, methods) {
     ? `Solde disponible : ${formatMoney(MY_BALANCE, 'USD')} — paiement immédiat.`
     : `Solde insuffisant (${formatMoney(MY_BALANCE, 'USD')}).`;
   document.getElementById('pay-sheet').style.display = 'flex';
-  ['pay-mm-box', 'pay-cp-box', 'pay-card-box', 'pay-none', 'pay-earn-box'].forEach((id) => { document.getElementById(id).style.display = 'none'; });
+  ['pay-mm-box', 'pay-cp-box', 'pay-card-box', 'pay-none', 'pay-earn-box', 'pay-gp-box'].forEach((id) => { document.getElementById(id).style.display = 'none'; });
   if (!methods) { try { methods = await apiCall('/api/payments/methods'); } catch (e) { methods = {}; } }
   // Gains du créateur : utilisables tout de suite pour payer (abonnement, cadeau, vidéo…).
   const earn = Number(methods.earnings) || 0;
@@ -7866,6 +7980,7 @@ async function showPaymentSheet(p, numbers, methods) {
       <button class="mini-btn" style="margin-top:6px;" onclick="unlockForPayment()">${escapeHtml(i18nT('Ouvrir mon portefeuille'))}</button>`;
   }
   PAY_METHODS = methods;
+  if (GPAY && methods.googlePlay && !['depot', 'don'].includes(p.purpose)) return gpaySheet(p); // achats numériques dans l'application : règle de Google
   const mm = methods.mobileMoney;
   document.getElementById('pay-mm-box').style.display = mm ? 'block' : 'none';
   if (mm) {
@@ -12837,6 +12952,7 @@ function openNotification(link) {
   else if (kind === 'creator') openCreatorProfile(id);
   else if (kind === 'dm') { document.querySelector('.tab[data-target="s-messages"]').click(); openConversation(id, ''); }
   else if (kind === 'group') { document.querySelector('.tab[data-target="s-messages"]').click(); openGroup(id); }
+  else if (kind === 'zando') { document.querySelector('.tab[data-target="s-messages"]').click(); ZD.tab = id === 'moi' ? 'moi' : 'commandes'; showMsgPane('zando'); }
   else if (kind === 'live') openLive(id);
   else if (kind === 'support') openSupport(id);
   else if (kind === 'post' || kind === 'content') openSharedContent(id); // nouvelle publication d'un créateur suivi, republication
@@ -13596,21 +13712,33 @@ function fmtSize(n) {
 }
 
 // ==== Messages en 3 parties : 💬 Messages · 📞 Appels · 👥 Groupes (groupes et contacts du téléphone) ====
-let MSG_PANE = (() => { try { return localStorage.getItem('eaji_msg_pane') || 'dm'; } catch (e) { return 'dm'; } })();
-const MSG_BADGES = { dm: 0, calls: 0, groups: 0 };
+let MSG_PANE = 'home'; // home = les 4 symboles ; sinon la partie ouverte
+const MSG_BADGES = { dm: 0, calls: 0, groups: 0, zando: 0 };
 function setMsgBadge(pane, n) {
   MSG_BADGES[pane] = n;
   const el = document.getElementById('mtab-' + pane);
   if (el) { el.textContent = n > 99 ? '99+' : String(n); el.classList.toggle('on', n > 0); }
+  // 📫 fermée quand tout est lu, 📬 ouverte quand il y a des messages.
+  const ic = document.getElementById('mic-' + pane); if (ic) ic.textContent = pane === 'dm' ? (n > 0 ? '📬' : '📫') : (n > 0 ? '📞' : '☎️');
+}
+// Affiche seulement les 4 symboles, ou seulement la partie choisie.
+function paneLayout() {
+  const home = MSG_PANE === 'home', T = { dm: ['📬 Messages', 'Chercher un message ou un nom'], calls: ['📞 Appels', 'Chercher un nom'], groups: ['👥 Groupes', 'Chercher un message, un groupe ou un contact'], zando: ['🌐 Zando', 'Chercher un article, un livreur, une adresse'] }[MSG_PANE];
+  ['status-title', 'status-row', 'msg-home'].forEach((x) => { document.getElementById(x).style.display = home ? '' : 'none'; });
+  document.getElementById('pane-top').classList.toggle('on', !home);
+  if (T) { document.getElementById('pane-title').textContent = i18nT(T[0]); document.getElementById('pane-q').placeholder = i18nT(T[1]); }
+  ['dm', 'calls', 'groups', 'zando'].forEach((x) => { const el = document.getElementById('msg-pane-' + x); if (el) el.style.display = x === MSG_PANE ? 'block' : 'none'; });
 }
 function showMsgPane(pane) {
-  MSG_PANE = ['dm', 'calls', 'groups'].includes(pane) ? pane : 'dm';
-  try { localStorage.setItem('eaji_msg_pane', MSG_PANE); } catch (e) {}
-  document.querySelectorAll('.msg-tab').forEach((b) => b.classList.toggle('sel', b.dataset.pane === MSG_PANE));
-  ['dm', 'calls', 'groups'].forEach((x) => { const el = document.getElementById('msg-pane-' + x); if (el) el.style.display = x === MSG_PANE ? 'block' : 'none'; });
+  const was = MSG_PANE;
+  MSG_PANE = ['dm', 'calls', 'groups', 'zando'].includes(pane) ? pane : 'home';
+  if (was !== MSG_PANE) { document.getElementById('pane-q').value = ''; document.getElementById('pane-found').innerHTML = ''; paneFilter(); }
+  paneLayout();
   if (MSG_PANE === 'calls') loadCallHistory();
   if (MSG_PANE === 'groups') loadGroupsPane();
-  if (MSG_PANE === 'dm') loadConversations();
+  if (MSG_PANE === 'dm' || MSG_PANE === 'home') loadConversations();
+  if (MSG_PANE === 'zando') zdOpen();
+  if (MSG_PANE === 'home' && CREATOR_TOKEN) apiCall('/api/zando/me').then((m) => setMsgBadge('zando', m.waiting || 0)).catch(() => {});
 }
 // Appels manqués : compteur sur la partie « Appels » ; vus quand on ouvre cette partie.
 // Les appels manqués des contacts du téléphone comptent dans « 👥 Groupes » (ils ne sortent pas de Groupes).
@@ -13643,6 +13771,7 @@ function renderCallRows(box, calls, empty) {
           <span class="call-dir">${c.kind === 'video' ? '🎥 ' : '📞 '}${escapeHtml((RES[c.result] || RES.sonne)(c))}</span>${lastMsgWhen(c.at)}</div>
         <button class="call-btn" title="${escapeHtml(i18nT('Appel audio'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'audio')">📞</button>
         <button class="call-btn" title="${escapeHtml(i18nT('Appel vidéo'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'video')">🎥</button>
+        <button class="call-btn" title="Écrire un message" data-name="${escapeHtml(c.otherName)}" onclick="openConversation('${escapeHtml(c.otherId)}', this.dataset.name)">💬</button>
       </div>`).join('') || `<p class="feed-empty">${escapeHtml(empty)}</p>`;
 }
 // Journal des appels : entrants, sortants, manqués, refusés, avec la durée.
@@ -13694,7 +13823,7 @@ async function loadConversations() {
     listEl.innerHTML = annHtml + mine.map((c) => `
         <div class="conv-item conv-row${c.unread ? ' unread' : ''}" style="position:relative;" onclick="openConversation('${escapeHtml(c.other_id)}', this.dataset.name)" data-name="${escapeHtml(c.other_name)}">
           ${avatarHtml(c.other_name, c.otherPhotoUrl)}${c.online ? '<i class="conv-online" title="En ligne"></i>' : ''}
-          <div class="grow"><b>${escapeHtml(c.other_name)}${c.unread ? ` <em class="conv-unread">${c.unread}</em>` : ''}</b><span>${c.last_mine ? (c.last_read ? '<i class="dm-ticks read">✓✓</i> ' : '<i class="dm-ticks">✓</i> ') : ''}${escapeHtml(c.last_text || '')}</span>${lastMsgWhen(c.created_at, Boolean(c.last_mine))}</div>
+          <div class="grow"><b>${escapeHtml(c.other_name)}${c.unread ? ` <em class="conv-unread">${c.unread}</em>` : ''}</b><span>${c.last_mine ? (c.last_read ? '<i class="dm-ticks read">✓✓</i> ' : '<i class="dm-ticks">✓</i> ') : ''}${escapeHtml(c.last_text || '')}</span>${lastMsgWhen(c.created_at, Boolean(c.last_mine))}</div>${rowActs(c.other_id, c.other_name)}
         </div>`).join('') + (mine.length || annHtml ? '' :
       '<p class="feed-empty">Aucune conversation. Touche « Écrire » sur une publication du fil, ou va dans « 👥 Groupes » pour écrire à tes contacts.</p>');
     renderGroupList(groups);
@@ -13712,6 +13841,7 @@ function renderGroupList(groups) {
           <span class="chat-av group">👥</span>
           <div class="grow"><b>${escapeHtml(g.name)}</b> <small style="color:var(--muted);">· ${g.members} membres</small>${g.unread ? `<em class="conv-unread">${g.unread}</em>` : ''}
             <span>${g.active_call ? '📞 Appel en cours — touche pour rejoindre' : escapeHtml(g.last_audio ? '🎤 Message vocal' : (g.last_text || (g.last_file ? '📎 ' + g.last_file : '')))}</span>${lastMsgWhen(g.last_at)}</div>
+          <span class="ct-acts" onclick="event.stopPropagation()"><button class="call-btn" title="Appel de groupe" onclick="openGroup('${escapeHtml(g.id)}').then(() => { if (CHAT_GROUP_ID) startCall('audio'); })">📞</button></span>
         </div>`).join('') || `<p class="feed-empty">${escapeHtml(i18nT('Aucun groupe. Touche « 👥 Nouveau groupe ».'))}</p>`;
 }
 // 👥 Groupes : verrou (code secret), contacts du téléphone qui utilisent Eaji, groupes.
@@ -13942,9 +14072,7 @@ function openConversation(creatorId, name) {
   // Conversation avec un contact du téléphone : elle reste dans « 👥 Groupes » (on y revient en fermant).
   if (CONTACT_IDS.has(creatorId) && MSG_PANE !== 'groups') {
     MSG_PANE = 'groups';
-    try { localStorage.setItem('eaji_msg_pane', MSG_PANE); } catch (e) {}
-    document.querySelectorAll('.msg-tab').forEach((b) => b.classList.toggle('sel', b.dataset.pane === MSG_PANE));
-    ['dm', 'calls', 'groups'].forEach((x) => { const el = document.getElementById('msg-pane-' + x); if (el) el.style.display = x === MSG_PANE ? 'block' : 'none'; });
+    paneLayout();
   }
   document.getElementById('dm-call-video').style.display = '';
   document.getElementById('dm-group-info').style.display = 'none';
@@ -13986,6 +14114,7 @@ function closeConversation() {
   document.getElementById('dm-thread-view').style.display = 'none';
   document.getElementById('dm-list-view').style.display = 'block';
   loadConversations();
+  if (MSG_PANE === 'calls') loadCallHistory();
   if (MSG_PANE === 'groups') loadGroupsPane(); // contacts et groupes à jour (messages lus)
 }
 
@@ -15960,6 +16089,9 @@ function notifPing() {
 
 // ==== Lecture en plein écran : glisser vers le haut pour passer à la vidéo suivante (comme TikTok) ====
 let REEL = null;
+// Image vide : sans elle, Android affiche un grand triangle gris avant la première image d'une vidéo.
+const VIDE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+document.querySelectorAll('#cam-video, #kyc-video, #se-scan-video, #live-video, #remote-video, #local-video').forEach((v) => { v.poster = VIDE; });
 function collectReelVideos(fromVideo) {
   const root = fromVideo.closest('#feed-list, #cp-contents') || document;
   return [...root.querySelectorAll('.feed-card video')]
@@ -15968,7 +16100,7 @@ function collectReelVideos(fromVideo) {
       const card = v.closest('.feed-card');
       const m = /countView\('([^']+)'/.exec(v.getAttribute('onplay') || '');
       const q = (sel) => card?.querySelector(sel);
-      return { el: v, src: v.getAttribute('src'), id: m ? m[1] : null,
+      return { el: v, src: v.getAttribute('src'), id: m ? m[1] : null, poster: v.dataset.poster || v.getAttribute('poster') || '',
         title: (q('.feed-title')?.textContent || '').trim(),
         creator: (q('.feed-creator')?.textContent || '').trim(),
         repostId: card?.dataset.repost || null,
@@ -15994,10 +16126,9 @@ function openReel(fromVideo) {
   if (typeof MP !== 'undefined' && mpPlaying()) mpPause(); // pas deux sons en même temps
   const box = document.getElementById('reel-scroll');
   box.innerHTML = list.map((x, i) => `
-    <div class="reel-slide" data-i="${i}" data-cid="${escapeHtml(x.id || '')}">
-      <video playsinline controlsList="nodownload" oncontextmenu="return false" preload="${i === start ? 'auto' : Math.abs(i - start) === 1 ? (lightOn() ? 'metadata' : 'auto') : 'none'}" src="${escapeHtml(x.src)}"></video>
+    <div class="reel-slide" data-i="${i}" data-cid="${escapeHtml(x.id || '')}"${x.poster ? ` style="--flou:url('${escapeHtml(x.poster)}');"` : ''}>
+      <video poster="${escapeHtml(x.poster || VIDE)}" playsinline controlsList="nodownload" oncontextmenu="return false" preload="${i === start ? 'auto' : Math.abs(i - start) === 1 ? (lightOn() ? 'metadata' : 'auto') : 'none'}" src="${escapeHtml(x.src)}"></video>
       <div class="reel-info"><div class="reel-who">${x.creatorId ? `<span class="reel-av" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId)}')" ${x.photo ? `style="background-image:url('${escapeHtml(x.photo)}');color:transparent;"` : ''}>${escapeHtml((x.creator || '?')[0].toUpperCase())}</span>` : ''}<b translate="no" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId || '')}')">${escapeHtml(x.creator)}</b>${x.creatorId && !x.mine && CREATOR_ID !== x.creatorId ? `<span onclick="event.stopPropagation()"><button class="follow-btn add-btn reel-follow${followingSet.has(x.creatorId) ? ' following' : ''}" onclick="toggleFollow('${escapeHtml(x.creatorId)}', this)">${escapeHtml(i18nT(followingSet.has(x.creatorId) ? 'Suivi' : 'Ajouter'))}</button></span>` : ''}</div><span class="reel-cap" translate="no" onclick="event.stopPropagation();reelMore(this.nextElementSibling)">${escapeHtml(x.title)}</span><button class="reel-more" style="display:none;" onclick="event.stopPropagation();reelMore(this)">${escapeHtml(i18nT('Voir plus'))}</button>${x.repostId ? `<small>🔁 ${escapeHtml(i18nT('Republication'))}</small>` : ''}</div>
-      <div class="reel-count">${i + 1} / ${list.length}</div>
       ${x.id ? `<div class="reel-actions">
         <button class="reel-act${x.liked ? ' on' : ''}" data-kind="like" onclick="reelLike(${i}, this)"><span class="ic">❤</span><span class="n">${escapeHtml(kfmt(x.likes))}</span></button>
         <button class="reel-act" data-kind="comment" onclick="reelComments(${i})"><span class="ic">💬</span><span class="n">${escapeHtml(kfmt(x.comments))}</span></button>
@@ -16222,7 +16353,9 @@ function eajiBack() {
   // Dans les onglets
   if (backById('dm-thread-view')) { closeConversation(); return true; }
   const active = document.querySelector('.screen.active');
+  if (active && active.id === 's-creator' && backById('cp-back-grid')) { cpGrid(); return true; }
   if (active && active.id === 's-creator') { closeCreatorProfile(); return true; }
+  if (active && active.id === 's-messages' && MSG_PANE !== 'home') { showMsgPane('home'); return true; }
   if (active && active.id === 's-contenu' && backById('pub-form')) { pubBack(); return true; }
   if (typeof TAG_VIEW !== 'undefined' && TAG_VIEW) { closeHashtag(); return true; }
   if (!backById('app-shell')) return false; // pas encore connecté : rien d'autre
@@ -16739,6 +16872,389 @@ if (PLAY_APP) {
 }
 
 </script>
+<script>
+// ==================== 3.2.0 ====================
+function saveTheme(v) { storeSet('eaji_theme', v); applyTheme(v); showToast(i18nT('Préférence enregistrée.')); }
+
+// ---- 📬 Messages · 📞 Appels · 👥 Groupes · 🌐 Zando : recherche dans chaque partie ----
+const plain = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+let PANE_T = null, PANE_N = 0;
+function paneFilter() {
+  const inp = document.getElementById('pane-q'), box = document.getElementById('msg-pane-' + MSG_PANE);
+  if (!inp || !box || MSG_PANE === 'zando') return;
+  const q = plain(inp.value.trim());
+  box.querySelectorAll('.conv-item, .call-row').forEach((r) => r.classList.toggle('srch-hide', Boolean(q) && !plain(r.textContent).includes(q)));
+}
+function paneSearch() {
+  if (MSG_PANE === 'zando') { clearTimeout(PANE_T); PANE_T = setTimeout(zdLoad, 350); return; }
+  paneFilter();
+  const q = document.getElementById('pane-q').value.trim(), out = document.getElementById('pane-found'), n = ++PANE_N;
+  clearTimeout(PANE_T); out.innerHTML = '';
+  if (q.length < 2 || !['dm', 'groups'].includes(MSG_PANE)) return;
+  PANE_T = setTimeout(async () => {
+    let d; try { d = await apiCall(`/api/messages-search?q=${encodeURIComponent(q)}${MSG_PANE === 'groups' ? '&space=groups' : ''}`, { pin: MSG_PANE === 'groups' }); } catch (e) { return; }
+    if (n !== PANE_N) return;
+    out.innerHTML = d.results.length ? `<div class="section-title" style="margin:4px 0 8px;">Messages trouvés</div>` + d.results.map((m) => `
+      <div class="conv-item conv-row" data-name="${escapeHtml(m.name)}" onclick="${m.groupId ? `openGroup('${escapeHtml(m.groupId)}')` : `openConversation('${escapeHtml(m.otherId)}', this.dataset.name)`}">
+        <div class="grow"><b translate="no">${escapeHtml(m.name)}</b><span translate="no">${escapeHtml(m.text)}</span>${lastMsgWhen(m.at, Boolean(m.mine))}</div></div>`).join('') : '';
+  }, 350);
+}
+const paneWatch = new MutationObserver(() => { const i = document.getElementById('pane-q'); if (i && i.value.trim()) paneFilter(); });
+['dm-list', 'calls-list', 'grp-list', 'contacts-list', 'grp-calls-list', 'contacts-others'].forEach((id) => { const e = document.getElementById(id); if (e) paneWatch.observe(e, { childList: true }); });
+// Appeler ou écrire directement depuis une ligne.
+function rowActs(id, name, writeToo) {
+  const a = `data-id="${escapeHtml(id)}" data-name="${escapeHtml(name)}"`;
+  return `<span class="ct-acts" ${a} onclick="event.stopPropagation()">
+    <button class="call-btn" title="Appel audio" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'audio')">📞</button>
+    <button class="call-btn" title="Appel vidéo" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'video')">🎥</button>
+    ${writeToo ? `<button class="call-btn" title="Écrire un message" onclick="openConversation(this.parentNode.dataset.id, this.parentNode.dataset.name)">💬</button>` : ''}</span>`;
+}
+
+// ---- Profil d'un utilisateur : ses publications en images, avec les vues ----
+let CP_ITEMS = [], CP_KIND = 'tout';
+const CP_VIDEO = ['video_courte', 'video_longue', 'film', 'telechargement'];
+const cpKind = (c) => (CP_VIDEO.includes(c.content_type) ? 'video' : c.content_type === 'photo' ? 'photo' : 'autre');
+function cpGrid(kind) {
+  if (kind) CP_KIND = kind;
+  const box = document.getElementById('cp-grid'), tabs = document.getElementById('cp-tabs');
+  document.getElementById('cp-contents').classList.add('grid-on'); document.getElementById('cp-back-grid').style.display = 'none';
+  document.getElementById('cp-contents').querySelectorAll('.feed-card').forEach((x) => { x.style.display = ''; });
+  box.style.display = ''; tabs.style.display = CP_ITEMS.length ? '' : 'none';
+  tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('sel', b.dataset.k === CP_KIND));
+  const IC = { musique: '🎵', audio: '🎵', podcast: '🎙️', livre: '📚', pdf: '📄', powerpoint: '📊', publication: '✍️' };
+  box.innerHTML = CP_ITEMS.filter((c) => CP_KIND === 'tout' || cpKind(c) === CP_KIND).map((c) => {
+    const k = cpKind(c), img = c.thumbUrl || (c.content_type === 'photo' || c.content_type === 'publication' ? c.fileUrl : null), bg = !img && c.text_only ? textBgAttrs(c.text_bg) : null;
+    const txt = img ? '' : c.text_only ? `<span class="cp-txt" translate="no">${escapeHtml(String(c.title || '').slice(0, 120))}</span>` : `<span class="cp-txt big">${IC[c.content_type] || (k === 'video' ? '🎬' : '📷')}</span>`;
+    return `<button class="cp-cell ${bg ? bg.cls : ''}" data-id="${escapeHtml(c.id)}" style="${img ? `background-image:url('${escapeHtml(img)}');` : bg ? bg.style : ''}" aria-label="${escapeHtml(String(c.title || '').slice(0, 80))}" onclick="cpOpen(this.dataset.id)">${txt}
+      ${c.locked ? '<span class="cp-k">🔒</span>' : k === 'video' ? '<span class="cp-k">▶</span>' : IC[c.content_type] && img ? `<span class="cp-k">${IC[c.content_type]}</span>` : ''}<span class="cp-v" translate="no">👁 ${escapeHtml(kfmt(Number(c.view_count) || 0))}</span></button>`;
+  }).join('') || '<p class="feed-empty" style="grid-column:1/-1;">Aucune publication visible.</p>';
+}
+function cpOpen(id) {
+  const c = CP_ITEMS.find((x) => x.id === id), list = document.getElementById('cp-contents'), card = [...list.querySelectorAll('.feed-card')].find((x) => x.dataset.id === id);
+  if (!c || !card) return;
+  const v = card.querySelector('.fv-wrap video'), ph = card.querySelector('.ph-wrap'), doc = card.querySelector('.dcard, .mcard');
+  if (v) return openReel(v);
+  if (ph) { countView(id, ph); return openPhoto(ph); }
+  if (doc) return doc.click();
+  // Texte ou contenu payant : la publication s'ouvre seule, en entier.
+  list.querySelectorAll('.feed-card').forEach((x) => { x.style.display = x === card ? '' : 'none'; });
+  list.classList.remove('grid-on'); document.getElementById('cp-grid').style.display = 'none'; document.getElementById('cp-tabs').style.display = 'none';
+  document.getElementById('cp-back-grid').style.display = ''; if (c.text_only) countView(id, card);
+}
+
+// ---- 📝 Brouillons : gardés seulement sur ce téléphone, avec leur photo ou leur vidéo ----
+let DRAFT_CUR = null;
+function draftDb(mode, fn) {
+  return new Promise((ok, ko) => {
+    const r = indexedDB.open('eaji-brouillons', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('b', { keyPath: 'id' });
+    r.onerror = () => ko(r.error);
+    r.onsuccess = () => { const db = r.result, t = db.transaction('b', mode); let q; try { q = fn(t.objectStore('b')); } catch (e) { db.close(); return ko(e); }
+      t.oncomplete = () => { db.close(); ok(q && q.result); }; t.onerror = t.onabort = () => { db.close(); ko(t.error); }; };
+  });
+}
+async function saveDraft() {
+  if (!CREATOR_TOKEN) return showToast('Connecte-toi d\'abord.');
+  const g = (id) => document.getElementById(id), file = (EDITED && EDITED.file) || g('up-file').files[0] || null, title = g('up-title').value;
+  if (!title.trim() && !file) return showToast(i18nT('Écris un texte ou choisis un fichier avant d\'enregistrer le brouillon.'));
+  const d = { id: DRAFT_CUR || newClientRef(), owner: CREATOR_ID, at: Date.now(), type: g('up-type').value, title, visibility: g('up-visibility').value, bg: UP_TEXT_BG, price: g('up-price').value, lyrics: g('up-lyrics').value,
+    allowDl: g('up-allow-dl').checked, blob: file, name: file ? file.name : null, mime: file ? file.type : null, sound: EDITED ? EDITED.soundId : null, duration: EDITED ? EDITED.duration : null, imported: IMPORTED ? IMPORTED.url : null, aiMarker: EDITED ? EDITED.aiMarker || null : null };
+  try { await draftDb('readwrite', (s) => s.put(d)); }
+  catch (e) { return showToast(i18nT('Le téléphone n\'a plus assez de place pour garder ce brouillon.')); }
+  DRAFT_CUR = null; resetUploadForm(); pubBack(); showToast(i18nT('📝 Brouillon enregistré sur ce téléphone.')); loadDrafts();
+}
+let DRAFT_URLS = [];
+async function loadDrafts() {
+  const box = document.getElementById('drafts-box'); if (!box) return;
+  let list = []; try { list = (await draftDb('readonly', (s) => s.getAll())) || []; } catch (e) { /* mémoire indisponible */ }
+  list = list.filter((d) => d.owner === CREATOR_ID).sort((a, b) => b.at - a.at);
+  DRAFT_URLS.forEach((u) => URL.revokeObjectURL(u)); DRAFT_URLS = [];
+  box.style.display = list.length && CREATOR_TOKEN ? 'block' : 'none';
+  const pic = (d) => { if (!d.blob || !/^image\//.test(d.mime || '')) return `<span class="draft-ic">${PUB_ICONS[d.type] || '📝'}</span>`; const u = URL.createObjectURL(d.blob); DRAFT_URLS.push(u); return `<img src="${u}" alt="">`; };
+  box.innerHTML = '<div class="section-title" style="margin:0 0 8px;">📝 Mes brouillons</div>' + list.map((d) => `<div class="draft-row" data-id="${escapeHtml(d.id)}">${pic(d)}
+    <div><b translate="no">${escapeHtml(d.title || d.name || '…')}</b><small class="feed-type">${escapeHtml(contentTypeLabel(d.type))} · <span translate="no">${escapeHtml(msgWhen(d.at))}</span></small></div>
+    <button class="mini-btn" onclick="openDraft(this.closest('.draft-row').dataset.id)">Ouvrir</button><button class="mini-btn danger" aria-label="Supprimer" onclick="deleteDraft(this.closest('.draft-row').dataset.id, true)">🗑️</button></div>`).join('');
+}
+async function openDraft(id) {
+  const d = await draftDb('readonly', (s) => s.get(id)).catch(() => null); if (!d) return loadDrafts();
+  const g = (x) => document.getElementById(x);
+  resetUploadForm(); pickPubType(d.type, true);
+  g('up-visibility').value = d.visibility || 'public'; g('up-price').value = d.price || ''; g('up-lyrics').value = d.lyrics || ''; g('up-allow-dl').checked = d.allowDl !== false;
+  if (d.type === 'publication') { UP_TEXT_BG = d.bg || ''; g('up-bg-row').innerHTML = bgSwatchesHtml(UP_TEXT_BG, 'pickUpTextBg'); }
+  if (d.blob) { const f = new File([d.blob], d.name || 'fichier', { type: d.mime || d.blob.type }); if (putFileInInput(g('up-file'), f)) await onUploadFileChange();
+    if (d.sound || d.aiMarker) { EDITED = { file: f, duration: d.duration, soundId: d.sound, aiMarker: d.aiMarker, summary: 'brouillon' }; refreshEditButton(); } }
+  if (d.imported) IMPORTED = { url: d.imported };
+  g('up-title').value = d.title || ''; growTa(g('up-title')); paintTextArea(); DRAFT_CUR = d.id;
+}
+async function deleteDraft(id, ask) {
+  if (ask && !window.confirm(i18nT('Supprimer ce brouillon ?'))) return;
+  await draftDb('readwrite', (s) => s.delete(id)).catch(() => {}); if (DRAFT_CUR === id) DRAFT_CUR = null; loadDrafts();
+}
+document.querySelector('.tab[data-target="s-contenu"]')?.addEventListener('click', () => loadDrafts());
+
+// ---- Paiement Google Play (application Android 3.2.0 et plus) ----
+const GPAY = Boolean(window.EajiNative && typeof EajiNative.billingBuy === 'function');
+let GP_SENT = new Set(), GP_OFFER = null;
+async function gpaySheet(p) {
+  ['pay-mm-box', 'pay-cp-box', 'pay-card-box', 'pay-balance-box', 'pay-none'].forEach((id) => { document.getElementById(id).style.display = 'none'; });
+  const box = document.getElementById('pay-gp-box'), btn = document.getElementById('pay-gp-btn'), info = document.getElementById('pay-gp-info');
+  box.style.display = 'block'; btn.disabled = true; info.textContent = ''; GP_OFFER = null;
+  try {
+    const d = await apiCall(`/api/payments/${p.id}/google`, { method: 'POST' });
+    if (!CURRENT_PAYMENT || CURRENT_PAYMENT.id !== p.id) return;
+    GP_OFFER = d; btn.disabled = false;
+    info.textContent = Math.abs(d.priceUsd - p.amountUsd) > 0.001 ? i18nF('Dans l\'application, cet achat coûte {0} (prix Google le plus proche).', formatMoney(d.priceUsd, 'USD')) : i18nT('Paiement sécurisé par Google.');
+  } catch (e) { info.textContent = e.message; }
+}
+function payWithGoogle() {
+  if (!GP_OFFER) return;
+  document.getElementById('pay-status').textContent = ''; document.getElementById('pay-gp-btn').disabled = true;
+  EajiNative.billingBuy(GP_OFFER.productId, GP_OFFER.paymentId);
+}
+window.addEventListener('eaji-billing', async (e) => {
+  const d = e.detail || {}, st = document.getElementById('pay-status'), btn = document.getElementById('pay-gp-btn');
+  if (btn) btn.disabled = false;
+  if (d.state === 'annule') return;
+  if (d.state === 'erreur') { st.style.color = 'var(--coral)'; st.textContent = i18nT('Google Play n\'a pas pu ouvrir le paiement. Réessaie dans un instant.'); return; }
+  if (d.state === 'attente') { st.style.color = ''; st.textContent = i18nT('⏳ Google attend ton paiement. Ton achat s\'activera tout seul après.'); return; }
+  if (!d.token || GP_SENT.has(d.token) || !CREATOR_TOKEN) return;
+  GP_SENT.add(d.token);
+  try {
+    const r = await apiCall('/api/google-play/verify', { method: 'POST', body: { token: d.token } });
+    if (r.pending) { GP_SENT.delete(d.token); return; }
+    if (r.again) return;
+    const p = CURRENT_PAYMENT; if (p && p.id === r.paymentId) closePaymentSheet();
+    showToast(i18nT('✅ Paiement reçu : ton achat est activé.'));
+    loadFeed(); if (typeof loadRealData === 'function') loadRealData().catch(() => {}); if (p) livePaidEnter({ ...p, status: 'confirme' });
+  } catch (err) { if (err.status !== 409) GP_SENT.delete(d.token); st.style.color = 'var(--coral)'; st.textContent = err.message; showToast(err.message); }
+});
+// Achat payé pendant une coupure : retrouvé à l'ouverture et au retour dans l'application.
+if (GPAY) { const again = () => { if (CREATOR_TOKEN && !document.hidden) EajiNative.billingPending(); }; setTimeout(again, 6000); document.addEventListener('visibilitychange', () => setTimeout(again, 1500)); }
+
+// ==================== 🌐 Zando : vendeurs et livreurs ====================
+let ZD = { me: null, tab: 'articles', cat: '', page: 0, items: [], couriers: [], orders: [], photos: [], pick: null };
+const ZD_CAT = { alimentation: '🥭 Alimentation', mode: '👗 Mode', telephones: '📱 Téléphones', electronique: '💻 Électronique', maison: '🛋️ Maison', beaute: '💄 Beauté', agriculture: '🌾 Agriculture', vehicules: '🚗 Véhicules', construction: '🧱 Construction', livres: '📚 Livres', enfants: '🧸 Enfants', artisanat: '🏺 Artisanat', autre: '📦 Autre' };
+const ZD_VEH = { pied: '🚶 À pied', velo: '🚲 Vélo', moto: '🏍️ Moto', voiture: '🚗 Voiture', camion: '🚚 Camion', bateau: '🚢 Bateau', avion: '✈️ Agence internationale' };
+const ZD_ST = { demande: '⏳ En attente de réponse', acceptee: '✅ Acceptée', en_route: '🛵 En route', livree: '📦 Remise', annulee: '🚫 Annulée', refusee: '❌ Refusée', litige: '⚠️ Problème en cours' };
+const zdPlace = (x) => [x.area, x.city, (COUNTRY_BY_CODE[x.countryCode] || {}).name].filter(Boolean).join(', ');
+const zdEl = (id) => document.getElementById(id), zdVal = (id) => (zdEl(id) ? zdEl(id).value.trim() : '');
+const zdOpts = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('');
+const zdCountries = (sel, all) => (all ? '<option value="">🌍 Tous les pays</option>' : '') + [...COUNTRIES].map((c) => [c[0], i18nName('region', c[0], c[1])]).sort((a, b) => a[1].localeCompare(b[1], I18N.lang || 'fr')).map((c) => `<option value="${c[0]}"${c[0] === sel ? ' selected' : ''}>${escapeHtml(c[1])}</option>`).join('');
+const zdCurs = (sel) => [...document.getElementById('prof-currency').options].map((o) => `<option value="${escapeHtml(o.value)}"${o.value === sel ? ' selected' : ''}>${escapeHtml(o.value)}</option>`).join('') || `<option>${escapeHtml(sel || 'USD')}</option>`;
+const zdMoney = (a, c) => (LOCAL_SYMBOLS[c] ? formatMoney(a, c) : new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(a) + ' ' + (c === 'USD' ? '$' : c === 'EUR' ? '€' : c));
+function zdSheet(html) { zdEl('zd-body').innerHTML = html; zdEl('zd-sheet').style.display = 'flex'; zdEl('zd-sheet').firstElementChild.scrollTop = 0; }
+function zdClose() { zdEl('zd-sheet').style.display = 'none'; zdEl('zd-body').innerHTML = ''; }
+function zdErr(t) { const e = zdEl('zd-err'); if (e) { e.textContent = t; e.style.display = t ? 'block' : 'none'; if (t && e.scrollIntoView) e.scrollIntoView({ block: 'center' }); } else if (t) showToast(t); }
+
+async function zdOpen(tab) {
+  if (!CREATOR_TOKEN) return;
+  if (tab) ZD.tab = tab;
+  try { ZD.me = await apiCall('/api/zando/me'); } catch (e) { zdEl('zd-list').innerHTML = `<p class="feed-empty">${escapeHtml(e.message)}</p>`; return; }
+  setMsgBadge('zando', ZD.me.waiting || 0);
+  if (!zdEl('zd-country').options.length) zdEl('zd-country').innerHTML = zdCountries('', true);
+  zdEl('zd-cats').innerHTML = `<button data-c="" onclick="zdCat('')">Tout</button>` + Object.entries(ZD_CAT).map(([k, v]) => `<button data-c="${k}" onclick="zdCat('${k}')">${escapeHtml(v)}</button>`).join('');
+  zdLoad();
+}
+function zdCat(c) { ZD.cat = c; zdLoad(); }
+function zdTab(t) { ZD.tab = t; zdLoad(); }
+let ZD_N = 0;
+async function zdLoad(more) {
+  const n = ++ZD_N, box = zdEl('zd-list'), t = ZD.tab, find = t === 'articles' || t === 'livreurs';
+  document.querySelectorAll('.zd-tabs button').forEach((b) => b.classList.toggle('sel', b.dataset.t === t));
+  document.querySelectorAll('.zd-cats button').forEach((b) => b.classList.toggle('sel', b.dataset.c === ZD.cat));
+  zdEl('zd-find').style.display = find ? 'grid' : 'none'; zdEl('zd-cats').style.display = t === 'articles' ? 'flex' : 'none';
+  const qs = `q=${encodeURIComponent(zdVal('pane-q'))}&country=${zdVal('zd-country')}&city=${encodeURIComponent(zdVal('zd-city'))}`;
+  try {
+    if (t === 'articles') {
+      ZD.page = more === true ? ZD.page + 1 : 0;
+      const d = await apiCall(`/api/zando/items?${qs}&category=${ZD.cat}&page=${ZD.page}`); if (n !== ZD_N) return;
+      ZD.items = ZD.page ? ZD.items.concat(d.items) : d.items;
+      box.innerHTML = ZD.items.length ? `<div class="zd-grid">${ZD.items.map(zdItemHtml).join('')}</div>${d.more ? '<button class="mini-btn" style="width:100%;margin-top:12px;padding:12px;" onclick="zdLoad(true)">Voir plus</button>' : ''}` : '<p class="feed-empty">Aucun article trouvé ici pour le moment.</p>';
+    } else if (t === 'livreurs') {
+      const d = await apiCall(`/api/zando/couriers?${qs}`); if (n !== ZD_N) return;
+      ZD.couriers = d.couriers;
+      box.innerHTML = d.couriers.map(zdCourierHtml).join('') || '<p class="feed-empty">Aucun livreur trouvé ici pour le moment.</p>';
+    } else if (t === 'commandes') {
+      const d = await apiCall('/api/zando/orders'); if (n !== ZD_N) return;
+      const q = plain(zdVal('pane-q')); ZD.orders = d.orders;
+      box.innerHTML = d.orders.filter((o) => !q || plain([o.number, o.itemTitle, o.dropoff, o.buyer && o.buyer.name, o.seller && o.seller.name, o.courier && o.courier.name].join(' ')).includes(q)).map(zdOrderHtml).join('') || '<p class="feed-empty">Aucune commande.</p>';
+    } else await zdMine(n);
+  } catch (e) { if (n === ZD_N) box.innerHTML = `<p class="feed-empty">${escapeHtml(e.message)}</p>`; }
+}
+function zdItemHtml(i) {
+  return `<button class="zd-item" onclick="zdItem('${escapeHtml(i.id)}')">${i.photos[0] ? `<img src="${escapeHtml(i.photos[0])}" alt="" loading="lazy">` : ''}<div><b translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</b><span translate="no">${escapeHtml(i.title)}</span><small translate="no">📍 ${escapeHtml(zdPlace(i))}</small></div></button>`;
+}
+function zdCourierHtml(c) {
+  return `<div class="zd-card"><div class="zd-line">${avatarHtml(c.name, c.photoUrl, 46)}<div><b translate="no">${escapeHtml(c.name)}</b> <span class="zd-ok">✓ Vérifié</span><br><span>${escapeHtml(ZD_VEH[c.vehicle] || '')}</span> · <span translate="no">📍 ${escapeHtml(zdPlace(c))}</span><br><small class="feed-type">${escapeHtml(i18nF('{0} livraison(s) faite(s)', c.deliveries))}${c.online ? ' · 🟢 ' + escapeHtml(i18nT('En ligne')) : ''}</small></div></div>
+    ${c.about ? `<p translate="no" style="margin:8px 0 0;">${escapeHtml(c.about)}</p>` : ''}
+    <div class="zd-acts"><button class="mini-btn" style="background:var(--gold);color:#1A1206;border-color:var(--gold);font-weight:700;" onclick="zdPickCourier('${escapeHtml(c.id)}')">${ZD.pick ? 'Choisir ce livreur' : '🛵 Demander une livraison'}</button>${rowActs(c.id, c.name, true)}</div></div>`;
+}
+async function zdItem(id) {
+  let i; try { i = (await apiCall('/api/zando/items/' + id)).item; } catch (e) { return showToast(e.message); }
+  ZD.cur = i; const local = i.priceLocal && i.priceLocal.currency !== i.currency ? ` <small class="feed-type" translate="no">≈ ${escapeHtml(zdMoney(i.priceLocal.amount, i.priceLocal.currency))}</small>` : '';
+  zdSheet(`<div class="zd-photos">${i.photos.map((u) => `<img src="${escapeHtml(u)}" alt="">`).join('')}</div>
+    <h3 style="margin:0;" translate="no">${escapeHtml(i.title)}</h3><p style="font-size:20px;font-weight:800;margin:4px 0;"><span translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</span>${local}</p>
+    <p class="feed-type" translate="no">📍 ${escapeHtml(zdPlace(i))}</p>${i.status === 'epuise' ? '<p class="zd-warn">Article épuisé pour le moment.</p>' : ''}
+    ${i.description ? `<p style="white-space:pre-wrap;font-size:14px;" translate="no">${escapeHtml(i.description)}</p>` : ''}
+    <div class="zd-card"><div class="zd-line">${avatarHtml(i.seller.name, i.seller.photoUrl, 42)}<div><b translate="no">${escapeHtml(i.seller.name)}</b> <span class="zd-ok">✓ Vérifié</span><br><small class="feed-type">${escapeHtml(i18nF('{0} vente(s) faite(s)', i.seller.sales))}</small></div>${i.mine ? '' : rowActs(i.seller.id, i.seller.name)}</div></div>
+    ${i.mine ? `<button class="mini-btn" style="width:100%;padding:12px;" onclick="zdItemForm(ZD.cur)">✏️ Modifier mon article</button>` : `<div style="display:flex;gap:8px;"><button class="mini-btn" style="flex:1;padding:12px;" onclick="zdAsk()">💬 Discuter</button>${i.status === 'actif' ? '<button class="primary-btn" style="flex:1;" onclick="zdOrder()">🛍️ Commander</button>' : ''}</div>
+    <button class="mini-btn" style="margin-top:12px;border:none;color:var(--muted);" onclick="zdReport()">🚩 Signaler cet article</button>`}`);
+}
+function zdAsk() { const i = ZD.cur; zdClose(); openConversation(i.seller.id, i.seller.name); const t = document.getElementById('dm-input'); t.value = i18nF('Bonjour, ton article « {0} » est-il encore disponible ?', i.title); growTa(t); }
+async function zdReport() { const r = window.prompt(i18nT('Pourquoi signaler cet article ?')); if (!r || !r.trim()) return; try { await apiCall(`/api/zando/items/${ZD.cur.id}/report`, { method: 'POST', body: { reason: r } }); showToast(i18nT('Merci. L\'équipe Eaji va vérifier.')); } catch (e) { showToast(e.message); } }
+
+// Commander un article (avec ou sans livreur), ou demander seulement une livraison.
+function zdPickCourier(id) { const c = ZD.couriers.find((x) => x.id === id); if (!c) return; const p = ZD.pick; ZD.pick = null; if (p) ZD.cur = p.item; zdOrder(c, p, !p); }
+function zdOrder(courier, keep, only) {
+  const i = only ? null : ZD.cur, k = keep || {}; ZD.courier = courier || null; ZD.only = Boolean(only);
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">${i ? 'Ma commande' : 'Demander une livraison'}</div>
+    ${i ? `<p><b translate="no">${escapeHtml(i.title)}</b> · <span translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</span></p><label class="field-label">Quantité</label><input class="field" id="zd-qty" type="number" min="1" max="1000" value="${escapeHtml(k.qty || '1')}">` : ''}
+    ${courier ? `<div class="zd-card"><div class="zd-line">${avatarHtml(courier.name, courier.photoUrl, 40)}<div><b translate="no">${escapeHtml(courier.name)}</b><br><span>${escapeHtml(ZD_VEH[courier.vehicle] || '')}</span></div>${i ? `<button class="mini-btn" onclick="zdOrder(null, zdKeep())">Enlever</button>` : ''}</div></div>
+      <label class="field-label">Prix de la livraison, convenu avec le livreur</label><div style="display:flex;gap:6px;"><input class="field" id="zd-fee" inputmode="decimal" style="flex:1;" value="${escapeHtml(k.fee || '')}">${i ? `<span class="field" style="width:auto;" translate="no">${escapeHtml(i.currency)}</span>` : `<select class="field" id="zd-cur" style="width:auto;">${zdCurs(ZD.me.currency)}</select>`}</div>`
+      : `<button class="mini-btn" style="width:100%;padding:12px;margin-bottom:10px;" onclick="zdFindCourier()">🛵 Ajouter un livreur</button><p class="feed-type" style="margin:-4px 0 10px;">Sans livreur : tu récupères l'article avec le vendeur, ou il te l'apporte.</p>`}
+    ${i ? '' : `<label class="field-label">Adresse où récupérer le colis</label><input class="field" id="zd-from" value="${escapeHtml(k.from || '')}">`}
+    <label class="field-label">Adresse de livraison (pays, ville, quartier, avenue)</label><input class="field" id="zd-to" value="${escapeHtml(k.to || '')}">
+    <label class="field-label">Message (facultatif)</label><textarea class="field" id="zd-note" rows="2" maxlength="500">${escapeHtml(k.note || '')}</textarea>
+    <label class="field-label">Paiement</label><select class="field" id="zd-pay"><option value="main">🤝 En face à face, à la remise</option>${ZD.me.walletPay ? `<option value="portefeuille"${k.pay === 'portefeuille' ? ' selected' : ''}>👛 Avec mon portefeuille Eaji (argent gardé jusqu'à la remise)</option>` : ''}</select>
+    <p class="zd-warn">🛡️ Ne paie jamais avant d'avoir vu l'article. Donne ton code à 4 chiffres seulement quand tu as l'article en main.</p>
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="zdSendOrder()">Envoyer la commande</button>`);
+}
+const zdKeep = () => ({ item: ZD.cur, qty: zdVal('zd-qty'), fee: zdVal('zd-fee'), to: zdVal('zd-to'), note: zdVal('zd-note'), pay: zdVal('zd-pay') });
+function zdFindCourier() { ZD.pick = zdKeep(); zdClose(); document.getElementById('pane-q').value = ''; zdTab('livreurs'); showToast(i18nT('Choisis un livreur dans la liste.')); }
+async function zdSendOrder() {
+  zdErr(''); const b = zdEl('zd-go'); b.disabled = true;
+  try {
+    const d = await apiCall('/api/zando/orders', { method: 'POST', body: { itemId: ZD.only ? undefined : ZD.cur.id, quantity: zdVal('zd-qty') || 1, courierId: ZD.courier ? ZD.courier.id : undefined, courierFee: zdVal('zd-fee').replace(',', '.'), currency: zdVal('zd-cur') || undefined,
+      pickup: zdVal('zd-from'), dropoff: zdVal('zd-to'), note: zdVal('zd-note'), payment: zdVal('zd-pay') } });
+    zdClose(); showToast(i18nF('Commande {0} envoyée.', d.number)); zdTab('commandes');
+  } catch (e) { zdErr(e.message); b.disabled = false; }
+}
+function zdOrderHtml(o) {
+  const btn = (a, l, cls) => `<button class="mini-btn ${cls || ''}" onclick="zdAct('${escapeHtml(o.id)}', '${a}')">${l}</button>`, acts = [], live = ['demande', 'acceptee', 'en_route'].includes(o.status), gold = '" style="background:var(--gold);color:#1A1206;border-color:var(--gold);font-weight:700;';
+  const mineOk = o.role === 'vendeur' ? o.sellerOk : o.courierOk, carrier = o.role === 'livreur' || (o.role === 'vendeur' && !o.courier), paidOk = o.payment !== 'portefeuille' || o.paid;
+  if (o.role !== 'acheteur' && o.status === 'demande' && mineOk === null) acts.push(btn('accepter', '✅ Accepter', gold), btn('refuser', '❌ Refuser', 'danger'));
+  if (o.role === 'acheteur' && o.status === 'acceptee' && !paidOk) acts.push(btn('payer', '👛 Payer avec mon portefeuille', gold));
+  if (carrier && o.status === 'acceptee' && paidOk) acts.push(btn('en_route', '🛵 Je suis en route', gold));
+  if (carrier && ['acceptee', 'en_route'].includes(o.status) && paidOk) acts.push(btn('livrer', '🔢 Entrer le code de l\'acheteur'));
+  if (o.role === 'acheteur' && ['acceptee', 'en_route'].includes(o.status) && paidOk) acts.push(btn('recu', '📦 J\'ai bien reçu', gold));
+  if (['demande', 'acceptee'].includes(o.status) && (o.role === 'acheteur' || mineOk)) acts.push(btn('annuler', 'Annuler', 'danger'));
+  if (['acceptee', 'en_route'].includes(o.status) || (o.status === 'livree' && !o.dispute && Date.now() - new Date(o.deliveredAt) < 6048e5)) acts.push(btn('probleme', '⚠️ Signaler un problème'));
+  const who = (p, l) => (p && p.id !== CREATOR_ID ? `<div class="zd-line" style="margin-top:8px;">${avatarHtml(p.name, p.photoUrl, 34)}<div><small class="feed-type">${l}</small><br><b translate="no">${escapeHtml(p.name)}</b></div>${rowActs(p.id, p.name, true)}</div>` : '');
+  return `<div class="zd-card" data-id="${escapeHtml(o.id)}"><div class="zd-line">${o.photoUrl ? `<img src="${escapeHtml(o.photoUrl)}" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;">` : '<span style="font-size:30px;">🛵</span>'}
+    <div><b>${o.itemTitle ? `<span translate="no">${escapeHtml(o.itemTitle)}${o.quantity > 1 ? ' × ' + o.quantity : ''}</span>` : 'Livraison'}</b><br><span>${ZD_ST[o.status]}</span><br><small class="feed-type" translate="no">${escapeHtml(o.number)} · ${escapeHtml(msgWhen(o.createdAt))}</small></div></div>
+    <div style="margin-top:8px;">${o.itemTotal ? `Article : <b translate="no">${escapeHtml(zdMoney(o.itemTotal, o.currency))}</b><br>` : ''}${o.courier ? `Livraison : <b translate="no">${escapeHtml(zdMoney(o.courierFee, o.currency))}</b><br>` : ''}<span>${o.payment === 'portefeuille' ? (o.status === 'annulee' || o.status === 'refusee' ? 'Portefeuille Eaji' : o.status === 'livree' ? '👛 Payée avec le portefeuille' : o.paid ? '🔒 Payée : argent gardé par Eaji jusqu\'à la remise' : '👛 À payer avec le portefeuille') : '🤝 Paiement en face à face'}</span></div>
+    ${o.pickup ? `<div><small class="feed-type">Récupérer à :</small> <span translate="no">${escapeHtml(o.pickup)}</span></div>` : ''}<div><small class="feed-type">Livrer à :</small> <span translate="no">${escapeHtml(o.dropoff)}</span></div>${o.note ? `<div translate="no">💬 ${escapeHtml(o.note)}</div>` : ''}
+    ${o.code && ['acceptee', 'en_route'].includes(o.status) ? `<div class="zd-code" translate="no">${escapeHtml(o.code)}</div><p class="feed-type" style="text-align:center;">Donne ce code seulement quand tu as l'article en main.</p>` : ''}
+    ${o.adminNote ? `<p class="zd-warn" translate="no">⚖️ ${escapeHtml(o.adminNote)}</p>` : o.dispute ? '<p class="zd-warn">L\'équipe Eaji étudie le problème signalé.</p>' : ''}
+    ${who(o.seller, 'Vendeur')}${who(o.courier, 'Livreur')}${who(o.buyer, 'Acheteur')}${acts.length ? `<div class="zd-acts">${acts.join('')}</div>` : ''}</div>`;
+}
+async function zdAct(id, a) {
+  const o = ZD.orders.find((x) => x.id === id), body = {}; if (!o) return;
+  if (a === 'livrer') { const c = window.prompt(i18nT('Code à 4 chiffres donné par l\'acheteur :')); if (!c) return; body.code = c.trim(); }
+  if (a === 'probleme') { const r = window.prompt(i18nT('Explique le problème : l\'équipe Eaji va l\'étudier.')); if (!r) return; body.reason = r; }
+  if (a === 'recu' && !window.confirm(i18nT('Tu as bien l\'article en main, et il est correct ?'))) return;
+  if (a === 'annuler' && !window.confirm(i18nT('Annuler cette commande ?'))) return;
+  if (a === 'payer' && !window.confirm(i18nF('Payer {0} avec ton portefeuille ? Eaji garde l\'argent jusqu\'à la remise.', formatMoney(o.totalUsd, 'USD')))) return;
+  try { await apiCall(`/api/zando/orders/${id}/${a}`, { method: 'POST', body, pin: a === 'payer' }); } catch (e) { showToast(e.message); }
+  zdLoad(); apiCall('/api/zando/me').then((m) => { ZD.me = m; setMsgBadge('zando', m.waiting || 0); }).catch(() => {});
+}
+
+// Mon espace : devenir vendeur ou livreur, mes articles.
+async function zdMine(n) {
+  const box = zdEl('zd-list'), p = ZD.me.partner; let h = '';
+  if (!p) h = `<div class="zd-card"><b style="font-size:16px;">Vends tes articles ou livre des colis</b><p>Tu gagnes de l'argent à chaque vente ou livraison. Pour éviter les arnaques, l'équipe Eaji vérifie chaque vendeur et chaque livreur.</p><button class="primary-btn" onclick="zdPartnerForm()">Devenir vendeur ou livreur</button></div>`;
+  else {
+    const role = [p.seller && 'Vendeur', p.courier && 'Livreur'].filter(Boolean).map((x) => `<span>${x}</span>`).join(' · ');
+    h = `<div class="zd-card"><b>${role}</b><br><span>${{ en_attente: '⏳ Tes documents sont en cours de vérification par l\'équipe Eaji.', verifie: '✅ Espace validé', rejete: '❌ Demande refusée', suspendu: '⛔ Espace suspendu' }[p.status]}</span>${p.adminNote ? `<br><span translate="no">${escapeHtml(p.adminNote)}</span>` : ''}
+      ${p.status === 'rejete' ? '<div class="zd-acts"><button class="mini-btn" onclick="zdPartnerForm()">Renvoyer ma demande</button></div>' : ''}
+      ${p.status === 'verifie' && p.courier ? `<label class="zd-check"><input type="checkbox" ${p.available ? 'checked' : ''} onchange="zdAvail(this)"> <span>Je suis disponible pour livrer</span></label>` : ''}
+      ${p.status === 'verifie' && !(p.courier && p.seller) ? `<div class="zd-acts"><button class="mini-btn" onclick="zdAlso(${p.seller ? "'courier'" : "'seller'"})">${p.seller ? 'Devenir aussi livreur' : 'Devenir aussi vendeur'}</button></div>` : ''}</div>`;
+    if (p.seller && p.status === 'verifie') {
+      const d = await apiCall('/api/zando/my-items'); if (n !== ZD_N) return; ZD.mine = d.items;
+      h += `<button class="primary-btn" style="margin-bottom:12px;" onclick="zdItemForm()">➕ Mettre un article en vente</button>` + (d.items.map((i) => `<div class="zd-card"><div class="zd-line">${i.photos[0] ? `<img src="${escapeHtml(i.photos[0])}" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;">` : ''}<div><b translate="no">${escapeHtml(i.title)}</b><br><span translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</span> · <span>${{ actif: 'En vente', epuise: 'Épuisé', retire: 'Retiré par l\'équipe Eaji' }[i.status]}</span></div></div>
+        ${i.status === 'retire' ? '' : `<div class="zd-acts"><button class="mini-btn" onclick="zdItemForm(ZD.mine.find((x) => x.id === '${escapeHtml(i.id)}'))">Modifier</button><button class="mini-btn" onclick="zdStock('${escapeHtml(i.id)}', '${i.status === 'actif' ? 'epuise' : 'actif'}')">${i.status === 'actif' ? 'Marquer épuisé' : 'Remettre en vente'}</button><button class="mini-btn danger" onclick="zdDel('${escapeHtml(i.id)}')">Supprimer</button></div>`}</div>`).join('') || '<p class="feed-empty">Aucun article en vente.</p>');
+    }
+  }
+  if (n === ZD_N) box.innerHTML = h;
+}
+function zdAlso(r) {
+  if (r === 'seller') return zdAlsoGo({ seller: true });
+  zdSheet(`<label class="field-label">Moyen de livraison</label><select class="field" id="zp-veh">${zdOpts(ZD_VEH, 'moto')}</select><button class="primary-btn" onclick="zdAlsoGo({ courier: true, vehicle: zdVal('zp-veh') })">Devenir aussi livreur</button>`);
+}
+async function zdAlsoGo(body) { try { await apiCall('/api/zando/partner', { method: 'PATCH', body }); } catch (e) { return showToast(e.message); } zdClose(); zdOpen('moi'); }
+async function zdAvail(c) { try { await apiCall('/api/zando/partner', { method: 'PATCH', body: { available: c.checked } }); } catch (e) { c.checked = !c.checked; showToast(e.message); } }
+async function zdStock(id, status) { try { await apiCall('/api/zando/items/' + id, { method: 'PATCH', body: { status } }); } catch (e) { showToast(e.message); } zdLoad(); }
+async function zdDel(id) { if (!window.confirm(i18nT('Supprimer cet article ?'))) return; try { await apiCall('/api/zando/items/' + id, { method: 'DELETE' }); } catch (e) { showToast(e.message); } zdLoad(); }
+// Photo réduite avant l'envoi (moins de mégas) ; les photos déjà en ligne d'un article gardent leur clé.
+async function zdShrink(file) {
+  try { const b = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    const j = await canvasToJpeg(c, 0.85); return j ? new File([j], 'photo.jpg', { type: 'image/jpeg' }) : file; } catch (e) { return file; }
+}
+function zdPhotosHtml() { return ZD.photos.map((p, k) => `<span><img src="${escapeHtml(p.url)}" alt=""><button aria-label="Enlever" onclick="ZD.photos.splice(${k}, 1);zdEl('zd-thumbs').innerHTML = zdPhotosHtml()">✕</button></span>`).join(''); }
+async function zdAddPhotos(input) { for (const f of [...input.files].slice(0, 6 - ZD.photos.length)) { if (!f.type.startsWith('image/')) continue; const s = await zdShrink(f); ZD.photos.push({ file: s, url: URL.createObjectURL(s) }); } input.value = ''; zdEl('zd-thumbs').innerHTML = zdPhotosHtml(); }
+const zdKeyOf = (u) => { try { return decodeURIComponent(new URL(u).pathname).split('/').slice(-2).join('/'); } catch (e) { return ''; } };
+function zdItemForm(i) {
+  ZD.edit = i || null; ZD.photos = i ? i.photos.map((u) => ({ url: u, key: zdKeyOf(u) })) : []; const p = ZD.me.partner, v = i || { city: p.city, area: p.area, countryCode: p.countryCode, currency: ZD.me.currency, category: 'autre' };
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">${i ? 'Modifier mon article' : 'Mettre un article en vente'}</div>
+    <label class="field-label">Photos (6 au maximum)</label><div class="zd-thumbs" id="zd-thumbs">${zdPhotosHtml()}</div><input class="field" type="file" accept="image/*" multiple onchange="zdAddPhotos(this)">
+    <label class="field-label">Nom de l'article</label><input class="field" id="zf-title" maxlength="100" value="${escapeHtml(v.title || '')}">
+    <label class="field-label">Prix</label><div style="display:flex;gap:6px;"><input class="field" id="zf-price" inputmode="decimal" style="flex:1;" value="${escapeHtml(v.price || '')}"><select class="field" id="zf-cur" style="width:auto;">${zdCurs(v.currency)}</select></div>
+    <label class="field-label">Catégorie</label><select class="field" id="zf-cat">${zdOpts(ZD_CAT, v.category)}</select>
+    <label class="field-label">Description</label><textarea class="field" id="zf-desc" rows="3" maxlength="2000">${escapeHtml(v.description || '')}</textarea>
+    <label class="field-label">Pays</label><select class="field" id="zf-cc">${zdCountries(v.countryCode)}</select><label class="field-label">Ville</label><input class="field" id="zf-city" value="${escapeHtml(v.city || '')}"><label class="field-label">Commune ou quartier</label><input class="field" id="zf-area" value="${escapeHtml(v.area || '')}">
+    <p class="zd-warn">Interdits : armes, drogues, médicaments, alcool, tabac, animaux protégés, objets volés ou contrefaits, contenus sexuels.</p>
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="zdSaveItem()">${i ? 'Enregistrer' : 'Mettre en vente'}</button>`);
+}
+async function zdSaveItem() {
+  const b = zdEl('zd-go'), txt = b.textContent; zdErr(''); b.disabled = true; b.textContent = i18nT('Envoi en cours…');
+  try {
+    for (const p of ZD.photos) if (!p.key) { if (await checkNudity(p.file, () => {}) === 'bloque') throw new Error(NUDITY_BLOCKED_MESSAGE); p.key = await uploadPrivate(p.file, 'article.jpg'); }
+    await apiCall('/api/zando/items' + (ZD.edit ? '/' + ZD.edit.id : ''), { method: ZD.edit ? 'PATCH' : 'POST', body: { title: zdVal('zf-title'), price: zdVal('zf-price').replace(/\s/g, '').replace(',', '.'), currency: zdVal('zf-cur'), category: zdVal('zf-cat'), description: zdVal('zf-desc'), countryCode: zdVal('zf-cc'), city: zdVal('zf-city'), area: zdVal('zf-area'), photos: ZD.photos.map((p) => p.key) } });
+    zdClose(); showToast(i18nT('Article enregistré ✓')); zdTab('moi');
+  } catch (e) { zdErr(e.message); b.disabled = false; b.textContent = txt; }
+}
+let ZD_SELF = null;
+function zdPartnerForm() {
+  const m = ZD.me, p = m.partner || {}, idv = m.identityVerified; ZD_SELF = null;
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">Devenir vendeur ou livreur</div>
+    <label class="zd-check"><input type="checkbox" id="zp-seller" ${p.seller ? 'checked' : ''}> <span>🛍️ Je veux vendre des articles</span></label>
+    <label class="zd-check"><input type="checkbox" id="zp-courier" ${p.courier ? 'checked' : ''} onchange="zdEl('zp-veh-box').style.display = this.checked ? 'block' : 'none'"> <span>🛵 Je veux livrer des colis (personne ou agence)</span></label>
+    <div id="zp-veh-box" style="display:${p.courier ? 'block' : 'none'};"><label class="field-label">Moyen de livraison</label><select class="field" id="zp-veh">${zdOpts(ZD_VEH, p.vehicle || 'moto')}</select><label class="zd-check"><input type="checkbox" id="zp-abroad" ${p.shipsAbroad ? 'checked' : ''}> <span>Je livre aussi vers d'autres pays</span></label></div>
+    <label class="field-label">Nom de la boutique ou de l'agence (facultatif)</label><input class="field" id="zp-biz" maxlength="80" value="${escapeHtml(p.businessName || '')}">
+    <label class="field-label">Présentation (facultatif)</label><input class="field" id="zp-about" maxlength="300" value="${escapeHtml(p.about || '')}">
+    <label class="field-label">Pays</label><select class="field" id="zp-cc">${zdCountries(p.countryCode || m.countryCode)}</select><label class="field-label">Ville</label><input class="field" id="zp-city" value="${escapeHtml(p.city || m.city || '')}"><label class="field-label">Commune ou quartier</label><input class="field" id="zp-area" value="${escapeHtml(p.area || '')}">
+    <div class="section-title" style="color:var(--text);">🔒 Vérification</div><p class="feed-type" style="font-size:12px;">Ces informations servent seulement à la vérification. Elles ne sont vues que par l'équipe Eaji, jamais par les autres utilisateurs.</p>
+    <label class="field-label">Numéro de téléphone</label><input class="field" id="zp-phone" inputmode="tel" placeholder="+243…">
+    ${idv ? '<p class="zd-ok">✓ Ton identité est déjà vérifiée par Eaji</p>' : `<label class="field-label">Nom complet, comme sur la pièce</label><input class="field" id="zp-name"><label class="field-label">Date de naissance</label><input class="field" id="zp-birth" type="date"><label class="field-label">Type de pièce</label><select class="field" id="zp-type">${zdOpts(m.idTypes)}</select><label class="field-label">Numéro de la pièce</label><input class="field" id="zp-num">
+      <label class="field-label">Photo de la pièce (recto)</label><input class="field" id="zp-front" type="file" accept="image/*"><label class="field-label">Photo de la pièce (verso)</label><input class="field" id="zp-back" type="file" accept="image/*">
+      <label class="field-label">Photo de ton visage</label><button class="mini-btn" id="zp-self" style="width:100%;padding:12px;margin-bottom:10px;" onclick="zdSelfie()">📸 Prendre une photo</button>`}
+    <label class="field-label">Adresse 1, comme sur la pièce</label><input class="field" id="zp-a1" placeholder="N°, avenue, quartier, commune"><label class="field-label">Adresse 2</label><input class="field" id="zp-a2" placeholder="N°, avenue, quartier, commune">
+    <label class="field-label">Ces adresses sont sur la pièce de</label><select class="field" id="zp-own" onchange="zdEl('zp-g').style.display = this.value === 'responsable' ? 'block' : 'none'"><option value="moi">Moi</option><option value="responsable">Mon responsable</option></select>
+    <div id="zp-g" style="display:none;"><label class="field-label">Nom complet du responsable</label><input class="field" id="zp-gname"><label class="field-label">Téléphone du responsable</label><input class="field" id="zp-gphone" inputmode="tel"><label class="field-label">Photo de la pièce du responsable</label><input class="field" id="zp-gid" type="file" accept="image/*"></div>
+    <label class="zd-check"><input type="checkbox" id="zp-ok"> <span>Ces informations sont vraies. En cas de vol ou d'arnaque, Eaji peut les donner aux autorités.</span></label>
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="zdSendPartner()">Envoyer pour vérification</button>`);
+}
+function zdSelfie() { openCamera((f) => { ZD_SELF = f; const b = zdEl('zp-self'); if (b) b.textContent = i18nT('✅ Photo prise'); }, { mode: 'photo', only: 'photo', facing: 'user' }); }
+async function zdSendPartner() {
+  zdErr(''); const f = (id) => (zdEl(id) && zdEl(id).files[0]) || null, idv = ZD.me.identityVerified, own = zdVal('zp-own'), b = zdEl('zd-go');
+  if (!zdEl('zp-seller').checked && !zdEl('zp-courier').checked) return zdErr(i18nT('Choisis : vendeur, livreur, ou les deux.'));
+  if (!idv && (!f('zp-front') || !ZD_SELF)) return zdErr(i18nT("Ajoute la photo de ta pièce d'identité et celle de ton visage."));
+  if (own === 'responsable' && !f('zp-gid')) return zdErr(i18nT('Ajoute la photo de la pièce de ton responsable.'));
+  if (!zdEl('zp-ok').checked) return zdErr(i18nT('Coche la dernière case pour confirmer que tes informations sont vraies.'));
+  b.disabled = true; b.textContent = i18nT('Envoi sécurisé…');
+  try {
+    const up = async (x, n) => (x ? uploadPrivate(await zdShrink(x), n) : null);
+    const body = { seller: zdEl('zp-seller').checked, courier: zdEl('zp-courier').checked, vehicle: zdVal('zp-veh'), shipsAbroad: zdEl('zp-abroad').checked, businessName: zdVal('zp-biz'), about: zdVal('zp-about'), countryCode: zdVal('zp-cc'), city: zdVal('zp-city'), area: zdVal('zp-area'),
+      phone: zdVal('zp-phone'), address1: zdVal('zp-a1'), address2: zdVal('zp-a2'), addressOwner: own, guardianName: zdVal('zp-gname'), guardianPhone: zdVal('zp-gphone') };
+    if (!idv) Object.assign(body, { fullName: zdVal('zp-name'), birthDate: zdVal('zp-birth'), idType: zdVal('zp-type'), idNumber: zdVal('zp-num'), idFrontKey: await up(f('zp-front'), 'identite-recto.jpg'), idBackKey: await up(f('zp-back'), 'identite-verso.jpg'), selfieKey: await up(ZD_SELF, 'selfie.jpg') });
+    if (own === 'responsable') body.guardianIdKey = await up(f('zp-gid'), 'responsable.jpg');
+    await apiCall('/api/zando/partner', { method: 'POST', body });
+    ZD_SELF = null; zdClose(); showToast(i18nT('Documents envoyés. Tu seras prévenu dès la vérification.')); zdOpen('moi');
+  } catch (e) { zdErr(e.message); b.disabled = false; b.textContent = i18nT('Envoyer pour vérification'); }
+}
+document.getElementById('theme-pref').value = storeGet('eaji_theme') || 'clair';
+</script>
+<div class="sheet" id="zd-sheet" onclick="if (event.target === this) zdClose()"><div class="sheet-card" style="max-height:92vh;"><div style="display:flex;justify-content:flex-end;margin:-6px 0 4px;"><button class="mini-btn" onclick="zdClose()">✕ Fermer</button></div><div id="zd-body"></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="sheet pin-sheet" id="pin-sheet" onclick="if (event.target === this) pinCancel()">
   <div class="sheet-card pin-card">
@@ -17480,6 +17996,11 @@ if (PLAY_APP) {
     <div id="pay-balance-box" style="display:none;margin:0 0 14px;">
       <button class="primary-btn" id="pay-balance-btn" onclick="payWithBalance()">Payer avec mon solde</button>
       <p class="feed-type" id="pay-balance-info" style="margin:6px 0 0;text-align:center;"></p>
+    </div>
+    <!-- Application Android : paiement Google Play -->
+    <div class="pay-method" id="pay-gp-box" style="display:none;">
+      <button class="primary-btn" id="pay-gp-btn" onclick="payWithGoogle()">Payer avec Google Play</button>
+      <p class="feed-type" id="pay-gp-info" style="margin:6px 0 0;text-align:center;"></p>
     </div>
     <!-- Mobile money : validé par le code secret de l'acheteur sur son téléphone (pawaPay) -->
     <div class="pay-method" id="pay-mm-box" style="display:none;">
