@@ -207,6 +207,7 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
     <div class="tab" data-target="v-moderation">Mod&eacute;ration</div>
     <div class="tab" data-target="v-identities">Identit&eacute;s</div>
     <div class="tab" data-target="v-zando">🌐 Zando</div>
+    <div class="tab" data-target="v-projets">🤝 Entrepreneurs</div>
     <div class="tab" data-target="v-broadcast">Annonces</div>
     <div class="tab" data-target="v-support">Support<span class="pill-count" id="sup-count" style="display:none;"></span></div>
     <div class="tab" data-target="v-rates">Tarifs</div>
@@ -419,6 +420,17 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
     </div>
     <p class="login-hint" id="zd-msg" style="margin:0 0 12px;text-align:left;"></p>
     <div id="zd-list"></div>
+  </section>
+
+  <!-- ENTREPRENEURS : cagnottes, projets signalés, établissements, sponsorisations -->
+  <section class="view" id="v-projets">
+    <div class="section-title">🤝 Entrepreneurs et cagnottes</div>
+    <p class="login-hint" style="margin:0 0 12px;text-align:left;">Avant d'ouvrir une cagnotte : lis le projet et son PDF, appelle le porteur, et v&eacute;rifie que le nom du titulaire du num&eacute;ro mobile money est bien le sien. L'argent va directement au porteur : Eaji ne le garde pas.</p>
+    <div class="filter-row" id="pj-filter">
+      <div class="ftab active" data-k="cagnottes">💰 Cagnottes</div><div class="ftab" data-k="signales">🚩 Projets signal&eacute;s</div><div class="ftab" data-k="profils">🏢 &Eacute;tablissements</div><div class="ftab" data-k="promo" id="pj-promo-tab">🚀 Sponsorisations</div>
+    </div>
+    <p class="login-hint" id="pj-msg" style="margin:0 0 12px;text-align:left;"></p>
+    <div id="pj-list"></div>
   </section>
 
   <!-- RÉMUNÉRATION MENSUELLE (administrateur principal uniquement) -->
@@ -2541,6 +2553,42 @@ async function rejectIdentity(btn) {
   loadIdentities();
 }
 
+// ==== 🤝 Entrepreneurs ====
+let PJ_K = 'cagnottes';
+document.querySelectorAll('#pj-filter .ftab').forEach((t) => t.addEventListener('click', () => { document.querySelectorAll('#pj-filter .ftab').forEach((x) => x.classList.toggle('active', x === t)); PJ_K = t.dataset.k; loadProjets(); }));
+async function loadProjets() {
+  const msg = document.getElementById('pj-msg'), box = document.getElementById('pj-list'), e = (v) => escapeHtml(String(v == null ? '' : v)), card = 'border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;'; msg.textContent = 'Chargement…';
+  document.getElementById('pj-promo-tab').style.display = ADMIN_ROLE === 'admin_principal' ? '' : 'none';
+  const img = (u) => (u ? `<img src="${e(u)}" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:10px;flex:none;">` : ''), usd = (n) => Number(n || 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' $';
+  try {
+    if (PJ_K === 'promo') {
+      const d = await adminApi('/api/admin/promo'), ST = { active: '✅ En cours', pause: '⏸ En pause', finie: '🏁 Terminée', budget: '💵 Sans budget', cachee: '⏳ Pas encore visible' };
+      box.innerHTML = `<div style="${card}"><b>Budgets payés : ${usd(d.paid)}</b> · Budgets offerts : ${usd(d.gifted)}</div>` + d.campaigns.map((c) => `<div style="${card}"><b>${e(c.title)}</b> · ${{ article: 'Article', projet: 'Projet', cagnotte: 'Cagnotte' }[c.kind]} · ${ST[c.state]}<div class="small">${e(c.owner)} · ${usd(c.daily)} par jour · ${c.days ? c.days + ' jour(s)' : 'en continu'} · ${c.countries.length ? e(c.countries.join(', ')) : 'International'}</div><div class="small">${c.displays} affichages · ${c.people} personnes · ${c.clicks} ouvertures · dépensé ${usd(c.spent)}</div><div style="margin-top:8px;"><button class="btn approve" onclick="promoGift('${e(c.ownerId)}')">🎁 Offrir un budget</button></div></div>`).join('');
+      msg.textContent = d.campaigns.length ? '' : 'Aucune sponsorisation pour le moment.'; return;
+    }
+    const d = await adminApi('/api/admin/projets');
+    if (PJ_K === 'cagnottes') box.innerHTML = d.funds.map((f) => `<div style="${card}"><div style="display:flex;gap:12px;">${img(f.cover)}<div style="min-width:0;"><b>${e(f.title)}</b> · ${f.status === 'en_attente' ? '⏳ À vérifier' : '✅ Ouverte'}<div class="small">${e(f.owner)}${f.verified ? ' · ✓ identité vérifiée' : ''}</div><div>Objectif : <b>${e(f.goal)} ${e(f.currency)}</b> · reçu ${usd(f.gotUsd)} (${f.people})</div><div class="small">Argent envoyé à : <b>${e(f.operator)} ${e(f.number)}</b>, ${e(f.holder)}</div></div></div><p style="white-space:pre-wrap;margin:8px 0;">${e(f.about)}</p>
+        <div>${f.pdfUrl ? `<a class="btn approve" href="${e(f.pdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">📄 Lire le PDF</a> ` : ''}${f.status === 'en_attente' ? `<button class="btn approve" onclick="pjFund('${e(f.id)}', 'approve')">Ouvrir la cagnotte</button> <button class="btn remove" onclick="pjFund('${e(f.id)}', 'reject')">Refuser</button>` : `<button class="btn remove" onclick="pjFund('${e(f.id)}', 'close')">Fermer la cagnotte</button>`}</div></div>`).join('');
+    else if (PJ_K === 'signales') box.innerHTML = d.reports.map((r) => `<div style="${card}"><b>${e(r.title)}</b><div class="small">${e(r.owner)}</div><div>🚩 ${r.reasons.map(e).join(' · ')}</div><div style="margin-top:10px;"><button class="btn remove" onclick="pjAct('${e(r.id)}', 'remove', true)">Retirer le projet</button> <button class="btn approve" onclick="pjAct('${e(r.id)}', 'keep')">Garder</button></div></div>`).join('');
+    else box.innerHTML = d.profils.map((p) => `<div style="${card}"><div style="display:flex;gap:12px;">${img(p.photoUrl)}<div style="min-width:0;"><b>${e(p.name)}</b> · ${[p.owner && 'Porteur de projet', p.funder && 'Bailleur'].filter(Boolean).join(' et ')}${p.verified ? ' · ✓ identité vérifiée' : ''}${p.status === 'suspendu' ? ' · ⛔ Suspendu' : ''}<div class="small">${e(p.city)}, ${e(p.countryCode)} · ${e(p.phone)} · ${e(p.email)} · ${p.projects} projet(s)</div><p style="white-space:pre-wrap;margin:6px 0 0;">${e(p.about)}</p></div></div>
+        <div style="margin-top:10px;">${p.status === 'suspendu' ? `<button class="btn approve" onclick="pjAct('${e(p.id)}', 'restore')">Rétablir</button>` : `<button class="btn remove" onclick="pjAct('${e(p.id)}', 'suspend', true)">Suspendre</button>`}${ADMIN_ROLE === 'admin_principal' && p.owner ? ` <button class="btn approve" onclick="promoGift('${e(p.id)}')">🎁 Offrir un budget de sponsorisation</button>` : ''}</div></div>`).join('');
+    msg.textContent = box.innerHTML ? '' : 'Rien à traiter ici.';
+  } catch (x) { msg.textContent = x.message; }
+}
+async function pjPost(path, body) { try { await adminApi(path, { method: 'POST', body: body || {} }); } catch (x) { document.getElementById('pj-msg').textContent = x.message; return; } loadProjets(); }
+function pjFund(id, d) {
+  let note = '';
+  if (d === 'approve' && !window.confirm('Tu as lu le projet, appelé le porteur, et le titulaire du numéro mobile money est bien lui ?')) return;
+  if (d !== 'approve') { note = window.prompt('Raison (envoyée au porteur) :'); if (!note) return; }
+  pjPost(`/api/admin/projets/${id}/cagnotte/${d}`, { note });
+}
+function pjAct(id, d, ask) { let note = ''; if (ask) { note = window.prompt('Raison (envoyée à la personne) :'); if (!note) return; } pjPost(`/api/admin/projets/${id}/${d}`, { note }); }
+async function promoGift(id) {
+  const a = Number(String(window.prompt('Budget offert, en dollars (1 $ = 2 000 affichages au plus) :', '5') || '').replace(',', '.')); if (!a) return;
+  try { await adminApi('/api/admin/promo/offrir', { method: 'POST', body: { creatorId: id, amount: a } }); window.alert('Budget de ' + a + ' $ offert. La personne est prévenue.'); } catch (x) { window.alert(x.message); }
+  if (document.getElementById('v-projets').classList.contains('active')) loadProjets();
+}
+
 // ==== 🌐 Zando ====
 let ZD_FILTER = 'en_attente';
 document.querySelectorAll('#zd-filter .ftab').forEach((t) => t.addEventListener('click', () => { document.querySelectorAll('#zd-filter .ftab').forEach((x) => x.classList.toggle('active', x === t)); ZD_FILTER = t.dataset.status; loadZando(); }));
@@ -2560,7 +2608,7 @@ async function loadZando() {
     box.innerHTML = partners.map((p) => `<div style="${card}"><div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">${img(p.selfieUrl, 'Visage')}${img(p.idFrontUrl, 'Pièce — recto')}${img(p.idBackUrl, 'Pièce — verso')}${img(p.guardianIdUrl, 'Pièce du responsable')}</div>
       <div><b>${e(p.full_name)}</b> · ${[p.is_seller && '🛍️ Vendeur', p.is_courier && '🛵 Livreur (' + e(p.vehicle) + ')'].filter(Boolean).join(' · ')}${p.business_name ? ' · ' + e(p.business_name) : ''}</div><div class="small">Compte : ${e(p.account_name)} · ${e(p.email)} · ${e(p.account_phone)} — Téléphone donné : <b>${e(p.phone)}</b></div>
       <div class="small">${e(p.idTypeLabel)} n° <b>${e(p.id_number)}</b> · né(e) le ${fmtDate(p.birth_date)}</div><div class="small">Adresse 1 : ${e(p.address1)}<br>Adresse 2 : ${e(p.address2)}<br>${e([p.area, p.city, p.country_code].filter(Boolean).join(', '))} · adresses ${p.address_owner === 'responsable' ? `du responsable : <b>${e(p.guardian_name)}</b>, ${e(p.guardian_phone)}` : 'à son nom'}</div>${p.admin_note ? `<div class="small">Note : ${e(p.admin_note)}</div>` : ''}
-      <div style="margin-top:10px;">${{ en_attente: `<button class="btn approve" onclick="zdDecide('${e(p.creator_id)}', 'approve')">Valider</button> <button class="btn remove" onclick="zdDecide('${e(p.creator_id)}', 'reject')">Refuser</button>`, verifie: `<button class="btn remove" onclick="zdDecide('${e(p.creator_id)}', 'suspend')">Suspendre</button>`, suspendu: `<button class="btn approve" onclick="zdDecide('${e(p.creator_id)}', 'restore')">Rétablir</button>`, rejete: '' }[p.status]}</div></div>`).join('');
+      <div style="margin-top:10px;">${{ en_attente: `<button class="btn approve" onclick="zdDecide('${e(p.creator_id)}', 'approve')">Valider</button> <button class="btn remove" onclick="zdDecide('${e(p.creator_id)}', 'reject')">Refuser</button>`, verifie: `<button class="btn remove" onclick="zdDecide('${e(p.creator_id)}', 'suspend')">Suspendre</button>${ADMIN_ROLE === 'admin_principal' && p.is_seller ? ` <button class="btn approve" onclick="promoGift('${e(p.creator_id)}')">🎁 Offrir un budget de sponsorisation</button>` : ''}`, suspendu: `<button class="btn approve" onclick="zdDecide('${e(p.creator_id)}', 'restore')">Rétablir</button>`, rejete: '' }[p.status]}</div></div>`).join('');
     msg.textContent = partners.length ? `${partners.length} dossier(s).` : 'Aucun dossier dans cette liste.';
   } catch (x) { msg.textContent = x.message; }
 }
@@ -2626,7 +2674,7 @@ const TAB_TASKS = {
   'v-creators': ['gerer_comptes_utilisateurs'], 'v-moderation': ['moderer_contenu'], 'v-watch': ['moderer_contenu'],
   'v-identities': ['gerer_comptes_utilisateurs', 'verifier_identites'], 'v-support': ['repondre_signalements'],
   'v-threats': ['gerer_comptes_utilisateurs', 'alertes_securite'], 'v-broadcast': ['envoyer_annonces'],
-  'v-zando': ['gerer_comptes_utilisateurs', 'verifier_identites'], 'v-advertise': ['gerer_annonceurs'], 'v-backgrounds': ['gerer_arriere_plans'],
+  'v-zando': ['gerer_comptes_utilisateurs', 'verifier_identites'], 'v-projets': ['gerer_comptes_utilisateurs', 'verifier_identites'], 'v-advertise': ['gerer_annonceurs'], 'v-backgrounds': ['gerer_arriere_plans'],
 };
 const PRINCIPAL_TABS = ['v-commissions', 'v-admins', 'v-payments', 'v-revenue', 'v-payouts', 'v-rates', 'v-finance', 'v-backup'];
 const hasTask = (k) => ADMIN_ROLE === 'admin_principal' || ADMIN_PERMS.includes(k);
@@ -2829,7 +2877,7 @@ function loadAdminData(){
 }
 
 const VIEW_LOADERS = { 'v-overview': loadOverview, 'v-creators': () => loadCreators(), 'v-broadcast': loadBroadcastView, 'v-rates': loadRates, 'v-backgrounds': loadBackgrounds, 'v-support': loadSupport, 'v-threats': loadThreats, 'v-watch': loadWatchView, 'v-finance': loadFinance, 'v-moderation': () => { loadReview(); loadReports(); }, 'v-admins': loadAdmins, 'v-commissions': loadFinances,
-  'v-payments': loadPaymentsView, 'v-identities': loadIdentities, 'v-zando': () => loadZando(), 'v-backup': () => loadAutoBackups(), 'v-revenue': loadRevenue, 'v-payouts': () => loadPayouts(), 'v-advertise': () => loadAdvertise() };
+  'v-payments': loadPaymentsView, 'v-identities': loadIdentities, 'v-zando': () => loadZando(), 'v-projets': () => loadProjets(), 'v-backup': () => loadAutoBackups(), 'v-revenue': loadRevenue, 'v-payouts': () => loadPayouts(), 'v-advertise': () => loadAdvertise() };
 VIEW_LOADERS['v-security'] = loadLoginSettings;
 // ==== 🤖 Agent Eaji ====
 const AG_KINDS = { blocage: '🛑 Blocage', masquage: '⏸️ Mise de côté', retrait: '🚫 Retrait (IA)', validation: '✅ Validée (IA)', suspension: '🔒 Compte suspendu' };

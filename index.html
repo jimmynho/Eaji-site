@@ -1337,6 +1337,40 @@ textarea.grow-ta.tp-live.tp-panel{text-shadow:0 1px 3px rgba(0,0,0,.85);color:#f
 .zd-warn{background:#FFF4E5;color:#7A3E00;border:1px solid #F5B36B;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:0 0 10px;}
 .zd-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:8px 0;}
 #zd-sheet .sheet-card{color:var(--text);}
+/* ===== Vraies images, articles et projets en grille, Entrepreneurs, sponsoriser, entretien vidéo ===== */
+.im{display:inline-block;width:1em;height:1em;vertical-align:-.16em;background:url(images-eaji.webp?v=1) calc(var(--c)*-1em) calc(var(--r)*-1em)/8em auto no-repeat;font-style:normal;flex:none;}
+.im-globe{--c:0;--r:0;}.im-accord{--c:1;--r:0;}.im-gens{--c:2;--r:0;}.im-boite0{--c:3;--r:0;}.im-boite1{--c:4;--r:0;}.im-tel{--c:5;--r:0;}.im-tel1{--c:6;--r:0;}.im-sacs{--c:7;--r:0;}.im-scooter{--c:0;--r:1;}.im-colis{--c:1;--r:1;}.im-bulle{--c:2;--r:1;}.im-moi{--c:3;--r:1;}.im-mangue{--c:4;--r:1;}.im-robe{--c:5;--r:1;}.im-mobile{--c:6;--r:1;}.im-pc{--c:7;--r:1;}.im-canape{--c:0;--r:2;}.im-beaute{--c:1;--r:2;}.im-epi{--c:2;--r:2;}.im-auto{--c:3;--r:2;}.im-brique{--c:4;--r:2;}.im-livres{--c:5;--r:2;}.im-ours{--c:6;--r:2;}.im-jarre{--c:7;--r:2;}.im-pied{--c:0;--r:3;}.im-velo{--c:1;--r:3;}.im-moto{--c:2;--r:3;}.im-camion{--c:3;--r:3;}.im-bateau{--c:4;--r:3;}.im-avion{--c:5;--r:3;}.im-idee{--c:6;--r:3;}.im-banque{--c:7;--r:3;}.im-immeuble{--c:0;--r:4;}.im-argent{--c:1;--r:4;}.im-video{--c:2;--r:4;}.im-fusee{--c:3;--r:4;}.im-pdf{--c:4;--r:4;}.im-micro{--c:5;--r:4;}.im-pin{--c:6;--r:4;}.im-ecrire{--c:7;--r:4;}.im-sante{--c:0;--r:5;}.im-ecole{--c:1;--r:5;}.im-energie{--c:2;--r:5;}.im-usine{--c:3;--r:5;}.im-art{--c:4;--r:5;}.im-calcul{--c:5;--r:5;}.im-homme{--c:6;--r:5;}.im-camera{--c:7;--r:5;}.im-dossier{--c:0;--r:6;}.im-cible{--c:1;--r:6;}.im-monde{--c:2;--r:6;}.im-calendrier{--c:3;--r:6;}.im-drapeau{--c:4;--r:6;}.im-cadeau{--c:5;--r:6;}.im-bouclier{--c:6;--r:6;}.im-billets{--c:7;--r:6;}
+.msg-tabs.msg-home{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+.msg-home .msg-tab{flex:0 0 calc((100% - 24px)/3);padding:14px 4px 12px;} .msg-home .msg-tab i.im{font-size:58px;}
+.pane-head span .im{font-size:30px;margin-inline-end:8px;}
+.call-btn .im,.voice-btn .im{font-size:22px;vertical-align:middle;}
+.zd-tabs{grid-template-columns:repeat(5,1fr);gap:4px;} .zd-tabs button{font-size:9.8px;letter-spacing:-.35px;padding:8px 0;} .zd-tabs button i.im{font-size:32px;} .zd-tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.zd-tabs .msg-tab-badge{top:-6px;right:-2px;} .zd-cats button{display:inline-flex;align-items:center;gap:5px;} .zd-cats .im{font-size:20px;}
+.zd-ok .im,.mini-btn .im,.primary-btn .im{font-size:1.35em;margin-inline-end:4px;vertical-align:-.28em;}
+.gi-new{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 12px;font-size:16px;}
+.cp-cell .gi-ad{position:absolute;top:6px;left:6px;font-size:10px;font-weight:700;background:var(--gold);color:#1A1206;border-radius:7px;padding:3px 6px;}
+.cp-cell.gi .cp-v{font-size:12px;font-weight:600;line-height:1.35;padding:26px 7px 6px;} .cp-cell.gi .cp-v b{display:block;font-size:14px;} .cp-cell.gi .cp-v span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cp-cell.gi .cp-txt.big .im{font-size:56px;}
+#zd-sheet.full{align-items:stretch;padding:0;} #zd-sheet.full .sheet-card{width:100%;max-width:640px;margin:0 auto;height:100%;max-height:none!important;border-radius:0;padding-top:calc(14px + env(safe-area-inset-top,0px));}
+.zd-photos{align-items:center;} .zd-photos:not(.n1) > *{height:44vh;} .zd-photos video{width:100%;max-height:60vh;object-fit:contain;flex:none;scroll-snap-align:center;border-radius:14px;background:#000;} .zd-photos.n1{overflow:hidden;}
+.md-n{text-align:center;color:var(--muted);font-size:12px;margin:-4px 0 8px;}
+.ct-big{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;} .ct-big button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:16px;padding:10px 2px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;} .ct-big .im{font-size:38px;}
+.fiche{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:var(--surface);} .fiche div{display:flex;gap:10px;align-items:center;padding:10px 12px;font-size:14px;line-height:1.4;} .fiche div + div{border-top:1px solid var(--line);} .fiche .im{font-size:26px;} .fiche small{display:block;color:var(--muted);font-size:11px;} .fiche span{min-width:0;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;}
+.md-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;} .md-pick .mini-btn{padding:12px 6px;text-align:center;position:relative;overflow:hidden;} .md-pick input{position:absolute;inset:0;opacity:0;font-size:60px;cursor:pointer;}
+.zd-thumbs i.vid{position:absolute;left:4px;bottom:4px;font-size:11px;font-style:normal;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 5px;}
+.pj-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;} .pj-roles button{border:2px solid var(--line);background:var(--surface);color:var(--text);border-radius:16px;padding:12px 4px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;} .pj-roles .im{font-size:46px;} .pj-roles button.sel{border-color:var(--gold);background:var(--surface2);}
+.pj-photo{display:flex;align-items:center;gap:12px;margin:0 0 12px;} .pj-photo > span{width:84px;height:84px;border-radius:50%;background:var(--surface2) center/cover no-repeat;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex:none;} .pj-photo > span .im{font-size:52px;} .pj-photo label .im{font-size:26px;} .pj-photo label{position:relative;overflow:hidden;} .pj-photo input{position:absolute;inset:0;opacity:0;font-size:60px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;} .chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:9px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;} .chips button.sel{background:var(--gold);border-color:var(--gold);color:#1A1206;} .chips .im{font-size:20px;}
+.jauge{height:12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin:8px 0;} .jauge i{display:block;height:100%;background:linear-gradient(90deg,#22b573,#0b8a4f);}
+.sp-day{display:flex;align-items:center;gap:12px;margin:0 0 4px;} .sp-day input[type=range]{flex:1;accent-color:#c98a00;height:34px;} .sp-day .field{width:92px;margin:0;text-align:center;font-size:18px;font-weight:800;}
+.sp-sum{border:2px solid var(--gold);border-radius:14px;padding:12px;margin:4px 0 12px;font-size:14px;line-height:1.6;} .sp-sum b{font-size:18px;}
+.sp-nb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:8px 0;} .sp-nb div{background:var(--surface2);border-radius:10px;padding:7px 2px;font-size:11px;} .sp-nb b{display:block;font-size:16px;}
+.dm-space{display:none;align-items:center;gap:6px;margin:-4px 0 8px;font-size:12.5px;font-weight:700;color:var(--on-gold);} .dm-space.on{display:flex;} .dm-space .im{font-size:22px;}
+.zd-card p.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;font-size:14px;}
+#gcall-tiles{display:none;width:100%;max-width:900px;flex:1;min-height:0;gap:6px;grid-template-columns:1fr;} .gcall.vid{justify-content:flex-start;gap:10px;padding:calc(56px + env(safe-area-inset-top,0px)) 10px calc(16px + env(safe-area-inset-bottom,0px));} .gcall.vid #gcall-tiles{display:grid;} .gcall.vid #gcall-tiles.n2{grid-template-rows:1fr 1fr;} .gcall.vid #gcall-tiles.n3{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;} .gcall.vid .gcall-people{display:none;} .gcall.vid .call-title{font-size:16px;} .gcall.vid #gcall-timer{font-size:15px;min-height:0;} .gcall.vid button{padding:11px 15px;}
+.gcall:not(.vid) .gc-v{display:none!important;}
+.gv{position:relative;border-radius:14px;overflow:hidden;background:#1c2030;min-height:0;min-width:0;} .gv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;} .gv.me video{transform:scaleX(-1);} .gv.me.arr video{transform:none;} .gv b{position:absolute;left:8px;bottom:6px;font-size:12px;background:rgba(0,0,0,.55);border-radius:8px;padding:2px 8px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .gv > i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;} .gv > i .im{font-size:84px;} .gv.on > i{display:none;} .gv:not(.on) video{visibility:hidden;}
+@media (orientation:landscape){.gcall.vid #gcall-tiles.n2{grid-template-rows:1fr;grid-template-columns:1fr 1fr;}}
 /* Mode sombre : choisi dans Profil */
 html.sombre{color-scheme:dark;--bg:#0E1016;--surface:#1B1E29;--surface2:#262B3B;--line:#343A4D;--text:#F3F1EB;--muted:#A3A9BA;--on-gold:#F3F1EB;--on-gold-muted:#B9BECB;
   --diamond:linear-gradient(135deg,#1D2130 0%,#1A1E2B 45%,#201F31 75%,#1B202D 100%);--diamond-edge:linear-gradient(120deg,#39415a,#4a6b80,#39415a,#5a4d80,#39415a);}
@@ -1496,7 +1530,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2026.12.30.1`, `i18n/${I18N.lang}.js?v=2026.12.30.1`];
+  const tries = [`lang-${I18N.lang}.js?v=2026.12.30.2`, `i18n/${I18N.lang}.js?v=2026.12.30.2`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -2251,7 +2285,7 @@ window.eajiLoader = (function () {
           <input class="field" id="kyc-back" type="file" accept="image/*" capture="environment">
           <label class="field-label">Photo de ton visage, prise en direct</label>
           <button class="mini-btn" onclick="openSelfieCamera()">📷 Ouvrir la caméra</button>
-          <div id="kyc-cam" style="display:none;"><video id="kyc-video" autoplay playsinline muted></video>
+          <div id="kyc-cam" style="display:none;"><video id="kyc-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" autoplay playsinline muted></video>
             <button class="mini-btn" style="display:block;margin:0 auto;" onclick="takeSelfie()">Prendre la photo</button></div>
           <img id="kyc-selfie-preview" alt="Photo du visage" style="display:none;">
           <p class="form-error" id="kyc-error" style="margin-top:8px;"></p>
@@ -2353,10 +2387,11 @@ window.eajiLoader = (function () {
         <div class="status-row" id="status-row"></div>
         <!-- Messages en 3 parties : messages, appels, groupes (groupes et contacts du téléphone) -->
         <div class="msg-tabs msg-home" id="msg-home">
-          <button class="msg-tab" data-pane="dm" onclick="showMsgPane('dm')"><i id="mic-dm">📫</i><b>Messages</b><em class="msg-tab-badge" id="mtab-dm"></em></button>
-          <button class="msg-tab" data-pane="calls" onclick="showMsgPane('calls')"><i id="mic-calls">☎️</i><b>Appels</b><em class="msg-tab-badge" id="mtab-calls"></em></button>
-          <button class="msg-tab" data-pane="groups" onclick="showMsgPane('groups')"><i>👥</i><b>Groupes</b><em class="msg-tab-badge" id="mtab-groups"></em></button>
-          <button class="msg-tab" data-pane="zando" onclick="showMsgPane('zando')"><i>🌐</i><b translate="no">Zando</b><em class="msg-tab-badge" id="mtab-zando"></em></button>
+          <button class="msg-tab" data-pane="dm" onclick="showMsgPane('dm')"><i id="mic-dm" class="im im-boite0"></i><b>Messages</b><em class="msg-tab-badge" id="mtab-dm"></em></button>
+          <button class="msg-tab" data-pane="calls" onclick="showMsgPane('calls')"><i id="mic-calls" class="im im-tel"></i><b>Appels</b><em class="msg-tab-badge" id="mtab-calls"></em></button>
+          <button class="msg-tab" data-pane="groups" onclick="showMsgPane('groups')"><i class="im im-gens"></i><b>Groupes</b><em class="msg-tab-badge" id="mtab-groups"></em></button>
+          <button class="msg-tab" data-pane="zando" onclick="showMsgPane('zando')"><i class="im im-globe"></i><b translate="no">Zando</b><em class="msg-tab-badge" id="mtab-zando"></em></button>
+          <button class="msg-tab" data-pane="projets" onclick="showMsgPane('projets')"><i class="im im-accord"></i><b>Entrepreneurs</b><em class="msg-tab-badge" id="mtab-projets"></em></button>
         </div>
         <div class="pane-top" id="pane-top">
           <div class="pane-head"><button onclick="showMsgPane('home')" aria-label="Retour">←</button><span id="pane-title"></span></div>
@@ -2406,10 +2441,16 @@ window.eajiLoader = (function () {
           </div>
         </div>
         <div class="msg-pane" id="msg-pane-zando" style="display:none;">
-          <div class="zd-tabs"><button data-t="articles" onclick="zdTab('articles')"><i>🛍️</i><span>Articles</span></button><button data-t="livreurs" onclick="zdTab('livreurs')"><i>🛵</i><span>Livreurs</span></button><button data-t="commandes" onclick="zdTab('commandes')"><i>📦</i><span>Commandes</span></button><button data-t="moi" onclick="zdTab('moi')"><i>👤</i><span>Mon espace</span></button></div>
+          <div class="zd-tabs"><button data-t="articles" onclick="zdTab('articles')"><i class="im im-sacs"></i><span>Articles</span></button><button data-t="messages" onclick="zdTab('messages')"><i class="im im-bulle"></i><span>Messages</span><em class="msg-tab-badge" id="spt-zando"></em></button><button data-t="livreurs" onclick="zdTab('livreurs')"><i class="im im-scooter"></i><span>Livreurs</span></button><button data-t="commandes" onclick="zdTab('commandes')"><i class="im im-colis"></i><span>Commandes</span></button><button data-t="moi" onclick="zdTab('moi')"><i class="im im-moi"></i><span>Mon espace</span></button></div>
           <div class="zd-find" id="zd-find"><select class="field" id="zd-country" onchange="zdLoad()"></select><input class="field" id="zd-city" placeholder="Ville, commune, quartier" oninput="paneSearch()"></div>
           <div class="zd-cats" id="zd-cats"></div>
           <div id="zd-list"></div>
+        </div>
+        <div class="msg-pane" id="msg-pane-projets" style="display:none;">
+          <div class="zd-tabs" id="pj-tabs"><button data-t="projets" onclick="pjTab('projets')"><i class="im im-idee"></i><span>Projets</span></button><button data-t="cagnottes" onclick="pjTab('cagnottes')"><i class="im im-argent"></i><span>Cagnottes</span></button><button data-t="bailleurs" onclick="pjTab('bailleurs')"><i class="im im-banque"></i><span>Bailleurs</span></button><button data-t="messages" onclick="pjTab('messages')"><i class="im im-bulle"></i><span>Messages</span><em class="msg-tab-badge" id="spt-projets"></em></button><button data-t="moi" onclick="pjTab('moi')"><i class="im im-immeuble"></i><span>Mon espace</span></button></div>
+          <div id="pj-find"><select class="field" id="pj-country" onchange="pjLoad()" style="margin:0 0 10px;"></select></div>
+          <div class="zd-cats" id="pj-cats"></div>
+          <div id="pj-list"></div>
         </div>
       </div>
       <div id="dm-thread-view" style="display:none;">
@@ -2417,19 +2458,20 @@ window.eajiLoader = (function () {
           <button class="follow-btn" style="margin-left:0;" onclick="closeConversation()">&larr; Retour</button>
           <span id="dm-title" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;" onclick="if (CHAT_GROUP_ID) openGroupInfo(); else if (dmContactId) openCreatorProfile(dmContactId)">Conversation</span>
           <button class="follow-btn add-btn dm-add" id="dm-add" style="display:none;" onclick="dmToggleFollow(this)">Ajouter</button>
-          <button class="call-btn" title="Appel audio" onclick="startCall('audio')">📞</button>
-          <button class="call-btn" id="dm-call-video" title="Appel vidéo" onclick="startCall('video')">🎥</button>
-          <button class="call-btn" id="dm-group-info" title="Membres du groupe" style="display:none;" onclick="openGroupInfo()">👥</button>
+          <button class="call-btn" title="Appel audio" onclick="startCall('audio')"><i class="im im-tel1"></i></button>
+          <button class="call-btn" id="dm-call-video" title="Appel vidéo" onclick="startCall('video')"><i class="im im-video"></i></button>
+          <button class="call-btn" id="dm-group-info" title="Membres du groupe" style="display:none;" onclick="openGroupInfo()"><i class="im im-gens"></i></button>
         </div>
+        <div class="dm-space" id="dm-space"></div>
         <p class="dm-presence" id="dm-presence"></p>
         <div id="dm-thread" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
         <p class="ta-count" id="dm-input-count" style="margin:0;"></p>
         <div class="comment-input-row dm-compose">
           <button class="voice-btn" title="Envoyer un fichier (photo, vidéo, document…)" onclick="document.getElementById('dm-file').click()">＋</button>
-          <button class="voice-btn" title="Prendre une photo ou filmer" onclick="openCamera(sendCameraFileToChat)">📷</button>
+          <button class="voice-btn" title="Prendre une photo ou filmer" onclick="openCamera(sendCameraFileToChat)"><i class="im im-camera"></i></button>
           <input type="file" id="dm-file" multiple style="display:none;" onchange="sendChatFiles(this)">
           <textarea class="field grow-ta" id="dm-input" rows="1" data-max-words="2000" data-max-h="0.4" data-count-from="1500" placeholder="&Eacute;crire un message&hellip;" onkeydown="if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); sendDm(); }"></textarea>
-          <button class="voice-btn" id="voice-btn" title="Message vocal" onclick="toggleVoiceRecording()">🎤</button>
+          <button class="voice-btn" id="voice-btn" title="Message vocal" onclick="toggleVoiceRecording()"><i class="im im-micro"></i></button>
           <button class="comment-send" onclick="sendDm()">Envoyer</button>
         </div>
       </div>
@@ -2673,7 +2715,7 @@ const PLAY_APP = (() => {
 })();
 if (PLAY_APP) document.documentElement.classList.add('play-store');
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2026.12.30.1';
+const APP_VERSION = '2026.12.30.2';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -3694,7 +3736,7 @@ async function sendOutboxItem(it) {
     }
     return sendMediaPost(params, file);
   }
-  if (it.kind === 'dm') return apiCall(it.group ? `/api/groups/${it.group}/messages` : `/api/messages/${it.contact}`, { method: 'POST', body: { text: it.text } });
+  if (it.kind === 'dm') return apiCall(it.group ? `/api/groups/${it.group}/messages` : `/api/messages/${it.contact}`, { method: 'POST', body: { text: it.text, ...(it.space ? { space: it.space } : {}) } });
   return null;
 }
 async function flushOutbox() {
@@ -3727,7 +3769,7 @@ function renderDmPending() {
   const thread = document.getElementById('dm-thread');
   if (!thread) return;
   thread.querySelectorAll('.dm-pending').forEach((el) => el.remove());
-  const mine = OUTBOX.filter((x) => x.kind === 'dm' && (CHAT_GROUP_ID ? x.group === CHAT_GROUP_ID : (dmContactId && x.contact === dmContactId && !x.group)));
+  const mine = OUTBOX.filter((x) => x.kind === 'dm' && (CHAT_GROUP_ID ? x.group === CHAT_GROUP_ID : (dmContactId && x.contact === dmContactId && !x.group && (x.space || null) === CHAT_SPACE)));
   if (!mine.length) return;
   const empty = thread.querySelector('.feed-empty'); if (empty) empty.remove();
   thread.insertAdjacentHTML('beforeend', mine.map((x) => `<div class="dm-bubble me dm-pending">${dmTextHtml(x.text)}
@@ -7177,7 +7219,7 @@ let voiceRecorder = null, voiceChunks = [], voiceTimer = null, voiceStart = 0;
 async function toggleVoiceRecording() {
   const btn = document.getElementById('voice-btn');
   if (voiceRecorder && voiceRecorder.state === 'recording') { voiceRecorder.stop(); return; }
-  if (!dmContactId) return;
+  if (!dmContactId && !(CHAT_GROUP_ID && CHAT_SPACE)) return;
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
     return showToast('Ton navigateur ne permet pas l\'enregistrement vocal.');
   }
@@ -7190,7 +7232,7 @@ async function toggleVoiceRecording() {
   voiceRecorder.onstop = async () => {
     clearInterval(voiceTimer);
     stream.getTracks().forEach(t => t.stop());
-    btn.classList.remove('rec'); btn.textContent = '🎤';
+    btn.classList.remove('rec'); btn.innerHTML = '<i class="im im-micro"></i>';
     const type = voiceRecorder.mimeType || 'audio/webm';
     const blob = new Blob(voiceChunks, { type });
     if ((Date.now() - voiceStart) < 700 || !blob.size) return showToast('Vocal trop court.');
@@ -7446,7 +7488,7 @@ function watchConnection() {
 }
 
 async function startCall(kind) {
-  if (CHAT_GROUP_ID) return callBusy() ? callShow() : startGroupCall(); // dans un groupe : appel vocal de groupe
+  if (CHAT_GROUP_ID) return callBusy() ? callShow() : startGroupCall(kind); // dans un groupe : appel vocal ; dans Entrepreneurs : aussi en vidéo
   if (!dmContactId) return;
   const name = document.getElementById('dm-title').textContent;
   if (callBusy()) return callAddOne({ id: dmContactId, name }); // déjà en communication : ajouter cette personne à l'appel
@@ -7461,7 +7503,7 @@ async function startCall(kind) {
     await callPc.setLocalDescription(await callPc.createOffer());
     await waitIceGathering(callPc);
     if (turn !== callTurn) return;
-    const d = await apiCall('/api/calls', { method: 'POST', body: { calleeId: dmContactId, kind, offer: callLightSdp(callPc.localDescription.sdp) } });
+    const d = await apiCall('/api/calls', { method: 'POST', body: { calleeId: dmContactId, kind, offer: callLightSdp(callPc.localDescription.sdp), space: CHAT_SPACE } });
     if (turn !== callTurn) return callEndOnServer(d.callId);
     callId = d.callId;
     callCalleeOnline = d.calleeOnline;
@@ -12884,7 +12926,7 @@ async function notifReply(nid) {
   const again = NOTIF_REPLY === nid;
   notifCloseReply();
   if (again) return;
-  NOTIF_REPLY = nid;
+  NOTIF_REPLY = nid; const sp = { zandodm: 'zando', projetdm: 'projets' }[String(n.link || '').split(':')[0]];
   const box = document.createElement('div');
   box.className = 'notif-box';
   box.onclick = (e) => e.stopPropagation();
@@ -12898,7 +12940,7 @@ async function notifReply(nid) {
   const ta = box.querySelector('textarea'), send = box.querySelector('.notif-line button'), msgs = box.querySelector('.notif-msgs');
   ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(110, ta.scrollHeight + 2) + 'px'; };
   const show = async () => {
-    const d = await apiCall(`/api/messages/${n.from.id}/recent`, { pin: true }).catch(() => null);
+    const d = await apiCall(`/api/messages/${n.from.id}/recent${sp ? '?space=' + sp : ''}`, { pin: true }).catch(() => null);
     if (!d || !box.isConnected) return;
     msgs.innerHTML = d.messages.map((m) => `<div class="${m.mine ? 'mine' : ''}"><span translate="no">${escapeHtml(m.voice ? '🎤 ' + i18nT('Message vocal') : (m.text || '').slice(0, 400) || (m.file ? '📎 ' + m.file : m.shared ? '🔗 ' + i18nT('Publication partagée') : ''))}</span><small>${escapeHtml(msgWhen(m.created_at))}</small></div>`).join('');
     msgs.scrollTop = msgs.scrollHeight;
@@ -12908,12 +12950,12 @@ async function notifReply(nid) {
     send.disabled = true;
     try {
       if (!navigator.onLine) throw offlineError();
-      await apiCall(`/api/messages/${n.from.id}`, { method: 'POST', body: { text } });
+      await apiCall(`/api/messages/${n.from.id}`, { method: 'POST', body: { text, ...(sp ? { space: sp } : {}) } });
       ta.value = ''; ta.style.height = ''; showToast(i18nT('Réponse envoyée.'));
       await show();
     } catch (e) {
       if (isOfflineErr(e)) {
-        try { await queueOutbox({ kind: 'dm', group: null, contact: n.from.id, text }); ta.value = ''; showToast(i18nT("📴 Pas d'Internet : ta réponse partira toute seule dès le retour de la connexion.")); }
+        try { await queueOutbox({ kind: 'dm', group: null, contact: n.from.id, space: sp || null, text }); ta.value = ''; showToast(i18nT("📴 Pas d'Internet : ta réponse partira toute seule dès le retour de la connexion.")); }
         catch (e2) { showToast(e2.message); }
       } else showToast(e.message);
     } finally { send.disabled = false; }
@@ -12952,6 +12994,11 @@ function openNotification(link) {
   else if (kind === 'creator') openCreatorProfile(id);
   else if (kind === 'dm') { document.querySelector('.tab[data-target="s-messages"]').click(); openConversation(id, ''); }
   else if (kind === 'group') { document.querySelector('.tab[data-target="s-messages"]').click(); openGroup(id); }
+  else if (kind === 'zandodm' || kind === 'projetdm') { const sp = kind === 'zandodm' ? 'zando' : 'projets'; document.querySelector('.tab[data-target="s-messages"]').click(); (sp === 'zando' ? ZD : PJ).tab = 'messages'; showMsgPane(sp); openConversation(id, '', sp); }
+  else if (kind === 'projetgroup') { document.querySelector('.tab[data-target="s-messages"]').click(); PJ.tab = 'messages'; showMsgPane('projets'); openGroup(id); }
+  else if (kind === 'projet') { document.querySelector('.tab[data-target="s-messages"]').click(); PJ.tab = id === 'moi' ? 'moi' : 'projets'; showMsgPane('projets'); if (id !== 'moi') setTimeout(() => pjItem(id), 400); }
+  else if (kind === 'zandoitem') { document.querySelector('.tab[data-target="s-messages"]').click(); ZD.tab = 'articles'; showMsgPane('zando'); setTimeout(() => zdItem(id), 400); }
+  else if (kind === 'promo') { document.querySelector('.tab[data-target="s-messages"]').click(); showMsgPane(id === 'article' || !id ? 'zando' : 'projets'); setTimeout(spMine, 400); }
   else if (kind === 'zando') { document.querySelector('.tab[data-target="s-messages"]').click(); ZD.tab = id === 'moi' ? 'moi' : 'commandes'; showMsgPane('zando'); }
   else if (kind === 'live') openLive(id);
   else if (kind === 'support') openSupport(id);
@@ -13712,33 +13759,34 @@ function fmtSize(n) {
 }
 
 // ==== Messages en 3 parties : 💬 Messages · 📞 Appels · 👥 Groupes (groupes et contacts du téléphone) ====
-let MSG_PANE = 'home'; // home = les 4 symboles ; sinon la partie ouverte
-const MSG_BADGES = { dm: 0, calls: 0, groups: 0, zando: 0 };
+let MSG_PANE = 'home'; // home = les images ; sinon la partie ouverte
+const MSG_BADGES = { dm: 0, calls: 0, groups: 0, zando: 0, projets: 0 };
 function setMsgBadge(pane, n) {
   MSG_BADGES[pane] = n;
   const el = document.getElementById('mtab-' + pane);
   if (el) { el.textContent = n > 99 ? '99+' : String(n); el.classList.toggle('on', n > 0); }
-  // 📫 fermée quand tout est lu, 📬 ouverte quand il y a des messages.
-  const ic = document.getElementById('mic-' + pane); if (ic) ic.textContent = pane === 'dm' ? (n > 0 ? '📬' : '📫') : (n > 0 ? '📞' : '☎️');
+  // Boîte fermée quand tout est lu, ouverte quand il y a des messages.
+  const ic = document.getElementById('mic-' + pane); if (ic) ic.className = 'im im-' + (pane === 'dm' ? (n > 0 ? 'boite1' : 'boite0') : (n > 0 ? 'tel1' : 'tel'));
 }
 // Affiche seulement les 4 symboles, ou seulement la partie choisie.
 function paneLayout() {
-  const home = MSG_PANE === 'home', T = { dm: ['📬 Messages', 'Chercher un message ou un nom'], calls: ['📞 Appels', 'Chercher un nom'], groups: ['👥 Groupes', 'Chercher un message, un groupe ou un contact'], zando: ['🌐 Zando', 'Chercher un article, un livreur, une adresse'] }[MSG_PANE];
+  const home = MSG_PANE === 'home', T = { dm: ['boite1', 'Messages', 'Chercher un message ou un nom'], calls: ['tel1', 'Appels', 'Chercher un nom'], groups: ['gens', 'Groupes', 'Chercher un message, un groupe ou un contact'], zando: ['globe', 'Zando', 'Chercher un article, un livreur, une adresse'], projets: ['accord', 'Entrepreneurs', 'Chercher un projet, un bailleur, une ville'] }[MSG_PANE];
   ['status-title', 'status-row', 'msg-home'].forEach((x) => { document.getElementById(x).style.display = home ? '' : 'none'; });
   document.getElementById('pane-top').classList.toggle('on', !home);
-  if (T) { document.getElementById('pane-title').textContent = i18nT(T[0]); document.getElementById('pane-q').placeholder = i18nT(T[1]); }
-  ['dm', 'calls', 'groups', 'zando'].forEach((x) => { const el = document.getElementById('msg-pane-' + x); if (el) el.style.display = x === MSG_PANE ? 'block' : 'none'; });
+  if (T) { document.getElementById('pane-title').innerHTML = `<i class="im im-${T[0]}"></i>${escapeHtml(i18nT(T[1]))}`; document.getElementById('pane-q').placeholder = i18nT(T[2]); }
+  ['dm', 'calls', 'groups', 'zando', 'projets'].forEach((x) => { const el = document.getElementById('msg-pane-' + x); if (el) el.style.display = x === MSG_PANE ? 'block' : 'none'; });
 }
 function showMsgPane(pane) {
   const was = MSG_PANE;
-  MSG_PANE = ['dm', 'calls', 'groups', 'zando'].includes(pane) ? pane : 'home';
+  MSG_PANE = ['dm', 'calls', 'groups', 'zando', 'projets'].includes(pane) ? pane : 'home';
   if (was !== MSG_PANE) { document.getElementById('pane-q').value = ''; document.getElementById('pane-found').innerHTML = ''; paneFilter(); }
   paneLayout();
   if (MSG_PANE === 'calls') loadCallHistory();
   if (MSG_PANE === 'groups') loadGroupsPane();
   if (MSG_PANE === 'dm' || MSG_PANE === 'home') loadConversations();
   if (MSG_PANE === 'zando') zdOpen();
-  if (MSG_PANE === 'home' && CREATOR_TOKEN) apiCall('/api/zando/me').then((m) => setMsgBadge('zando', m.waiting || 0)).catch(() => {});
+  if (MSG_PANE === 'projets') pjOpen();
+  if (MSG_PANE === 'home' && CREATOR_TOKEN) { apiCall('/api/zando/me').then((m) => spBadge('zando', m.waiting)).catch(() => {}); apiCall('/api/projets/me').then((m) => spBadge('projets', m.waiting)).catch(() => {}); }
 }
 // Appels manqués : compteur sur la partie « Appels » ; vus quand on ouvre cette partie.
 // Les appels manqués des contacts du téléphone comptent dans « 👥 Groupes » (ils ne sortent pas de Groupes).
@@ -13756,7 +13804,7 @@ async function loadMissedCalls() {
   } catch (e) { /* hors connexion */ }
 }
 // Lignes du journal des appels (partie « 📞 Appels » et appels avec les contacts dans « 👥 Groupes »).
-function renderCallRows(box, calls, empty) {
+function renderCallRows(box, calls, empty, space = '') {
   const RES = {
     repondu: (c) => (c.outgoing ? i18nT('↗ Appel sortant') : i18nT('↙ Appel entrant')) + ' · ' + fmtCallTime(c.durationSeconds),
     en_cours: () => i18nT('📞 En cours'),
@@ -13769,9 +13817,9 @@ function renderCallRows(box, calls, empty) {
         ${avatarHtml(c.otherName, c.otherPhotoUrl)}
         <div class="grow"><b translate="no">${escapeHtml(c.otherName)}</b>
           <span class="call-dir">${c.kind === 'video' ? '🎥 ' : '📞 '}${escapeHtml((RES[c.result] || RES.sonne)(c))}</span>${lastMsgWhen(c.at)}</div>
-        <button class="call-btn" title="${escapeHtml(i18nT('Appel audio'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'audio')">📞</button>
-        <button class="call-btn" title="${escapeHtml(i18nT('Appel vidéo'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'video')">🎥</button>
-        <button class="call-btn" title="Écrire un message" data-name="${escapeHtml(c.otherName)}" onclick="openConversation('${escapeHtml(c.otherId)}', this.dataset.name)">💬</button>
+        <button class="call-btn" title="${escapeHtml(i18nT('Appel audio'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'audio', '${space}')"><i class="im im-tel1"></i></button>
+        <button class="call-btn" title="${escapeHtml(i18nT('Appel vidéo'))}" data-name="${escapeHtml(c.otherName)}" onclick="callBack('${escapeHtml(c.otherId)}', this.dataset.name, 'video', '${space}')"><i class="im im-video"></i></button>
+        <button class="call-btn" title="Écrire un message" data-name="${escapeHtml(c.otherName)}" onclick="openConversation('${escapeHtml(c.otherId)}', this.dataset.name, '${space}')"><i class="im im-bulle"></i></button>
       </div>`).join('') || `<p class="feed-empty">${escapeHtml(empty)}</p>`;
 }
 // Journal des appels : entrants, sortants, manqués, refusés, avec la durée.
@@ -13798,8 +13846,8 @@ async function loadContactCalls() {
   } catch (e) { if (!e.pin) box.innerHTML = `<p class="feed-empty">${escapeHtml(e.message)}</p>`; }
 }
 // Rappeler depuis le journal : la conversation s'ouvre et l'appel part.
-function callBack(id, name, kind) {
-  openConversation(id, name);
+function callBack(id, name, kind, space) {
+  openConversation(id, name, space);
   setTimeout(() => startCall(kind === 'video' ? 'video' : 'audio'), 350);
 }
 
@@ -13838,10 +13886,10 @@ function renderGroupList(groups) {
   if (!el || !groups) return;
   el.innerHTML = (groups.groups || []).map((g) => `
         <div class="conv-item conv-row${g.unread ? ' unread' : ''}" onclick="openGroup('${escapeHtml(g.id)}')">
-          <span class="chat-av group">👥</span>
+          <span class="chat-av group"><i class="im im-gens"></i></span>
           <div class="grow"><b>${escapeHtml(g.name)}</b> <small style="color:var(--muted);">· ${g.members} membres</small>${g.unread ? `<em class="conv-unread">${g.unread}</em>` : ''}
             <span>${g.active_call ? '📞 Appel en cours — touche pour rejoindre' : escapeHtml(g.last_audio ? '🎤 Message vocal' : (g.last_text || (g.last_file ? '📎 ' + g.last_file : '')))}</span>${lastMsgWhen(g.last_at)}</div>
-          <span class="ct-acts" onclick="event.stopPropagation()"><button class="call-btn" title="Appel de groupe" onclick="openGroup('${escapeHtml(g.id)}').then(() => { if (CHAT_GROUP_ID) startCall('audio'); })">📞</button></span>
+          <span class="ct-acts" onclick="event.stopPropagation()"><button class="call-btn" title="Appel de groupe" onclick="openGroup('${escapeHtml(g.id)}').then(() => { if (CHAT_GROUP_ID) startCall('audio'); })"><i class="im im-tel1"></i></button></span>
         </div>`).join('') || `<p class="feed-empty">${escapeHtml(i18nT('Aucun groupe. Touche « 👥 Nouveau groupe ».'))}</p>`;
 }
 // 👥 Groupes : verrou (code secret), contacts du téléphone qui utilisent Eaji, groupes.
@@ -14065,12 +14113,22 @@ function showThread(title) {
   renderDmThread(true);
 }
 
-function openConversation(creatorId, name) {
+// Espace de la conversation ouverte : null (Messages), 'zando' ou 'projets'. Rien ne sort de son espace.
+let CHAT_SPACE = null;
+function chatSpace(space) {
+  CHAT_SPACE = space || null;
+  const e = document.getElementById('dm-space'); e.classList.toggle('on', Boolean(space));
+  if (!space) return;
+  e.innerHTML = `${im(SP_NAMES[space][0])}<span>${SP_NAMES[space][1]}</span>`;
+  if (MSG_PANE !== space) { MSG_PANE = space; document.getElementById('pane-q').value = ''; paneLayout(); if (space === 'zando') zdOpen('messages'); else pjOpen('messages'); }
+}
+function openConversation(creatorId, name, space) {
   if (!CREATOR_TOKEN) return showToast('Connecte-toi pour envoyer un message.');
+  chatSpace(space);
   CHAT_GROUP_ID = null; CHAT_GROUP_INFO = null;
   dmContactId = creatorId;
   // Conversation avec un contact du téléphone : elle reste dans « 👥 Groupes » (on y revient en fermant).
-  if (CONTACT_IDS.has(creatorId) && MSG_PANE !== 'groups') {
+  if (!space && CONTACT_IDS.has(creatorId) && MSG_PANE !== 'groups') {
     MSG_PANE = 'groups';
     paneLayout();
   }
@@ -14104,18 +14162,23 @@ async function openGroup(groupId) {
   catch (e) { return showToast(e.message); }
   dmContactId = null;
   CHAT_GROUP_ID = groupId;
-  document.getElementById('dm-call-video').style.display = 'none';
+  chatSpace(CHAT_GROUP_INFO.space);
+  document.getElementById('dm-call-video').style.display = CHAT_SPACE ? '' : 'none'; // entretien vidéo : dans Entrepreneurs
   document.getElementById('dm-group-info').style.display = '';
-  showThread(`👥 ${CHAT_GROUP_INFO.name}`);
+  showThread(CHAT_GROUP_INFO.name);
+  document.getElementById('dm-title').insertAdjacentHTML('afterbegin', '<i class="im im-gens" style="font-size:26px;margin-right:6px;"></i>');
 }
 
 function closeConversation() {
+  const space = CHAT_SPACE; chatSpace(null);
   dmContactId = null; CHAT_GROUP_ID = null; CHAT_GROUP_INFO = null;
   document.getElementById('dm-thread-view').style.display = 'none';
   document.getElementById('dm-list-view').style.display = 'block';
   loadConversations();
   if (MSG_PANE === 'calls') loadCallHistory();
   if (MSG_PANE === 'groups') loadGroupsPane(); // contacts et groupes à jour (messages lus)
+  if (space === 'zando' && ZD.tab === 'messages') zdLoad();
+  if (space === 'projets' && PJ.tab === 'messages') pjLoad();
 }
 
 function fileBubble(m) {
@@ -14143,7 +14206,7 @@ async function renderDmThread(force) {
   const thread = document.getElementById('dm-thread');
   if (!dmContactId && !CHAT_GROUP_ID) { thread.innerHTML = ''; return; }
   try {
-    const data = await apiCall(CHAT_GROUP_ID ? `/api/groups/${CHAT_GROUP_ID}/messages` : `/api/messages/${dmContactId}`, { pin: force === true });
+    const data = await apiCall(CHAT_GROUP_ID ? `/api/groups/${CHAT_GROUP_ID}/messages` : `/api/messages/${dmContactId}${CHAT_SPACE ? '?space=' + CHAT_SPACE : ''}`, { pin: force === true });
     const msgs = data.messages || [];
     // En ligne / vu à…
     const pres = document.getElementById('dm-presence');
@@ -14158,7 +14221,7 @@ async function renderDmThread(force) {
     const kind = CHAT_GROUP_ID ? 'group' : 'dm';
     thread.innerHTML = msgs.map((m, i) => {
       const mine = m.sender_id === CREATOR_ID;
-      const system = CHAT_GROUP_ID && !m.audioUrl && !m.fileUrl && /^(.+ a (créé|ajouté|quitté)|.+ a été retiré|📞 Appel vocal de groupe lancé)/.test(m.text || '') ;
+      const system = CHAT_GROUP_ID && !m.audioUrl && !m.fileUrl && /^(.+ a (créé|ajouté|quitté)|.+ a été retiré|📞 Appel vocal de groupe lancé|📹 Entretien vidéo commencé)/.test(m.text || '') ;
       if (system) return `<div class="dm-system">${escapeHtml(m.text)} <small translate="no">${escapeHtml(msgWhen(m.created_at))}</small></div>`;
       const time = `<span translate="no">${escapeHtml(msgWhen(m.created_at))}</span>`; // date et heure de chaque message
       if (m.deleted_at) {
@@ -14230,7 +14293,7 @@ async function downloadChatFile(id) {
 }
 
 async function postChatMessage(body) {
-  return apiCall(CHAT_GROUP_ID ? `/api/groups/${CHAT_GROUP_ID}/messages` : `/api/messages/${dmContactId}`, { method: 'POST', body });
+  return apiCall(CHAT_GROUP_ID ? `/api/groups/${CHAT_GROUP_ID}/messages` : `/api/messages/${dmContactId}`, { method: 'POST', body: CHAT_SPACE ? { ...body, space: CHAT_SPACE } : body });
 }
 
 async function sendDm() {
@@ -14245,7 +14308,7 @@ async function sendDm() {
   } catch (e) {
     if (!isOfflineErr(e)) return showToast(e.message);
     // Pas d'Internet : le message attend sur le téléphone et partira tout seul.
-    try { await queueOutbox({ kind: 'dm', group: CHAT_GROUP_ID || null, contact: CHAT_GROUP_ID ? null : dmContactId, text }); queued = true; }
+    try { await queueOutbox({ kind: 'dm', group: CHAT_GROUP_ID || null, contact: CHAT_GROUP_ID ? null : dmContactId, space: CHAT_SPACE, text }); queued = true; }
     catch (e2) { return showToast(e2.message); }
   }
   input.value = '';
@@ -14379,20 +14442,23 @@ async function leaveGroup() {
 // ---- Appel vocal de groupe (chacun relié à chacun, audio seulement) ----
 // Sert aussi à l'appel à plusieurs lancé depuis un appel à deux (adhoc).
 let GCALL = null; // { id, groupId, stream, pcs:{}, timer, muted }
-async function startGroupCall() {
+async function startGroupCall(kind) {
   if (!CHAT_GROUP_ID || GCALL || callBusy()) return;
+  const vid = kind === 'video' && CHAT_SPACE === 'projets';
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  try { stream = vid ? await navigator.mediaDevices.getUserMedia({ audio: true, video: gcallVideo() }).catch(() => navigator.mediaDevices.getUserMedia({ audio: true })) : await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (e) { return showToast('Autorise le micro pour participer à l\'appel.'); }
   let r;
-  try { r = await apiCall(`/api/groups/${CHAT_GROUP_ID}/call`, { method: 'POST' }); }
+  try { r = await apiCall(`/api/groups/${CHAT_GROUP_ID}/call`, { method: 'POST', body: { kind: vid ? 'video' : 'audio' } }); }
   catch (e) { stream.getTracks().forEach(t => t.stop()); return showToast(e.message); }
-  GCALL = { id: r.callId, groupId: CHAT_GROUP_ID, stream, pcs: {}, names: {}, lost: {}, tried: {}, seen: {}, ice: null, since: Date.now(), muted: false };
+  GCALL = { id: r.callId, groupId: CHAT_GROUP_ID, stream, pcs: {}, names: {}, lost: {}, tried: {}, seen: {}, ice: null, since: Date.now(), muted: false, kind: r.kind || 'audio', streams: {}, facing: 'user' };
+  if (GCALL.kind !== 'video') stream.getVideoTracks().forEach((t) => { t.stop(); stream.removeTrack(t); });
+  document.getElementById('gcall').classList.toggle('vid', GCALL.kind === 'video'); gcallTiles();
   const title = CHAT_GROUP_INFO ? CHAT_GROUP_INFO.name : 'Appel de groupe';
   document.getElementById('gcall-title').textContent = title;
   document.getElementById('gcall-add').style.display = 'none'; // tous les membres du groupe sont déjà prévenus
   document.getElementById('gcall').style.display = 'flex';
-  nativeCallStarted(title, 'audio');
+  nativeCallStarted(title, GCALL.kind);
   // Le nouvel arrivant appelle chacune des personnes déjà présentes.
   await gcallMeet(r.others);
 }
@@ -14416,8 +14482,9 @@ function gcallAudio(id, stream) {
 }
 function gcallPeer(id) {
   const g = GCALL, pc = new RTCPeerConnection(g.ice);
-  g.stream.getTracks().forEach(t => pc.addTrack(t, g.stream));
-  pc.ontrack = (ev) => { if (GCALL === g && g.pcs[id] === pc) gcallAudio(id, ev.streams[0]); };
+  g.stream.getTracks().forEach(t => { pc.addTrack(t, g.stream)._v = t.kind === 'video'; }); // (_v : envoi de l'image)
+  if (g.kind === 'video') gcallSendCam(pc);
+  pc.ontrack = (ev) => { if (GCALL !== g || g.pcs[id] !== pc) return; gcallAudio(id, ev.streams[0]); if (g.kind === 'video') { g.streams[id] = ev.streams[0]; ev.track.onmute = ev.track.onunmute = ev.track.onended = gcallTiles; gcallTiles(); } };
   pc.onconnectionstatechange = () => gcallLink(id, pc);
   if (g.pcs[id]) g.pcs[id].close();
   g.pcs[id] = pc;
@@ -14433,6 +14500,7 @@ function gcallLink(id, pc) {
 async function gcallOffer(id) {
   const g = GCALL, pc = gcallPeer(id);
   g.tried[id] = Date.now();
+  if (g.kind === 'video' && !g.stream.getVideoTracks().length) pc.addTransceiver('video', { direction: 'recvonly' }); // sans caméra : on voit quand même les autres
   await pc.setLocalDescription(await pc.createOffer());
   await waitIceGathering(pc, 4000, true);
   if (GCALL !== g || g.pcs[id] !== pc) return;
@@ -14467,7 +14535,7 @@ async function gcallTick() {
     }
     for (const id of Object.keys(g.pcs)) {
       // (la personne qui était déjà en communication entre dans l'appel à plusieurs quelques secondes après : sa liaison est gardée)
-      if (!present.has(id) && (g.seen[id] || now - g.joinedAt > 15000)) { g.pcs[id].close(); delete g.pcs[id]; delete g.lost[id]; delete g.seen[id]; document.getElementById('gaudio-' + id)?.remove(); }
+      if (!present.has(id) && (g.seen[id] || now - g.joinedAt > 15000)) { g.pcs[id].close(); delete g.pcs[id]; delete g.lost[id]; delete g.seen[id]; document.getElementById('gaudio-' + id)?.remove(); if (g.streams) delete g.streams[id]; }
     }
     // Liaison perdue, ou jamais établie : elle est refaite (toujours par la même personne des deux, pour ne pas se croiser).
     for (const id of present) {
@@ -14497,6 +14565,7 @@ function renderGcall() {
       return `<span class="gcall-p">${escapeHtml(GCALL.names[id] || '…')}${st === 'connected' ? ' 🔊' : ' …'}</span>`;
     }),
     ...(GCALL.invited || []).filter((x) => !people.includes(x.id)).map((x) => `<span class="gcall-p wait">${escapeHtml(x.name)} · ${escapeHtml(i18nT(x.status === 'ringing' ? '🔔 ça sonne…' : x.status === 'rejected' ? 'a refusé' : 'pas de réponse'))}</span>`)].join('');
+  gcallTiles();
   callMiniUpdate();
 }
 function toggleGcallMute() {
@@ -14514,6 +14583,7 @@ async function leaveGroupCall() {
   Object.values(c.pcs).forEach(pc => pc.close());
   c.stream.getTracks().forEach(t => t.stop());
   document.getElementById('gcall-audios').innerHTML = '';
+  document.getElementById('gcall-tiles').innerHTML = ''; document.getElementById('gcall').classList.remove('vid');
   document.getElementById('gcall-timer').textContent = '';
   document.getElementById('gcall').style.display = 'none';
   nativeCallEnded();
@@ -15739,7 +15809,7 @@ function podResume(a, t) {
 
 // ==== Vidéos du fil : lecture automatique quand la vidéo est à l'écran ====
 // Une seule vidéo joue à la fois (la plus visible). Sans le son au départ (les navigateurs l'imposent) :
-// le bouton 🔇 / 🔊 active le son pour toutes les vidéos. Mode « économie de données » du téléphone : pas de lecture auto.
+// le bouton 🔇 / 🔊 active le son pour toutes les vidéos. Elle démarre toujours seule, dans « Mon pays » comme dans « Partout ».
 // Le son est mis dès l'ouverture (sauf si la personne l'a coupé). Si le téléphone refuse le son avant tout geste,
 // la vidéo démarre sans le son et le son arrive au premier toucher de l'écran (même un simple glissement).
 let FEED_SOUND = (() => { try { return localStorage.getItem('eaji_feed_sound') !== '0'; } catch (e) { return true; } })();
@@ -15757,12 +15827,16 @@ function fvUnlockSound(e) {
 ['touchend', 'pointerup', 'keydown', 'click'].forEach((ev) => window.addEventListener(ev, fvUnlockSound, { capture: true, passive: true }));
 const FV = { seen: new WeakSet(), ratio: new Map(), io: null, cur: null };
 function fvBlocked() {
-  return !!(REEL || (typeof MP !== 'undefined' && (MP.open || mpPlaying())) || (typeof DV !== 'undefined' && DV.open) || (typeof PV !== 'undefined' && PV.open) || document.hidden
-    || (navigator.connection && navigator.connection.saveData));
+  return !!(REEL || (typeof MP !== 'undefined' && (MP.open || mpPlaying())) || (typeof DV !== 'undefined' && DV.open) || (typeof PV !== 'undefined' && PV.open) || document.hidden);
 }
 function fvPick() {
-  let best = null, br = 0.6;
-  FV.ratio.forEach((r, v) => { if (r >= br && v.isConnected && v.offsetParent !== null) { best = v; br = r; } });
+  // La vidéo qui prend le plus de place à l'écran (une vidéo plus haute que l'écran compte aussi).
+  let best = null, br = 0.5; const H = window.innerHeight;
+  FV.ratio.forEach((r, v) => {
+    if (!(r > 0) || !v.isConnected || v.offsetParent === null) return;
+    const b = v.getBoundingClientRect(), see = (Math.min(b.bottom, H) - Math.max(b.top, 0)) / Math.min(b.height || 1, H * 0.8);
+    if (see > br + (best === FV.cur ? 0.1 : 0)) { best = v; br = Math.min(see, 1); }
+  });
   if (fvBlocked()) best = null;
   document.querySelectorAll('.fv-wrap video').forEach((v) => {
     if (v !== best && !v.paused) v.pause();
@@ -15814,7 +15888,7 @@ function fvObserve() {
   if (!FV.io) FV.io = new IntersectionObserver((entries) => {
     entries.forEach((en) => FV.ratio.set(en.target, en.isIntersecting ? en.intersectionRatio : 0));
     fvPick();
-  }, { threshold: [0, 0.25, 0.6, 0.8, 1] });
+  }, { threshold: [0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
   document.querySelectorAll('.fv-wrap video').forEach((v) => {
     if (FV.seen.has(v)) return;
     FV.seen.add(v); FV.io.observe(v);
@@ -16091,7 +16165,6 @@ function notifPing() {
 let REEL = null;
 // Image vide : sans elle, Android affiche un grand triangle gris avant la première image d'une vidéo.
 const VIDE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-document.querySelectorAll('#cam-video, #kyc-video, #se-scan-video, #live-video, #remote-video, #local-video').forEach((v) => { v.poster = VIDE; });
 function collectReelVideos(fromVideo) {
   const root = fromVideo.closest('#feed-list, #cp-contents') || document;
   return [...root.querySelectorAll('.feed-card video')]
@@ -16100,7 +16173,7 @@ function collectReelVideos(fromVideo) {
       const card = v.closest('.feed-card');
       const m = /countView\('([^']+)'/.exec(v.getAttribute('onplay') || '');
       const q = (sel) => card?.querySelector(sel);
-      return { el: v, src: v.getAttribute('src'), id: m ? m[1] : null, poster: v.dataset.poster || v.getAttribute('poster') || '',
+      return { el: v, src: v.getAttribute('src'), id: m ? m[1] : null, poster: v.dataset.poster || (v.getAttribute('poster') === VIDE ? '' : v.getAttribute('poster')) || '',
         title: (q('.feed-title')?.textContent || '').trim(),
         creator: (q('.feed-creator')?.textContent || '').trim(),
         repostId: card?.dataset.repost || null,
@@ -16590,6 +16663,7 @@ async function refreshUnread() {
   try {
     const d = await apiCall('/api/messages-unread');
     const total = d.total || 0, missed = d.missedCalls || 0, support = d.support || 0, announce = d.announce || 0;
+    if (typeof SP !== 'undefined') spUnread(d.spaces);
     const sb = document.getElementById('support-badge');
     if (sb) { sb.textContent = support; sb.style.display = support ? 'inline-block' : 'none'; }
     const b = document.getElementById('msg-badge');
@@ -16886,7 +16960,7 @@ function paneFilter() {
   box.querySelectorAll('.conv-item, .call-row').forEach((r) => r.classList.toggle('srch-hide', Boolean(q) && !plain(r.textContent).includes(q)));
 }
 function paneSearch() {
-  if (MSG_PANE === 'zando') { clearTimeout(PANE_T); PANE_T = setTimeout(zdLoad, 350); return; }
+  if (MSG_PANE === 'zando' || MSG_PANE === 'projets') { clearTimeout(PANE_T); PANE_T = setTimeout(MSG_PANE === 'zando' ? zdLoad : pjLoad, 350); return; }
   paneFilter();
   const q = document.getElementById('pane-q').value.trim(), out = document.getElementById('pane-found'), n = ++PANE_N;
   clearTimeout(PANE_T); out.innerHTML = '';
@@ -16902,12 +16976,12 @@ function paneSearch() {
 const paneWatch = new MutationObserver(() => { const i = document.getElementById('pane-q'); if (i && i.value.trim()) paneFilter(); });
 ['dm-list', 'calls-list', 'grp-list', 'contacts-list', 'grp-calls-list', 'contacts-others'].forEach((id) => { const e = document.getElementById(id); if (e) paneWatch.observe(e, { childList: true }); });
 // Appeler ou écrire directement depuis une ligne.
-function rowActs(id, name, writeToo) {
+function rowActs(id, name, writeToo, space = '') {
   const a = `data-id="${escapeHtml(id)}" data-name="${escapeHtml(name)}"`;
   return `<span class="ct-acts" ${a} onclick="event.stopPropagation()">
-    <button class="call-btn" title="Appel audio" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'audio')">📞</button>
-    <button class="call-btn" title="Appel vidéo" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'video')">🎥</button>
-    ${writeToo ? `<button class="call-btn" title="Écrire un message" onclick="openConversation(this.parentNode.dataset.id, this.parentNode.dataset.name)">💬</button>` : ''}</span>`;
+    <button class="call-btn" title="Appel audio" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'audio', '${space}')"><i class="im im-tel1"></i></button>
+    <button class="call-btn" title="Appel vidéo" onclick="callBack(this.parentNode.dataset.id, this.parentNode.dataset.name, 'video', '${space}')"><i class="im im-video"></i></button>
+    ${writeToo ? `<button class="call-btn" title="Écrire un message" onclick="openConversation(this.parentNode.dataset.id, this.parentNode.dataset.name, '${space}')"><i class="im im-bulle"></i></button>` : ''}</span>`;
 }
 
 // ---- Profil d'un utilisateur : ses publications en images, avec les vues ----
@@ -17033,8 +17107,10 @@ if (GPAY) { const again = () => { if (CREATOR_TOKEN && !document.hidden) EajiNat
 
 // ==================== 🌐 Zando : vendeurs et livreurs ====================
 let ZD = { me: null, tab: 'articles', cat: '', page: 0, items: [], couriers: [], orders: [], photos: [], pick: null };
-const ZD_CAT = { alimentation: '🥭 Alimentation', mode: '👗 Mode', telephones: '📱 Téléphones', electronique: '💻 Électronique', maison: '🛋️ Maison', beaute: '💄 Beauté', agriculture: '🌾 Agriculture', vehicules: '🚗 Véhicules', construction: '🧱 Construction', livres: '📚 Livres', enfants: '🧸 Enfants', artisanat: '🏺 Artisanat', autre: '📦 Autre' };
-const ZD_VEH = { pied: '🚶 À pied', velo: '🚲 Vélo', moto: '🏍️ Moto', voiture: '🚗 Voiture', camion: '🚚 Camion', bateau: '🚢 Bateau', avion: '✈️ Agence internationale' };
+const ZD_CAT = { alimentation: 'Alimentation', mode: 'Mode', telephones: 'Téléphones', electronique: 'Électronique', maison: 'Maison', beaute: 'Beauté', agriculture: 'Agriculture', vehicules: 'Véhicules', construction: 'Construction', livres: 'Livres', enfants: 'Enfants', artisanat: 'Artisanat', autre: 'Autre' };
+const ZD_CIM = { alimentation: 'mangue', mode: 'robe', telephones: 'mobile', electronique: 'pc', maison: 'canape', beaute: 'beaute', agriculture: 'epi', vehicules: 'auto', construction: 'brique', livres: 'livres', enfants: 'ours', artisanat: 'jarre', autre: 'colis' };
+const ZD_VEH = { pied: 'À pied', velo: 'Vélo', moto: 'Moto', voiture: 'Voiture', camion: 'Camion', bateau: 'Bateau', avion: 'Agence internationale' };
+const ZD_VIM = { pied: 'pied', velo: 'velo', moto: 'moto', voiture: 'auto', camion: 'camion', bateau: 'bateau', avion: 'avion' };
 const ZD_ST = { demande: '⏳ En attente de réponse', acceptee: '✅ Acceptée', en_route: '🛵 En route', livree: '📦 Remise', annulee: '🚫 Annulée', refusee: '❌ Refusée', litige: '⚠️ Problème en cours' };
 const zdPlace = (x) => [x.area, x.city, (COUNTRY_BY_CODE[x.countryCode] || {}).name].filter(Boolean).join(', ');
 const zdEl = (id) => document.getElementById(id), zdVal = (id) => (zdEl(id) ? zdEl(id).value.trim() : '');
@@ -17042,17 +17118,17 @@ const zdOpts = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k
 const zdCountries = (sel, all) => (all ? '<option value="">🌍 Tous les pays</option>' : '') + [...COUNTRIES].map((c) => [c[0], i18nName('region', c[0], c[1])]).sort((a, b) => a[1].localeCompare(b[1], I18N.lang || 'fr')).map((c) => `<option value="${c[0]}"${c[0] === sel ? ' selected' : ''}>${escapeHtml(c[1])}</option>`).join('');
 const zdCurs = (sel) => [...document.getElementById('prof-currency').options].map((o) => `<option value="${escapeHtml(o.value)}"${o.value === sel ? ' selected' : ''}>${escapeHtml(o.value)}</option>`).join('') || `<option>${escapeHtml(sel || 'USD')}</option>`;
 const zdMoney = (a, c) => (LOCAL_SYMBOLS[c] ? formatMoney(a, c) : new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(a) + ' ' + (c === 'USD' ? '$' : c === 'EUR' ? '€' : c));
-function zdSheet(html) { zdEl('zd-body').innerHTML = html; zdEl('zd-sheet').style.display = 'flex'; zdEl('zd-sheet').firstElementChild.scrollTop = 0; }
-function zdClose() { zdEl('zd-sheet').style.display = 'none'; zdEl('zd-body').innerHTML = ''; }
+function zdSheet(html, full) { zdEl('zd-body').innerHTML = html; const e = zdEl('zd-sheet'); e.classList.toggle('full', Boolean(full)); e.style.display = 'flex'; e.firstElementChild.scrollTop = 0; e.querySelectorAll('textarea.grow-ta').forEach(growTa); }
+function zdClose() { zdEl('zd-sheet').style.display = 'none'; zdEl('zd-body').innerHTML = ''; zdEl('zd-sheet').classList.remove('full'); }
 function zdErr(t) { const e = zdEl('zd-err'); if (e) { e.textContent = t; e.style.display = t ? 'block' : 'none'; if (t && e.scrollIntoView) e.scrollIntoView({ block: 'center' }); } else if (t) showToast(t); }
 
 async function zdOpen(tab) {
   if (!CREATOR_TOKEN) return;
   if (tab) ZD.tab = tab;
   try { ZD.me = await apiCall('/api/zando/me'); } catch (e) { zdEl('zd-list').innerHTML = `<p class="feed-empty">${escapeHtml(e.message)}</p>`; return; }
-  setMsgBadge('zando', ZD.me.waiting || 0);
+  spBadge('zando', ZD.me.waiting);
   if (!zdEl('zd-country').options.length) zdEl('zd-country').innerHTML = zdCountries('', true);
-  zdEl('zd-cats').innerHTML = `<button data-c="" onclick="zdCat('')">Tout</button>` + Object.entries(ZD_CAT).map(([k, v]) => `<button data-c="${k}" onclick="zdCat('${k}')">${escapeHtml(v)}</button>`).join('');
+  zdEl('zd-cats').innerHTML = `<button data-c="" onclick="zdCat('')">Tout</button>` + Object.entries(ZD_CAT).map(([k, v]) => `<button data-c="${k}" onclick="zdCat('${k}')">${im(ZD_CIM[k])}<span>${escapeHtml(v)}</span></button>`).join('');
   zdLoad();
 }
 function zdCat(c) { ZD.cat = c; zdLoad(); }
@@ -17060,16 +17136,17 @@ function zdTab(t) { ZD.tab = t; zdLoad(); }
 let ZD_N = 0;
 async function zdLoad(more) {
   const n = ++ZD_N, box = zdEl('zd-list'), t = ZD.tab, find = t === 'articles' || t === 'livreurs';
-  document.querySelectorAll('.zd-tabs button').forEach((b) => b.classList.toggle('sel', b.dataset.t === t));
-  document.querySelectorAll('.zd-cats button').forEach((b) => b.classList.toggle('sel', b.dataset.c === ZD.cat));
+  document.querySelectorAll('#msg-pane-zando .zd-tabs button').forEach((b) => b.classList.toggle('sel', b.dataset.t === t));
+  document.querySelectorAll('#zd-cats button').forEach((b) => b.classList.toggle('sel', b.dataset.c === ZD.cat));
   zdEl('zd-find').style.display = find ? 'grid' : 'none'; zdEl('zd-cats').style.display = t === 'articles' ? 'flex' : 'none';
   const qs = `q=${encodeURIComponent(zdVal('pane-q'))}&country=${zdVal('zd-country')}&city=${encodeURIComponent(zdVal('zd-city'))}`;
   try {
     if (t === 'articles') {
       ZD.page = more === true ? ZD.page + 1 : 0;
       const d = await apiCall(`/api/zando/items?${qs}&category=${ZD.cat}&page=${ZD.page}`); if (n !== ZD_N) return;
-      ZD.items = ZD.page ? ZD.items.concat(d.items) : d.items;
-      box.innerHTML = ZD.items.length ? `<div class="zd-grid">${ZD.items.map(zdItemHtml).join('')}</div>${d.more ? '<button class="mini-btn" style="width:100%;margin-top:12px;padding:12px;" onclick="zdLoad(true)">Voir plus</button>' : ''}` : '<p class="feed-empty">Aucun article trouvé ici pour le moment.</p>';
+      const had = new Set(ZD.page ? ZD.items.map((x) => x.id) : []); ZD.items = (ZD.page ? ZD.items : []).concat(d.items.filter((x) => !had.has(x.id)));
+      box.innerHTML = `<button class="primary-btn gi-new" onclick="zdPublish()">${im('sacs')}<span>Publier un article</span></button>` + (ZD.items.length ? `<div class="cp-grid">${ZD.items.map(zdItemHtml).join('')}</div>${d.more ? '<button class="mini-btn" style="width:100%;padding:12px;" onclick="zdLoad(true)">Voir plus</button>' : ''}` : '<p class="feed-empty">Aucun article trouvé ici pour le moment.</p>');
+      promoWatch();
     } else if (t === 'livreurs') {
       const d = await apiCall(`/api/zando/couriers?${qs}`); if (n !== ZD_N) return;
       ZD.couriers = d.couriers;
@@ -17078,29 +17155,40 @@ async function zdLoad(more) {
       const d = await apiCall('/api/zando/orders'); if (n !== ZD_N) return;
       const q = plain(zdVal('pane-q')); ZD.orders = d.orders;
       box.innerHTML = d.orders.filter((o) => !q || plain([o.number, o.itemTitle, o.dropoff, o.buyer && o.buyer.name, o.seller && o.seller.name, o.courier && o.courier.name].join(' ')).includes(q)).map(zdOrderHtml).join('') || '<p class="feed-empty">Aucune commande.</p>';
-    } else await zdMine(n);
+    } else if (t === 'messages') await spMessages('zando', box, () => n === ZD_N);
+    else await zdMine(n);
   } catch (e) { if (n === ZD_N) box.innerHTML = `<p class="feed-empty">${escapeHtml(e.message)}</p>`; }
 }
 function zdItemHtml(i) {
-  return `<button class="zd-item" onclick="zdItem('${escapeHtml(i.id)}')">${i.photos[0] ? `<img src="${escapeHtml(i.photos[0])}" alt="" loading="lazy">` : ''}<div><b translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</b><span translate="no">${escapeHtml(i.title)}</span><small translate="no">📍 ${escapeHtml(zdPlace(i))}</small></div></button>`;
+  return giCell({ id: i.id, promo: i.promo, title: i.title, cover: i.cover, icon: ZD_CIM[i.category] || 'colis', video: (i.videos || []).length > 0, views: i.views, top: zdMoney(i.price, i.currency), open: `zdItem('${escapeHtml(i.id)}', '${escapeHtml(i.promo || '')}')` });
 }
 function zdCourierHtml(c) {
-  return `<div class="zd-card"><div class="zd-line">${avatarHtml(c.name, c.photoUrl, 46)}<div><b translate="no">${escapeHtml(c.name)}</b> <span class="zd-ok">✓ Vérifié</span><br><span>${escapeHtml(ZD_VEH[c.vehicle] || '')}</span> · <span translate="no">📍 ${escapeHtml(zdPlace(c))}</span><br><small class="feed-type">${escapeHtml(i18nF('{0} livraison(s) faite(s)', c.deliveries))}${c.online ? ' · 🟢 ' + escapeHtml(i18nT('En ligne')) : ''}</small></div></div>
+  return `<div class="zd-card"><div class="zd-line">${avatarHtml(c.name, c.photoUrl, 46)}<div><b translate="no">${escapeHtml(c.name)}</b> <span class="zd-ok">✓ Vérifié</span><br>${im(ZD_VIM[c.vehicle] || 'scooter')} <span>${escapeHtml(ZD_VEH[c.vehicle] || '')}</span> · <span translate="no">${escapeHtml(zdPlace(c))}</span><br><small class="feed-type">${escapeHtml(i18nF('{0} livraison(s) faite(s)', c.deliveries))}${c.online ? ' · 🟢 ' + escapeHtml(i18nT('En ligne')) : ''}</small></div></div>
     ${c.about ? `<p translate="no" style="margin:8px 0 0;">${escapeHtml(c.about)}</p>` : ''}
-    <div class="zd-acts"><button class="mini-btn" style="background:var(--gold);color:#1A1206;border-color:var(--gold);font-weight:700;" onclick="zdPickCourier('${escapeHtml(c.id)}')">${ZD.pick ? 'Choisir ce livreur' : '🛵 Demander une livraison'}</button>${rowActs(c.id, c.name, true)}</div></div>`;
+    <div class="zd-acts"><button class="mini-btn" style="background:var(--gold);color:#1A1206;border-color:var(--gold);font-weight:700;" onclick="zdPickCourier('${escapeHtml(c.id)}')">${im('scooter')}<span>${ZD.pick ? 'Choisir ce livreur' : 'Demander une livraison'}</span></button>${rowActs(c.id, c.name, true, 'zando')}</div></div>`;
 }
-async function zdItem(id) {
+async function zdItem(id, promo) {
   let i; try { i = (await apiCall('/api/zando/items/' + id)).item; } catch (e) { return showToast(e.message); }
+  if (promo) promoClick(promo);
   ZD.cur = i; const local = i.priceLocal && i.priceLocal.currency !== i.currency ? ` <small class="feed-type" translate="no">≈ ${escapeHtml(zdMoney(i.priceLocal.amount, i.priceLocal.currency))}</small>` : '';
-  zdSheet(`<div class="zd-photos">${i.photos.map((u) => `<img src="${escapeHtml(u)}" alt="">`).join('')}</div>
-    <h3 style="margin:0;" translate="no">${escapeHtml(i.title)}</h3><p style="font-size:20px;font-weight:800;margin:4px 0;"><span translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</span>${local}</p>
-    <p class="feed-type" translate="no">📍 ${escapeHtml(zdPlace(i))}</p>${i.status === 'epuise' ? '<p class="zd-warn">Article épuisé pour le moment.</p>' : ''}
+  zdSheet(`${mediaHtml(i)}<h3 style="margin:0;font-size:20px;" translate="no">${escapeHtml(i.title)}</h3><p class="feed-type" style="margin:2px 0 10px;" translate="no">👁 ${escapeHtml(kfmt(i.views || 0))}</p>${i.status === 'epuise' ? '<p class="zd-warn">Article épuisé pour le moment.</p>' : ''}
+    <div class="fiche"><div>${im('billets')}<span><small>Prix</small><b style="font-size:20px;" translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</b>${local}</span></div>
+      <div>${im('pin')}<span><small>Adresse</small><span translate="no">${escapeHtml([i.address, zdPlace(i)].filter(Boolean).join(' · '))}</span></span></div>
+      ${i.contact ? `<div>${im('mobile')}<span><small>Contact</small><b translate="no">${escapeHtml(i.contact)}</b></span></div>` : ''}</div>
     ${i.description ? `<p style="white-space:pre-wrap;font-size:14px;" translate="no">${escapeHtml(i.description)}</p>` : ''}
-    <div class="zd-card"><div class="zd-line">${avatarHtml(i.seller.name, i.seller.photoUrl, 42)}<div><b translate="no">${escapeHtml(i.seller.name)}</b> <span class="zd-ok">✓ Vérifié</span><br><small class="feed-type">${escapeHtml(i18nF('{0} vente(s) faite(s)', i.seller.sales))}</small></div>${i.mine ? '' : rowActs(i.seller.id, i.seller.name)}</div></div>
-    ${i.mine ? `<button class="mini-btn" style="width:100%;padding:12px;" onclick="zdItemForm(ZD.cur)">✏️ Modifier mon article</button>` : `<div style="display:flex;gap:8px;"><button class="mini-btn" style="flex:1;padding:12px;" onclick="zdAsk()">💬 Discuter</button>${i.status === 'actif' ? '<button class="primary-btn" style="flex:1;" onclick="zdOrder()">🛍️ Commander</button>' : ''}</div>
-    <button class="mini-btn" style="margin-top:12px;border:none;color:var(--muted);" onclick="zdReport()">🚩 Signaler cet article</button>`}`);
+    <div class="zd-card"><div class="zd-line">${avatarHtml(i.seller.name, i.seller.photoUrl, 46)}<div><b translate="no">${escapeHtml(i.seller.name)}</b> <span class="zd-ok">✓ Vérifié</span><br><small class="feed-type">${escapeHtml(i18nF('{0} vente(s) faite(s)', i.seller.sales))}</small></div></div></div>
+    ${i.mine ? `<div class="zd-acts"><button class="primary-btn" style="flex:1 1 100%;" onclick="spOpen('article', ZD.cur.id, ZD.cur.title)">${im('fusee')}<span>Sponsoriser cet article</span></button><button class="mini-btn" style="flex:1;" onclick="zdItemForm(ZD.cur)">Modifier</button><button class="mini-btn danger" style="flex:1;" onclick="zdClose();zdDel(ZD.cur.id)">Supprimer</button></div>`
+      : `${ctBig(i.seller.id, i.seller.name, 'zando')}${i.status === 'actif' ? `<button class="primary-btn" onclick="zdOrder()">${im('colis')}<span>Commander</span></button>` : ''}
+    <button class="mini-btn" style="margin-top:12px;border:none;color:var(--muted);" onclick="zdReport()">${im('drapeau')}<span>Signaler cet article</span></button>`}`, true);
 }
-function zdAsk() { const i = ZD.cur; zdClose(); openConversation(i.seller.id, i.seller.name); const t = document.getElementById('dm-input'); t.value = i18nF('Bonjour, ton article « {0} » est-il encore disponible ?', i.title); growTa(t); }
+// Publier : le dossier de vendeur une seule fois, puis l'article tout de suite.
+async function zdPublish() {
+  const p = ZD.me && ZD.me.partner;
+  if (!p || p.status === 'rejete') { ZD.then = 'article'; return zdPartnerForm(); }
+  if (p.status === 'suspendu') return showToast(i18nT('Ton espace est suspendu. Écris à l\'équipe Eaji.'));
+  if (!p.seller) { try { await apiCall('/api/zando/partner', { method: 'PATCH', body: { seller: true } }); ZD.me = await apiCall('/api/zando/me'); } catch (e) { return showToast(e.message); } }
+  zdItemForm();
+}
 async function zdReport() { const r = window.prompt(i18nT('Pourquoi signaler cet article ?')); if (!r || !r.trim()) return; try { await apiCall(`/api/zando/items/${ZD.cur.id}/report`, { method: 'POST', body: { reason: r } }); showToast(i18nT('Merci. L\'équipe Eaji va vérifier.')); } catch (e) { showToast(e.message); } }
 
 // Commander un article (avec ou sans livreur), ou demander seulement une livraison.
@@ -17111,7 +17199,7 @@ function zdOrder(courier, keep, only) {
     ${i ? `<p><b translate="no">${escapeHtml(i.title)}</b> · <span translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</span></p><label class="field-label">Quantité</label><input class="field" id="zd-qty" type="number" min="1" max="1000" value="${escapeHtml(k.qty || '1')}">` : ''}
     ${courier ? `<div class="zd-card"><div class="zd-line">${avatarHtml(courier.name, courier.photoUrl, 40)}<div><b translate="no">${escapeHtml(courier.name)}</b><br><span>${escapeHtml(ZD_VEH[courier.vehicle] || '')}</span></div>${i ? `<button class="mini-btn" onclick="zdOrder(null, zdKeep())">Enlever</button>` : ''}</div></div>
       <label class="field-label">Prix de la livraison, convenu avec le livreur</label><div style="display:flex;gap:6px;"><input class="field" id="zd-fee" inputmode="decimal" style="flex:1;" value="${escapeHtml(k.fee || '')}">${i ? `<span class="field" style="width:auto;" translate="no">${escapeHtml(i.currency)}</span>` : `<select class="field" id="zd-cur" style="width:auto;">${zdCurs(ZD.me.currency)}</select>`}</div>`
-      : `<button class="mini-btn" style="width:100%;padding:12px;margin-bottom:10px;" onclick="zdFindCourier()">🛵 Ajouter un livreur</button><p class="feed-type" style="margin:-4px 0 10px;">Sans livreur : tu récupères l'article avec le vendeur, ou il te l'apporte.</p>`}
+      : `<button class="mini-btn" style="width:100%;padding:12px;margin-bottom:10px;" onclick="zdFindCourier()">${im('scooter')}<span>Ajouter un livreur</span></button><p class="feed-type" style="margin:-4px 0 10px;">Sans livreur : tu récupères l'article avec le vendeur, ou il te l'apporte.</p>`}
     ${i ? '' : `<label class="field-label">Adresse où récupérer le colis</label><input class="field" id="zd-from" value="${escapeHtml(k.from || '')}">`}
     <label class="field-label">Adresse de livraison (pays, ville, quartier, avenue)</label><input class="field" id="zd-to" value="${escapeHtml(k.to || '')}">
     <label class="field-label">Message (facultatif)</label><textarea class="field" id="zd-note" rows="2" maxlength="500">${escapeHtml(k.note || '')}</textarea>
@@ -17139,8 +17227,8 @@ function zdOrderHtml(o) {
   if (o.role === 'acheteur' && ['acceptee', 'en_route'].includes(o.status) && paidOk) acts.push(btn('recu', '📦 J\'ai bien reçu', gold));
   if (['demande', 'acceptee'].includes(o.status) && (o.role === 'acheteur' || mineOk)) acts.push(btn('annuler', 'Annuler', 'danger'));
   if (['acceptee', 'en_route'].includes(o.status) || (o.status === 'livree' && !o.dispute && Date.now() - new Date(o.deliveredAt) < 6048e5)) acts.push(btn('probleme', '⚠️ Signaler un problème'));
-  const who = (p, l) => (p && p.id !== CREATOR_ID ? `<div class="zd-line" style="margin-top:8px;">${avatarHtml(p.name, p.photoUrl, 34)}<div><small class="feed-type">${l}</small><br><b translate="no">${escapeHtml(p.name)}</b></div>${rowActs(p.id, p.name, true)}</div>` : '');
-  return `<div class="zd-card" data-id="${escapeHtml(o.id)}"><div class="zd-line">${o.photoUrl ? `<img src="${escapeHtml(o.photoUrl)}" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;">` : '<span style="font-size:30px;">🛵</span>'}
+  const who = (p, l) => (p && p.id !== CREATOR_ID ? `<div class="zd-line" style="margin-top:8px;">${avatarHtml(p.name, p.photoUrl, 34)}<div><small class="feed-type">${l}</small><br><b translate="no">${escapeHtml(p.name)}</b></div>${rowActs(p.id, p.name, true, 'zando')}</div>` : '');
+  return `<div class="zd-card" data-id="${escapeHtml(o.id)}"><div class="zd-line">${o.photoUrl ? `<img src="${escapeHtml(o.photoUrl)}" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;">` : `<span style="font-size:44px;">${im('scooter')}</span>`}
     <div><b>${o.itemTitle ? `<span translate="no">${escapeHtml(o.itemTitle)}${o.quantity > 1 ? ' × ' + o.quantity : ''}</span>` : 'Livraison'}</b><br><span>${ZD_ST[o.status]}</span><br><small class="feed-type" translate="no">${escapeHtml(o.number)} · ${escapeHtml(msgWhen(o.createdAt))}</small></div></div>
     <div style="margin-top:8px;">${o.itemTotal ? `Article : <b translate="no">${escapeHtml(zdMoney(o.itemTotal, o.currency))}</b><br>` : ''}${o.courier ? `Livraison : <b translate="no">${escapeHtml(zdMoney(o.courierFee, o.currency))}</b><br>` : ''}<span>${o.payment === 'portefeuille' ? (o.status === 'annulee' || o.status === 'refusee' ? 'Portefeuille Eaji' : o.status === 'livree' ? '👛 Payée avec le portefeuille' : o.paid ? '🔒 Payée : argent gardé par Eaji jusqu\'à la remise' : '👛 À payer avec le portefeuille') : '🤝 Paiement en face à face'}</span></div>
     ${o.pickup ? `<div><small class="feed-type">Récupérer à :</small> <span translate="no">${escapeHtml(o.pickup)}</span></div>` : ''}<div><small class="feed-type">Livrer à :</small> <span translate="no">${escapeHtml(o.dropoff)}</span></div>${o.note ? `<div translate="no">💬 ${escapeHtml(o.note)}</div>` : ''}
@@ -17156,7 +17244,7 @@ async function zdAct(id, a) {
   if (a === 'annuler' && !window.confirm(i18nT('Annuler cette commande ?'))) return;
   if (a === 'payer' && !window.confirm(i18nF('Payer {0} avec ton portefeuille ? Eaji garde l\'argent jusqu\'à la remise.', formatMoney(o.totalUsd, 'USD')))) return;
   try { await apiCall(`/api/zando/orders/${id}/${a}`, { method: 'POST', body, pin: a === 'payer' }); } catch (e) { showToast(e.message); }
-  zdLoad(); apiCall('/api/zando/me').then((m) => { ZD.me = m; setMsgBadge('zando', m.waiting || 0); }).catch(() => {});
+  zdLoad(); apiCall('/api/zando/me').then((m) => { ZD.me = m; spBadge('zando', m.waiting); }).catch(() => {});
 }
 
 // Mon espace : devenir vendeur ou livreur, mes articles.
@@ -17169,10 +17257,11 @@ async function zdMine(n) {
       ${p.status === 'rejete' ? '<div class="zd-acts"><button class="mini-btn" onclick="zdPartnerForm()">Renvoyer ma demande</button></div>' : ''}
       ${p.status === 'verifie' && p.courier ? `<label class="zd-check"><input type="checkbox" ${p.available ? 'checked' : ''} onchange="zdAvail(this)"> <span>Je suis disponible pour livrer</span></label>` : ''}
       ${p.status === 'verifie' && !(p.courier && p.seller) ? `<div class="zd-acts"><button class="mini-btn" onclick="zdAlso(${p.seller ? "'courier'" : "'seller'"})">${p.seller ? 'Devenir aussi livreur' : 'Devenir aussi vendeur'}</button></div>` : ''}</div>`;
-    if (p.seller && p.status === 'verifie') {
+    if (p.seller && ['verifie', 'en_attente'].includes(p.status)) {
       const d = await apiCall('/api/zando/my-items'); if (n !== ZD_N) return; ZD.mine = d.items;
-      h += `<button class="primary-btn" style="margin-bottom:12px;" onclick="zdItemForm()">➕ Mettre un article en vente</button>` + (d.items.map((i) => `<div class="zd-card"><div class="zd-line">${i.photos[0] ? `<img src="${escapeHtml(i.photos[0])}" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;">` : ''}<div><b translate="no">${escapeHtml(i.title)}</b><br><span translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</span> · <span>${{ actif: 'En vente', epuise: 'Épuisé', retire: 'Retiré par l\'équipe Eaji' }[i.status]}</span></div></div>
-        ${i.status === 'retire' ? '' : `<div class="zd-acts"><button class="mini-btn" onclick="zdItemForm(ZD.mine.find((x) => x.id === '${escapeHtml(i.id)}'))">Modifier</button><button class="mini-btn" onclick="zdStock('${escapeHtml(i.id)}', '${i.status === 'actif' ? 'epuise' : 'actif'}')">${i.status === 'actif' ? 'Marquer épuisé' : 'Remettre en vente'}</button><button class="mini-btn danger" onclick="zdDel('${escapeHtml(i.id)}')">Supprimer</button></div>`}</div>`).join('') || '<p class="feed-empty">Aucun article en vente.</p>');
+      if (p.status === 'en_attente' && d.items.length) h += '<p class="zd-warn">Tes articles seront visibles par tous dès que l\'équipe Eaji aura vérifié ton dossier.</p>';
+      h += `<button class="primary-btn gi-new" onclick="zdPublish()">${im('sacs')}<span>Publier un article</span></button><button class="mini-btn gi-new" style="padding:13px;" onclick="spMine()">${im('fusee')}<span>Mes sponsorisations et mon budget</span></button>` + (d.items.map((i) => `<div class="zd-card"><div class="zd-line">${i.cover ? `<img src="${escapeHtml(i.cover)}" alt="" style="width:62px;height:62px;border-radius:10px;object-fit:cover;">` : ''}<div><b translate="no">${escapeHtml(i.title)}</b> <small translate="no">👁 ${escapeHtml(kfmt(i.views || 0))}</small><br><span translate="no">${escapeHtml(zdMoney(i.price, i.currency))}</span> · <span>${{ actif: 'En vente', epuise: 'Épuisé', retire: 'Retiré par l\'équipe Eaji' }[i.status]}</span></div></div>
+        ${i.status === 'retire' ? '' : `<div class="zd-acts">${i.status === 'actif' ? `<button class="mini-btn btn-on-gold" onclick="ZD.cur = ZD.mine.find((x) => x.id === '${escapeHtml(i.id)}');spOpen('article', ZD.cur.id, ZD.cur.title)">${im('fusee')}<span>Sponsoriser</span></button>` : ''}<button class="mini-btn" onclick="zdItemForm(ZD.mine.find((x) => x.id === '${escapeHtml(i.id)}'))">Modifier</button><button class="mini-btn" onclick="zdStock('${escapeHtml(i.id)}', '${i.status === 'actif' ? 'epuise' : 'actif'}')">${i.status === 'actif' ? 'Marquer épuisé' : 'Remettre en vente'}</button><button class="mini-btn danger" onclick="zdDel('${escapeHtml(i.id)}')">Supprimer</button></div>`}</div>`).join('') || '<p class="feed-empty">Aucun article en vente.</p>');
     }
   }
   if (n === ZD_N) box.innerHTML = h;
@@ -17190,35 +17279,42 @@ async function zdShrink(file) {
   try { const b = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
     const j = await canvasToJpeg(c, 0.85); return j ? new File([j], 'photo.jpg', { type: 'image/jpeg' }) : file; } catch (e) { return file; }
 }
-function zdPhotosHtml() { return ZD.photos.map((p, k) => `<span><img src="${escapeHtml(p.url)}" alt=""><button aria-label="Enlever" onclick="ZD.photos.splice(${k}, 1);zdEl('zd-thumbs').innerHTML = zdPhotosHtml()">✕</button></span>`).join(''); }
-async function zdAddPhotos(input) { for (const f of [...input.files].slice(0, 6 - ZD.photos.length)) { if (!f.type.startsWith('image/')) continue; const s = await zdShrink(f); ZD.photos.push({ file: s, url: URL.createObjectURL(s) }); } input.value = ''; zdEl('zd-thumbs').innerHTML = zdPhotosHtml(); }
-const zdKeyOf = (u) => { try { return decodeURIComponent(new URL(u).pathname).split('/').slice(-2).join('/'); } catch (e) { return ''; } };
 function zdItemForm(i) {
-  ZD.edit = i || null; ZD.photos = i ? i.photos.map((u) => ({ url: u, key: zdKeyOf(u) })) : []; const p = ZD.me.partner, v = i || { city: p.city, area: p.area, countryCode: p.countryCode, currency: ZD.me.currency, category: 'autre' };
-  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">${i ? 'Modifier mon article' : 'Mettre un article en vente'}</div>
-    <label class="field-label">Photos (6 au maximum)</label><div class="zd-thumbs" id="zd-thumbs">${zdPhotosHtml()}</div><input class="field" type="file" accept="image/*" multiple onchange="zdAddPhotos(this)">
+  ZD.edit = i || null; medSet(i); const p = ZD.me.partner, v = i || { city: p.city, area: p.area, countryCode: p.countryCode, currency: ZD.me.currency, category: 'autre', contact: storeGet('eaji_zd_tel') || '', address: storeGet('eaji_zd_adr') || '' };
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">${i ? 'Modifier mon article' : 'Publier un article'}</div>${p.status === 'en_attente' ? '<p class="zd-warn">Ton article sera visible par tous dès que l\'équipe Eaji aura vérifié ton dossier.</p>' : ''}
+    <label class="field-label">Photos (5 au maximum) et vidéos (3 au maximum)</label>${medForm()}
     <label class="field-label">Nom de l'article</label><input class="field" id="zf-title" maxlength="100" value="${escapeHtml(v.title || '')}">
-    <label class="field-label">Prix</label><div style="display:flex;gap:6px;"><input class="field" id="zf-price" inputmode="decimal" style="flex:1;" value="${escapeHtml(v.price || '')}"><select class="field" id="zf-cur" style="width:auto;">${zdCurs(v.currency)}</select></div>
+    <label class="field-label">Prix (obligatoire)</label><div style="display:flex;gap:6px;"><input class="field" id="zf-price" inputmode="decimal" style="flex:1;" value="${escapeHtml(v.price || '')}"><select class="field" id="zf-cur" style="width:auto;">${zdCurs(v.currency)}</select></div>
+    <label class="field-label">Contact (obligatoire)</label><input class="field" id="zf-tel" inputmode="tel" maxlength="30" placeholder="+243…" value="${escapeHtml(v.contact || '')}">
+    <label class="field-label">Adresse où se trouve l'article (obligatoire)</label><input class="field" id="zf-adr" maxlength="200" placeholder="N°, avenue, quartier, commune" value="${escapeHtml(v.address || '')}"><p class="feed-type" style="margin:-6px 0 10px;">Le contact et l'adresse sont visibles par tous ceux qui ouvrent l'article.</p>
+    <label class="field-label">Pays</label><select class="field" id="zf-cc">${zdCountries(v.countryCode)}</select><label class="field-label">Ville</label><input class="field" id="zf-city" value="${escapeHtml(v.city || '')}"><label class="field-label">Commune ou quartier</label><input class="field" id="zf-area" value="${escapeHtml(v.area || '')}">
     <label class="field-label">Catégorie</label><select class="field" id="zf-cat">${zdOpts(ZD_CAT, v.category)}</select>
     <label class="field-label">Description</label><textarea class="field" id="zf-desc" rows="3" maxlength="2000">${escapeHtml(v.description || '')}</textarea>
-    <label class="field-label">Pays</label><select class="field" id="zf-cc">${zdCountries(v.countryCode)}</select><label class="field-label">Ville</label><input class="field" id="zf-city" value="${escapeHtml(v.city || '')}"><label class="field-label">Commune ou quartier</label><input class="field" id="zf-area" value="${escapeHtml(v.area || '')}">
     <p class="zd-warn">Interdits : armes, drogues, médicaments, alcool, tabac, animaux protégés, objets volés ou contrefaits, contenus sexuels.</p>
-    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="zdSaveItem()">${i ? 'Enregistrer' : 'Mettre en vente'}</button>`);
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="zdSaveItem()">${i ? 'Enregistrer' : 'Publier'}</button>`, true);
 }
 async function zdSaveItem() {
-  const b = zdEl('zd-go'), txt = b.textContent; zdErr(''); b.disabled = true; b.textContent = i18nT('Envoi en cours…');
+  const b = zdEl('zd-go'), txt = b.textContent; zdErr('');
+  if (!MED.photos.length && !MED.videos.length) return zdErr(i18nT('Ajoute au moins une photo ou une vidéo.'));
+  if (zdVal('zf-title').length < 3) return zdErr(i18nT('Écris le nom de l\'article.'));
+  if (!(Number(zdVal('zf-price').replace(/\s/g, '').replace(',', '.')) > 0)) return zdErr(i18nT('Écris le prix.'));
+  if (zdVal('zf-tel').replace(/\D/g, '').length < 8) return zdErr(i18nT('Écris le numéro de contact.'));
+  if (zdVal('zf-adr').length < 6) return zdErr(i18nT('Écris l\'adresse où se trouve l\'article.'));
+  b.disabled = true;
   try {
-    for (const p of ZD.photos) if (!p.key) { if (await checkNudity(p.file, () => {}) === 'bloque') throw new Error(NUDITY_BLOCKED_MESSAGE); p.key = await uploadPrivate(p.file, 'article.jpg'); }
-    await apiCall('/api/zando/items' + (ZD.edit ? '/' + ZD.edit.id : ''), { method: ZD.edit ? 'PATCH' : 'POST', body: { title: zdVal('zf-title'), price: zdVal('zf-price').replace(/\s/g, '').replace(',', '.'), currency: zdVal('zf-cur'), category: zdVal('zf-cat'), description: zdVal('zf-desc'), countryCode: zdVal('zf-cc'), city: zdVal('zf-city'), area: zdVal('zf-area'), photos: ZD.photos.map((p) => p.key) } });
-    zdClose(); showToast(i18nT('Article enregistré ✓')); zdTab('moi');
+    const m = await medUpload((t) => { b.textContent = t; });
+    const d = await apiCall('/api/zando/items' + (ZD.edit ? '/' + ZD.edit.id : ''), { method: ZD.edit ? 'PATCH' : 'POST', body: { ...m, title: zdVal('zf-title'), price: zdVal('zf-price').replace(/\s/g, '').replace(',', '.'), currency: zdVal('zf-cur'), category: zdVal('zf-cat'), description: zdVal('zf-desc'), countryCode: zdVal('zf-cc'), city: zdVal('zf-city'), area: zdVal('zf-area'), address: zdVal('zf-adr'), contact: zdVal('zf-tel') } });
+    storeSet('eaji_zd_tel', zdVal('zf-tel')); storeSet('eaji_zd_adr', zdVal('zf-adr'));
+    zdClose(); showToast(i18nT('Article enregistré ✓')); zdTab('moi'); if (!ZD.edit && d.id && ZD.me.partner.status === 'verifie') zdItem(d.id);
   } catch (e) { zdErr(e.message); b.disabled = false; b.textContent = txt; }
 }
 let ZD_SELF = null;
 function zdPartnerForm() {
   const m = ZD.me, p = m.partner || {}, idv = m.identityVerified; ZD_SELF = null;
-  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">Devenir vendeur ou livreur</div>
-    <label class="zd-check"><input type="checkbox" id="zp-seller" ${p.seller ? 'checked' : ''}> <span>🛍️ Je veux vendre des articles</span></label>
-    <label class="zd-check"><input type="checkbox" id="zp-courier" ${p.courier ? 'checked' : ''} onchange="zdEl('zp-veh-box').style.display = this.checked ? 'block' : 'none'"> <span>🛵 Je veux livrer des colis (personne ou agence)</span></label>
+  const art = ZD.then === 'article' || p.seller;
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">${ZD.then === 'article' ? 'Avant de publier' : 'Devenir vendeur ou livreur'}</div>${ZD.then === 'article' ? '<p class="feed-type" style="font-size:13px;">Une seule fois : l\'équipe Eaji vérifie qui tu es, pour protéger les acheteurs. Juste après l\'envoi, tu publies ton article.</p>' : ''}
+    <label class="zd-check"><input type="checkbox" id="zp-seller" ${art ? 'checked' : ''}> <span>${im('sacs')} <span>Je veux vendre des articles</span></span></label>
+    <label class="zd-check"><input type="checkbox" id="zp-courier" ${p.courier ? 'checked' : ''} onchange="zdEl('zp-veh-box').style.display = this.checked ? 'block' : 'none'"> <span>${im('scooter')} <span>Je veux livrer des colis (personne ou agence)</span></span></label>
     <div id="zp-veh-box" style="display:${p.courier ? 'block' : 'none'};"><label class="field-label">Moyen de livraison</label><select class="field" id="zp-veh">${zdOpts(ZD_VEH, p.vehicle || 'moto')}</select><label class="zd-check"><input type="checkbox" id="zp-abroad" ${p.shipsAbroad ? 'checked' : ''}> <span>Je livre aussi vers d'autres pays</span></label></div>
     <label class="field-label">Nom de la boutique ou de l'agence (facultatif)</label><input class="field" id="zp-biz" maxlength="80" value="${escapeHtml(p.businessName || '')}">
     <label class="field-label">Présentation (facultatif)</label><input class="field" id="zp-about" maxlength="300" value="${escapeHtml(p.about || '')}">
@@ -17249,10 +17345,458 @@ async function zdSendPartner() {
     if (!idv) Object.assign(body, { fullName: zdVal('zp-name'), birthDate: zdVal('zp-birth'), idType: zdVal('zp-type'), idNumber: zdVal('zp-num'), idFrontKey: await up(f('zp-front'), 'identite-recto.jpg'), idBackKey: await up(f('zp-back'), 'identite-verso.jpg'), selfieKey: await up(ZD_SELF, 'selfie.jpg') });
     if (own === 'responsable') body.guardianIdKey = await up(f('zp-gid'), 'responsable.jpg');
     await apiCall('/api/zando/partner', { method: 'POST', body });
-    ZD_SELF = null; zdClose(); showToast(i18nT('Documents envoyés. Tu seras prévenu dès la vérification.')); zdOpen('moi');
+    ZD_SELF = null; zdClose(); showToast(i18nT('Documents envoyés. Tu seras prévenu dès la vérification.')); const next = ZD.then === 'article' && body.seller; ZD.then = null; await zdOpen('moi'); if (next) zdItemForm();
   } catch (e) { zdErr(e.message); b.disabled = false; b.textContent = i18nT('Envoyer pour vérification'); }
 }
 document.getElementById('theme-pref').value = storeGet('eaji_theme') || 'clair';
+</script>
+<script>
+// ==================== Zando et Entrepreneurs : grille, publication complète, conversations à part ====================
+const im = (n) => `<i class="im im-${n}" aria-hidden="true"></i>`;
+const SP_NAMES = { zando: ['globe', 'Zando'], projets: ['accord', 'Entrepreneurs'] };
+// Compteurs des images Zando et Entrepreneurs : demandes à traiter + messages et appels manqués de l'espace.
+const SP = { wait: { zando: 0, projets: 0 }, un: { zando: 0, projets: 0 } };
+function spBadge(space, wait) {
+  if (wait !== undefined) SP.wait[space] = Number(wait) || 0;
+  setMsgBadge(space, SP.wait[space] + SP.un[space]);
+  const t = zdEl('spt-' + space); if (t) { t.textContent = SP.un[space] > 99 ? '99+' : SP.un[space]; t.classList.toggle('on', SP.un[space] > 0); }
+}
+function spUnread(u) {
+  for (const s of ['zando', 'projets']) {
+    const n = (u && u[s]) || 0, more = n !== SP.un[s]; SP.un[s] = n; spBadge(s);
+    if (more && MSG_PANE === s && (s === 'zando' ? ZD.tab : PJ.tab) === 'messages' && zdEl('dm-thread-view').style.display === 'none') (s === 'zando' ? zdLoad : pjLoad)();
+  }
+}
+// Case de la grille : l'image, le prix, le nom, les vues.
+function giCell(o) {
+  return `<button class="cp-cell gi" data-id="${escapeHtml(o.id)}"${o.promo ? ` data-promo="${escapeHtml(o.promo)}"` : ''} aria-label="${escapeHtml(o.title)}" ${o.cover ? `style="background-image:url('${escapeHtml(o.cover)}');"` : ''} onclick="${o.open}">${o.cover ? '' : `<span class="cp-txt big">${im(o.icon)}</span>`}
+    ${o.promo ? '<span class="gi-ad">Sponsorisé</span>' : ''}${o.video ? '<span class="cp-k">▶</span>' : ''}<span class="cp-v">${o.top ? `<b translate="no">${escapeHtml(o.top)}</b>` : ''}<span translate="no">${escapeHtml(o.title)}</span><span translate="no">👁 ${escapeHtml(kfmt(Number(o.views) || 0))}</span></span></button>`;
+}
+function mediaHtml(x) {
+  const n = x.photos.length + x.videos.length; if (!n) return '';
+  return `<div class="zd-photos${n === 1 ? ' n1' : ''}">${x.photos.map((u) => `<img src="${escapeHtml(u)}" alt="">`).join('')}${x.videos.map((v) => `<video src="${escapeHtml(v.url)}" poster="${escapeHtml(v.poster || VIDE)}" controls playsinline preload="${v.poster ? 'none' : 'metadata'}" controlsList="nodownload"></video>`).join('')}</div>${n > 1 ? `<p class="md-n">${escapeHtml(i18nF('{0} images et vidéos : glisse pour les voir', n))}</p>` : ''}`;
+}
+// Écrire, envoyer un vocal, appeler : tout reste dans l'espace d'où l'on vient.
+function ctBig(id, name, space) {
+  const b = (k, i, l) => `<button onclick="ctGo('${k}', this.parentNode.dataset)">${im(i)}<span>${l}</span></button>`;
+  return `<div class="ct-big" data-id="${escapeHtml(id)}" data-name="${escapeHtml(name)}" data-space="${space}">${b('msg', 'bulle', 'Message')}${b('vocal', 'micro', 'Audio')}${b('audio', 'tel1', 'Appel')}${b('video', 'video', 'Vidéo')}</div>`;
+}
+function ctGo(kind, d) {
+  const hi = kind !== 'msg' ? '' : d.space === 'zando' && ZD.cur ? i18nF('Bonjour, ton article « {0} » est-il encore disponible ?', ZD.cur.title) : '';
+  zdClose(); openConversation(d.id, d.name, d.space);
+  const t = zdEl('dm-input'); if (hi && !t.value.trim()) { t.value = hi; growTa(t); }
+  if (kind === 'vocal') setTimeout(toggleVoiceRecording, 400);
+  if (kind === 'audio' || kind === 'video') setTimeout(() => startCall(kind), 350);
+}
+// Onglet « Messages » de Zando et d'Entrepreneurs : conversations, entretiens et appels de cet espace seulement.
+async function spMessages(space, box, ok) {
+  const [c, h, g] = await Promise.all([apiCall('/api/conversations?space=' + space), apiCall('/api/calls/history?space=' + space), space === 'projets' ? apiCall('/api/groups?space=projets').catch(() => ({ groups: [] })) : { groups: [] }]);
+  const raw = zdVal('pane-q'), found = raw.length > 1 ? (await apiCall(`/api/messages-search?space=${space}&q=${encodeURIComponent(raw)}`).catch(() => ({ results: [] }))).results : [];
+  if (!ok()) return;
+  const q = plain(raw), hit = (n) => !q || plain(n).includes(q); PJ.talk = c.conversations;
+  box.innerHTML = (space === 'projets' ? `<button class="primary-btn gi-new" onclick="pjMeet()">${im('video')}<span>Entretien à plusieurs</span></button>` : '')
+    + g.groups.filter((x) => hit(x.name)).map((x) => `<div class="conv-item conv-row${x.unread ? ' unread' : ''}" onclick="openGroup('${escapeHtml(x.id)}')"><span class="chat-av group">${im('gens')}</span>
+        <div class="grow"><b translate="no">${escapeHtml(x.name)}${x.unread ? ` <em class="conv-unread">${x.unread}</em>` : ''}</b><span>${x.active_call ? 'Entretien en cours : touche la caméra pour entrer' : `<span translate="no">${escapeHtml(x.last_audio ? '🎤' : (x.last_text || (x.last_file ? '📎 ' + x.last_file : '')))}</span>`}</span>${lastMsgWhen(x.last_at)}</div>
+        <span class="ct-acts" onclick="event.stopPropagation()"><button class="call-btn" title="Entretien vidéo" onclick="openGroup('${escapeHtml(x.id)}').then(() => { if (CHAT_GROUP_ID) startCall('video'); })">${im('video')}</button></span></div>`).join('')
+    + c.conversations.filter((x) => hit(x.other_name)).map((x) => `<div class="conv-item conv-row${x.unread ? ' unread' : ''}" style="position:relative;" data-name="${escapeHtml(x.other_name)}" onclick="openConversation('${escapeHtml(x.other_id)}', this.dataset.name, '${space}')">${avatarHtml(x.other_name, x.otherPhotoUrl)}${x.online ? '<i class="conv-online" title="En ligne"></i>' : ''}
+        <div class="grow"><b translate="no">${escapeHtml(x.other_name)}${x.unread ? ` <em class="conv-unread">${x.unread}</em>` : ''}</b><span translate="no">${escapeHtml(x.last_text || '')}</span>${lastMsgWhen(x.created_at, Boolean(x.last_mine))}</div>${rowActs(x.other_id, x.other_name, false, space)}</div>`).join('')
+    + (c.conversations.length || g.groups.length ? '' : `<p class="feed-empty">${space === 'zando' ? 'Aucune conversation. Ouvre un article pour écrire au vendeur.' : 'Aucune conversation. Ouvre un projet ou un bailleur pour lui écrire.'}</p>`)
+    + (found.length ? '<div class="section-title" style="margin-top:14px;">Messages trouvés</div>' + found.map((m) => `<div class="conv-item conv-row" data-name="${escapeHtml(m.name)}" onclick="openConversation('${escapeHtml(m.otherId)}', this.dataset.name, '${space}')"><div class="grow"><b translate="no">${escapeHtml(m.name)}</b><span translate="no">${escapeHtml(m.text)}</span>${lastMsgWhen(m.at, Boolean(m.mine))}</div></div>`).join('') : '')
+    + (h.calls.length ? '<div class="section-title" style="margin-top:14px;">Appels</div><div id="sp-calls"></div>' : '');
+  if (h.calls.length) renderCallRows(zdEl('sp-calls'), h.calls.slice(0, 30), '', space);
+  apiCall('/api/calls-missed/seen', { method: 'POST', body: { space } }).then(refreshUnread).catch(() => {});
+}
+
+// ---- Photos et vidéos d'un article ou d'un projet : 5 photos et 3 vidéos au plus ----
+const MED = { photos: [], videos: [], max: { photos: 5, videos: 3 }, videoMo: 100 };
+function medSet(x) {
+  MED.photos = x && x.keys ? x.keys.photos.map((key, i) => ({ key, url: x.photos[i] || '' })) : [];
+  MED.videos = x && x.keys ? x.keys.videos.map((v, i) => ({ key: v.key, posterKey: v.poster, url: (x.videos[i] || {}).poster || '' })) : [];
+}
+function medHtml() {
+  const t = (k) => MED[k].map((p, i) => `<span>${p.url ? `<img src="${escapeHtml(p.url)}" alt="">` : `<img src="${VIDE}" alt="" style="background:#2a2f45;">`}${k === 'videos' ? '<i class="vid">▶</i>' : ''}<button aria-label="Enlever" onclick="MED.${k}.splice(${i}, 1);medDraw()">✕</button></span>`).join('');
+  return `<div class="zd-thumbs">${t('photos')}${t('videos')}</div>`;
+}
+function medDraw() { const b = zdEl('md-box'); if (!b) return; b.innerHTML = medHtml(); zdEl('md-p').textContent = `${MED.photos.length}/${MED.max.photos}`; zdEl('md-v').textContent = `${MED.videos.length}/${MED.max.videos}`; }
+function medForm() {
+  return `<div id="md-box">${medHtml()}</div><div class="md-pick"><label class="mini-btn">${im('camera')}<span>Photos</span> <b id="md-p" translate="no">${MED.photos.length}/${MED.max.photos}</b><input type="file" accept="image/*" multiple onchange="medAdd(this)"></label>
+    <label class="mini-btn">${im('video')}<span>Vidéos</span> <b id="md-v" translate="no">${MED.videos.length}/${MED.max.videos}</b><input type="file" accept="video/*" multiple onchange="medAdd(this)"></label></div>`;
+}
+async function medAdd(input) {
+  const files = [...input.files]; input.value = '';
+  for (const f of files) {
+    const v = String(f.type).startsWith('video/'); if (!v && !String(f.type).startsWith('image/')) continue;
+    const list = v ? MED.videos : MED.photos, max = v ? MED.max.videos : MED.max.photos;
+    if (list.length >= max) { showToast(i18nF(v ? '{0} vidéos au maximum.' : '{0} photos au maximum.', max)); continue; }
+    if (v && f.size > MED.videoMo * 1048576) { showToast(i18nF('Vidéo trop lourde : {0} Mo au maximum.', MED.videoMo)); continue; }
+    if (!v) { const s = await zdShrink(f); list.push({ file: s, url: URL.createObjectURL(s) }); medDraw(); continue; }
+    const x = { file: f, url: '' }; list.push(x); medDraw();
+    const u = URL.createObjectURL(f); try { const c = await videoFrameCanvas(u, false), b = c && await canvasToJpeg(c); if (b) { x.poster = new File([b], 'apercu.jpg', { type: 'image/jpeg' }); x.url = URL.createObjectURL(b); } } catch (e) { /* sans aperçu */ } URL.revokeObjectURL(u); medDraw();
+  }
+}
+async function medSend(file, name, contentType) {
+  const up = await apiCall('/api/content/upload-url', { method: 'POST', body: { contentType, fileName: name, mimeType: file.type || 'application/octet-stream', fileSizeBytes: file.size } });
+  await sendFileToStorage(up, file); return up.storageKey;
+}
+// Envoie ce qui n'est pas encore en ligne ; un nouvel essai ne renvoie pas ce qui est déjà parti.
+async function medUpload(step) {
+  const todo = [...MED.photos, ...MED.videos].filter((p) => !p.key); let n = 0;
+  for (const p of todo) {
+    step(i18nF('Envoi {0} / {1}…', ++n, todo.length)); const v = MED.videos.includes(p);
+    if (await checkNudity(p.file, () => {}) === 'bloque') throw new Error(NUDITY_BLOCKED_MESSAGE);
+    if (p.poster && !p.posterKey) p.posterKey = await medSend(p.poster, 'apercu.jpg', 'photo');
+    p.key = await medSend(p.file, v ? (p.file.name || 'video.mp4') : 'photo.jpg', v ? 'video_courte' : 'photo');
+  }
+  return { photos: MED.photos.map((p) => p.key), videos: MED.videos.map((p) => ({ key: p.key, poster: p.posterKey || null })) };
+}
+// 200 mots au plus : ce qui dépasse n'est pas écrit.
+function w200(el) { const m = [...el.value.matchAll(/\S+/g)]; if (m.length > 200) { el.value = el.value.slice(0, m[199].index + m[199][0].length); showToast(i18nT('200 mots au maximum.')); } growTa(el); }
+const box200 = (id, v, ph) => `<textarea class="field grow-ta" id="${id}" rows="4" data-max-words="200" oninput="w200(this)" placeholder="${escapeHtml(i18nT(ph))}">${escapeHtml(v || '')}</textarea><p class="ta-count" id="${id}-count" style="margin:-6px 0 10px;">${escapeHtml(i18nF('{0} / {1} mots', wordCount(v || ''), 200))}</p>`;
+
+// ==================== 🤝 Entrepreneurs : porteurs de projet et bailleurs ====================
+let PJ = { me: null, tab: 'projets', sector: '', page: 0, items: [], talk: [], funders: [], cur: null };
+const PJ_SEC = { agriculture: ['epi', 'Agriculture'], commerce: ['sacs', 'Commerce'], technologie: ['pc', 'Technologie'], energie: ['energie', 'Énergie'], sante: ['sante', 'Santé'], education: ['ecole', 'Éducation'], industrie: ['usine', 'Industrie'], construction: ['brique', 'Construction'], transport: ['camion', 'Transport'], artisanat: ['jarre', 'Artisanat'], finance: ['banque', 'Finance'], autre: ['idee', 'Autre'] };
+const PJ_KIND = { personne: 'Personne', entreprise: 'Entreprise', cooperative: 'Coopérative', ong: 'ONG ou association', banque: 'Banque', fonds: 'Fonds d\'investissement', autre: 'Autre' };
+const pjSecOpts = (sel) => Object.entries(PJ_SEC).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${v[1]}</option>`).join('');
+async function pjOpen(tab) {
+  if (!CREATOR_TOKEN) return;
+  if (tab) PJ.tab = tab;
+  try { PJ.me = await apiCall('/api/projets/me'); } catch (e) { zdEl('pj-list').innerHTML = `<p class="feed-empty">${escapeHtml(e.message)}</p>`; return; }
+  spBadge('projets', PJ.me.waiting);
+  if (!zdEl('pj-country').options.length) zdEl('pj-country').innerHTML = zdCountries('', true);
+  zdEl('pj-cats').innerHTML = `<button data-c="" onclick="pjSec('')">Tout</button>` + Object.entries(PJ_SEC).map(([k, v]) => `<button data-c="${k}" onclick="pjSec('${k}')">${im(v[0])}<span>${v[1]}</span></button>`).join('');
+  pjLoad();
+}
+function pjSec(c) { PJ.sector = c; pjLoad(); }
+function pjTab(t) { PJ.tab = t; pjLoad(); }
+let PJ_N = 0;
+async function pjLoad(more) {
+  if (!PJ.me) return;
+  const n = ++PJ_N, box = zdEl('pj-list'), t = PJ.tab, find = ['projets', 'cagnottes', 'bailleurs'].includes(t), ok = () => n === PJ_N;
+  document.querySelectorAll('#pj-tabs button').forEach((b) => b.classList.toggle('sel', b.dataset.t === t));
+  document.querySelectorAll('#pj-cats button').forEach((b) => b.classList.toggle('sel', b.dataset.c === PJ.sector));
+  zdEl('pj-find').style.display = find ? '' : 'none'; zdEl('pj-cats').style.display = find ? 'flex' : 'none';
+  const p = PJ.me.profil, qs = `q=${encodeURIComponent(zdVal('pane-q'))}&country=${zdVal('pj-country')}&sector=${PJ.sector}`;
+  try {
+    if (t === 'projets' || t === 'cagnottes') {
+      PJ.page = more === true ? PJ.page + 1 : 0;
+      const d = await apiCall(`/api/projets?${qs}&page=${PJ.page}${t === 'cagnottes' ? '&funds=1' : ''}`); if (!ok()) return;
+      const seen = new Set(PJ.page ? PJ.items.map((x) => x.id) : []); PJ.items = (PJ.page ? PJ.items : []).concat(d.projets.filter((x) => !seen.has(x.id)));
+      const top = t === 'cagnottes' ? `<button class="primary-btn gi-new" onclick="pjAskFund()">${im('argent')}<span>Demander une cagnotte</span></button>`
+        : !p ? `<button class="primary-btn gi-new" onclick="pjProfilForm()">${im('immeuble')}<span>Créer mon établissement</span></button><p class="feed-type" style="margin:-4px 0 12px;">Inscris-toi comme porteur de projet, comme bailleur, ou les deux. Les bailleurs voient tous les projets.</p>`
+        : p.owner ? `<button class="primary-btn gi-new" onclick="pjForm()">${im('idee')}<span>Publier un projet</span></button>` : '';
+      box.innerHTML = top + (PJ.items.length ? `<div class="cp-grid">${PJ.items.map(pjCell).join('')}</div>${d.more ? '<button class="mini-btn" style="width:100%;padding:12px;" onclick="pjLoad(true)">Voir plus</button>' : ''}`
+        : `<p class="feed-empty">${t === 'cagnottes' ? 'Aucune cagnotte ouverte pour le moment.' : 'Aucun projet à afficher ici pour le moment.'}</p>`)
+        + (t === 'projets' && p && p.owner && !p.funder ? '<p class="feed-type">Tes projets sont vus par les bailleurs. Toi, tu vois leurs profils dans « Bailleurs ».</p>' : '');
+      promoWatch();
+    } else if (t === 'bailleurs') {
+      if (!p || !p.owner) { box.innerHTML = `<div class="zd-card" style="text-align:center;"><div style="font-size:64px;">${im('banque')}</div><p>Les profils des bailleurs sont réservés aux porteurs de projet.</p><button class="primary-btn" onclick="pjProfilForm()">${p ? 'Devenir aussi porteur de projet' : 'Créer mon établissement'}</button></div>`; return; }
+      const d = await apiCall('/api/projets/bailleurs?' + qs); if (!ok()) return; PJ.funders = d.bailleurs;
+      box.innerHTML = d.bailleurs.map(pjFunderHtml).join('') || '<p class="feed-empty">Aucun bailleur trouvé pour le moment.</p>';
+    } else if (t === 'messages') await spMessages('projets', box, ok);
+    else await pjMine(box, ok);
+  } catch (e) { if (ok()) box.innerHTML = `<p class="feed-empty">${escapeHtml(e.message)}</p>`; }
+}
+const pjCell = (x) => giCell({ id: x.id, promo: x.promo, title: x.title, cover: x.cover, icon: (PJ_SEC[x.sector] || PJ_SEC.autre)[0], video: x.hasVideo, views: x.views, top: x.promoKind === 'cagnotte' || (x.fund && PJ.tab === 'cagnottes') ? `💰 ${x.fund ? x.fund.percent : 0} %` : x.amount ? zdMoney(x.amount, x.currency) : '', open: `pjItem('${escapeHtml(x.id)}', '${escapeHtml(x.promo || '')}')` });
+const pjRange = (f) => (f.minUsd && f.maxUsd ? i18nF('De {0} à {1}', zdMoney(f.minUsd, 'USD'), zdMoney(f.maxUsd, 'USD')) : f.maxUsd ? i18nF('Jusqu\'à {0}', zdMoney(f.maxUsd, 'USD')) : f.minUsd ? i18nF('À partir de {0}', zdMoney(f.minUsd, 'USD')) : '');
+const pjSecs = (l) => l.map((s) => PJ_SEC[s]).filter(Boolean).map((s) => `<span style="white-space:nowrap;">${im(s[0])} <span>${s[1]}</span></span>`).join(' ');
+const OK_ID = '<span class="zd-ok">✓ Vérifié</span>';
+function pjFunderHtml(f) {
+  return `<div class="zd-card"><div class="zd-line" onclick="pjEtab('${escapeHtml(f.id)}')">${avatarHtml(f.name, f.photoUrl, 64)}<div><b style="font-size:15px;" translate="no">${escapeHtml(f.name)}</b> ${f.verified ? OK_ID : ''}<br><span>${PJ_KIND[f.kind] || ''}</span> · <span translate="no">${escapeHtml(zdPlace(f))}</span>${pjRange(f) ? `<br><b>${escapeHtml(pjRange(f))}</b>` : ''}</div></div>
+    ${f.sectors.length ? `<p style="margin:8px 0 0;line-height:1.9;">${pjSecs(f.sectors)}</p>` : ''}<p class="txt" translate="no">${escapeHtml(f.about.length > 260 ? f.about.slice(0, 260) + '…' : f.about)}</p>${ctBig(f.id, f.name, 'projets')}</div>`;
+}
+async function pjEtab(id) {
+  let d; try { d = await apiCall('/api/projets/etablissement/' + id); } catch (e) { return showToast(e.message); }
+  const f = d.profil; PJ.items = d.projets.concat(PJ.items.filter((x) => !d.projets.some((y) => y.id === x.id)));
+  zdSheet(`<div style="text-align:center;">${avatarHtml(f.name, f.photoUrl, 110)}<h3 style="margin:8px 0 0;" translate="no">${escapeHtml(f.name)}</h3><p style="margin:4px 0;">${f.verified ? OK_ID + ' ' : ''}<span>${[f.owner && 'Porteur de projet', f.funder && 'Bailleur'].filter(Boolean).join('</span> · <span>')}</span></p></div>
+    <div class="fiche"><div>${im('immeuble')}<span><small>Type</small><span>${PJ_KIND[f.kind] || ''}</span></span></div><div>${im('pin')}<span translate="no">${escapeHtml(zdPlace(f))}</span></div>${f.funder && pjRange(f) ? `<div>${im('billets')}<span><small>Montants financés</small>${escapeHtml(pjRange(f))}</span></div>` : ''}${f.sectors.length ? `<div>${im('cible')}<span style="line-height:1.9;">${pjSecs(f.sectors)}</span></div>` : ''}</div>
+    <div class="zd-card"><b>L'entrepreneur et son établissement</b><p class="txt" translate="no">${escapeHtml(f.about)}</p></div>${f.id === CREATOR_ID ? '' : ctBig(f.id, f.name, 'projets')}
+    ${d.projets.length ? `<div class="section-title" style="color:var(--text);">Ses projets</div><div class="cp-grid" style="margin:0 0 14px;">${d.projets.map(pjCell).join('')}</div>` : ''}`, true);
+}
+
+// ---- Un projet en entier ----
+async function pjItem(id, promo) {
+  let x; try { x = (await apiCall('/api/projets/' + id)).projet; } catch (e) { return showToast(e.message); }
+  PJ.cur = x; if (promo) promoClick(promo); const f = x.fund, s = PJ_SEC[x.sector] || PJ_SEC.autre;
+  const state = f && { en_attente: 'Ta demande de cagnotte est étudiée par l\'équipe Eaji.', refusee: 'Ta demande de cagnotte est refusée.', fermee: 'Cette cagnotte est fermée.' }[f.status];
+  const fund = !f ? '' : `<div class="zd-card" id="pj-fund"><b style="font-size:15px;">${im('argent')} <span>Cagnotte</span></b>${state ? `<p>${state}</p>${f.note ? `<p translate="no">${escapeHtml(f.note)}</p>` : ''}` : ''}
+      ${f.status === 'ouverte' || f.people ? `<div class="jauge"><i style="width:${f.percent}%;"></i></div><b translate="no">${f.percent} %</b> · <span>${escapeHtml(i18nF('{0} reçus sur {1}', zdMoney(f.gotUsd, 'USD'), zdMoney(f.goal, f.currency)))}</span> · <span>${escapeHtml(i18nF('{0} contribution(s)', f.people))}</span>` : ''}
+      ${f.status === 'ouverte' && !x.mine ? `<button class="primary-btn" style="margin-top:10px;" onclick="pjGive()">Contribuer</button><p class="feed-type" style="margin:8px 0 0;">L'argent va directement au porteur du projet.</p>` : ''}
+      ${(f.list || []).map((d) => `<div class="zd-line" style="margin-top:10px;"><div><b>${d.name ? `<span translate="no">${escapeHtml(d.name)}</span>` : 'Une personne'}</b> · <span translate="no">${escapeHtml(zdMoney(d.amount, d.currency))}</span>${d.status === 'declare' ? `<br><small class="feed-type">${d.reference ? escapeHtml(i18nF('Référence : {0}', d.reference)) : 'En attente de confirmation'}</small>` : ''}</div>
+        ${x.mine && d.status === 'declare' ? `<button class="mini-btn" onclick="pjGot('${escapeHtml(d.id)}', 'recu')">✅ Reçu</button><button class="mini-btn danger" onclick="pjGot('${escapeHtml(d.id)}', 'non-recu')">Pas reçu</button>` : ''}</div>`).join('')}
+      ${x.mine && ['en_attente', 'ouverte'].includes(f.status) ? `<div class="zd-acts">${f.status === 'ouverte' ? `<button class="mini-btn btn-on-gold" onclick="spOpen('cagnotte', PJ.cur.id, PJ.cur.title)">${im('fusee')}<span>Sponsoriser la cagnotte</span></button>` : ''}<button class="mini-btn danger" onclick="pjFundClose()">Fermer la cagnotte</button></div>` : ''}</div>`;
+  zdSheet(`${mediaHtml(x)}<h3 style="margin:0 0 4px;font-size:20px;" translate="no">${escapeHtml(x.title)}</h3>
+    <div class="fiche"><div>${im(s[0])}<span><small>Domaine</small><span>${s[1]}</span></span></div>${x.amount ? `<div>${im('billets')}<span><small>Montant recherché</small><b translate="no">${escapeHtml(zdMoney(x.amount, x.currency))}</b></span></div>` : ''}<div>${im('pin')}<span translate="no">${escapeHtml(zdPlace(x))}</span></div></div>
+    <div class="zd-card"><div class="zd-line" onclick="pjEtab('${escapeHtml(x.owner.id)}')">${avatarHtml(x.owner.name, x.owner.photoUrl, 54)}<div><b style="font-size:15px;" translate="no">${escapeHtml(x.owner.name)}</b> ${x.owner.verified ? OK_ID : ''}<br><small class="feed-type">L'entrepreneur et son établissement</small></div></div><p class="txt" translate="no">${escapeHtml(x.owner.about || '')}</p></div>
+    <div class="zd-card"><b>Le projet</b><p class="txt" translate="no">${escapeHtml(x.about)}</p></div>
+    ${x.pdfUrl ? `<button class="mini-btn" style="width:100%;padding:13px;margin-bottom:12px;" onclick="pjPdf()">${im('pdf')}<span>Ouvrir le PDF du projet</span></button>` : x.hasPdf ? `<p class="feed-type">${im('pdf')} <span>Le PDF du projet est réservé aux bailleurs inscrits.</span></p>` : ''}${fund}
+    ${x.mine ? `<div class="zd-acts"><button class="primary-btn" style="flex:1 1 100%;" onclick="spOpen('projet', PJ.cur.id, PJ.cur.title)">${im('fusee')}<span>Sponsoriser ce projet</span></button>${!f || ['refusee', 'fermee'].includes(f.status) ? `<button class="mini-btn" onclick="pjFundForm()">${im('argent')}<span>Demander une cagnotte</span></button>` : ''}<button class="mini-btn" onclick="pjForm(PJ.cur)">Modifier</button><button class="mini-btn danger" onclick="pjDel()">Supprimer</button></div>`
+      : `${ctBig(x.owner.id, x.owner.name, 'projets')}<button class="mini-btn" style="border:none;color:var(--muted);" onclick="pjReport()">${im('drapeau')}<span>Signaler ce projet</span></button>`}`, true);
+}
+function pjPdf() { const x = PJ.cur, d = document.createElement('div'); Object.assign(d.dataset, { src: x.pdfUrl, title: x.title, artist: x.owner.name, kind: 'pdf', type: 'pdf', dl: '0' }); openDoc(d); }
+async function pjReport() { const r = window.prompt(i18nT('Pourquoi signaler ce projet ?')); if (!r || !r.trim()) return; try { await apiCall(`/api/projets/${PJ.cur.id}/report`, { method: 'POST', body: { reason: r } }); showToast(i18nT('Merci. L\'équipe Eaji va vérifier.')); } catch (e) { showToast(e.message); } }
+async function pjDel() { if (!window.confirm(i18nT('Supprimer ce projet ?'))) return; try { await apiCall('/api/projets/' + PJ.cur.id, { method: 'DELETE' }); } catch (e) { return showToast(e.message); } zdClose(); pjOpen(); }
+async function pjGot(id, a) { try { await apiCall(`/api/projets/dons/${id}/${a}`, { method: 'POST' }); } catch (e) { showToast(e.message); } pjItem(PJ.cur.id); pjOpen(); }
+async function pjFundClose() { if (!window.confirm(i18nT('Fermer cette cagnotte ?'))) return; try { await apiCall(`/api/projets/${PJ.cur.id}/cagnotte/fermer`, { method: 'POST' }); } catch (e) { showToast(e.message); } pjItem(PJ.cur.id); }
+
+// ---- Créer ou modifier son établissement ----
+let PF = null;
+function pjProfilForm() {
+  const m = PJ.me, p = m.profil || {}; PF = { role: p.owner && p.funder ? 'deux' : p.funder ? 'bailleur' : 'porteur', photo: p.photoKey ? { key: p.photoKey, url: p.photoUrl } : m.accountPhoto || null, sectors: new Set(p.sectors || []) };
+  const r = (k, i, l) => `<button data-r="${k}" onclick="pfRole('${k}')">${im(i)}<span>${l}</span></button>`;
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">${p.id ? 'Modifier mon établissement' : 'Créer mon établissement'}</div>
+    <label class="field-label">Je suis</label><div class="pj-roles" id="pf-roles">${r('porteur', 'idee', 'Porteur de projet')}${r('bailleur', 'banque', 'Bailleur')}${r('deux', 'accord', 'Les deux')}</div>
+    <label class="field-label">Photo de profil (obligatoire)</label><div class="pj-photo"><span id="pf-photo"></span><label class="mini-btn" style="padding:12px 14px;">${im('camera')}<span>Choisir une photo</span><input type="file" accept="image/*" onchange="pfPhoto(this)"></label></div>
+    <label class="field-label">Nom de l'établissement, ou ton nom</label><input class="field" id="pf-name" maxlength="80" value="${escapeHtml(p.name || m.name || '')}">
+    <label class="field-label">Type</label><select class="field" id="pf-kind">${zdOpts(PJ_KIND, p.kind || 'personne')}</select>
+    <label class="field-label">Domaines</label><div class="chips" id="pf-sec">${Object.entries(PJ_SEC).map(([k, v]) => `<button data-k="${k}" class="${PF.sectors.has(k) ? 'sel' : ''}" onclick="pfSec(this)">${im(v[0])}<span>${v[1]}</span></button>`).join('')}</div>
+    <label class="field-label">Pays</label><select class="field" id="pf-cc">${zdCountries(p.countryCode || m.countryCode)}</select><label class="field-label">Ville</label><input class="field" id="pf-city" maxlength="80" value="${escapeHtml(p.city || m.city || '')}">
+    <label class="field-label">Numéro de téléphone</label><input class="field" id="pf-phone" inputmode="tel" placeholder="+243…" value="${escapeHtml(p.phone || '')}"><p class="feed-type" style="margin:-6px 0 10px;">Ton numéro n'est vu que par l'équipe Eaji.</p>
+    <div id="pf-money"><label class="field-label">Montants que tu finances, en dollars (facultatif)</label><div style="display:flex;gap:8px;"><input class="field" id="pf-min" inputmode="decimal" placeholder="Minimum" value="${escapeHtml(p.minUsd || '')}"><input class="field" id="pf-max" inputmode="decimal" placeholder="Maximum" value="${escapeHtml(p.maxUsd || '')}"></div></div>
+    <label class="field-label">Toi et ton établissement (200 mots au maximum)</label>${box200('pf-about', p.about, 'Qui es-tu ? Que fait ton établissement ?')}
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="pfSave()">Enregistrer</button>`, true);
+  pfRole(PF.role); pfPhotoDraw();
+}
+function pfRole(r) { PF.role = r; document.querySelectorAll('#pf-roles button').forEach((b) => b.classList.toggle('sel', b.dataset.r === r)); zdEl('pf-money').style.display = r === 'porteur' ? 'none' : ''; }
+function pfSec(b) { const k = b.dataset.k; PF.sectors.has(k) ? PF.sectors.delete(k) : PF.sectors.add(k); b.classList.toggle('sel', PF.sectors.has(k)); }
+function pfPhotoDraw() { const e = zdEl('pf-photo'); e.style.backgroundImage = PF.photo ? `url('${PF.photo.url}')` : ''; e.innerHTML = PF.photo ? '' : im('homme'); }
+async function pfPhoto(input) { const f = input.files[0]; input.value = ''; if (!f || !f.type.startsWith('image/')) return; const s = await zdShrink(f); PF.photo = { file: s, url: URL.createObjectURL(s) }; pfPhotoDraw(); }
+async function pfSave() {
+  const b = zdEl('zd-go'), num = (id) => zdVal(id).replace(/\s/g, '').replace(',', '.') || null; zdErr('');
+  if (!PF.photo) return zdErr(i18nT('La photo de profil est obligatoire.'));
+  b.disabled = true; const first = !PJ.me.profil;
+  try {
+    if (!PF.photo.key) { if (await checkNudity(PF.photo.file, () => {}) === 'bloque') throw new Error(NUDITY_BLOCKED_MESSAGE); PF.photo.key = await medSend(PF.photo.file, 'photo.jpg', 'photo'); }
+    const d = await apiCall('/api/projets/profil', { method: 'PUT', body: { owner: PF.role !== 'bailleur', funder: PF.role !== 'porteur', photoKey: PF.photo.key, name: zdVal('pf-name'), kind: zdVal('pf-kind'), sectors: [...PF.sectors], countryCode: zdVal('pf-cc'), city: zdVal('pf-city'), phone: zdVal('pf-phone'), about: zdVal('pf-about'), minUsd: num('pf-min'), maxUsd: num('pf-max') } });
+    PJ.me.profil = d.profil; zdClose(); showToast(i18nT('Établissement enregistré ✓')); PJ.tab = d.profil.owner ? 'projets' : 'projets'; await pjOpen();
+    if (first && d.profil.owner) pjForm();
+  } catch (e) { zdErr(e.message); b.disabled = false; }
+}
+
+// ---- Publier ou modifier un projet ----
+let PP = null;
+function pjForm(x) {
+  if (!PJ.me.profil || !PJ.me.profil.owner) return pjProfilForm();
+  PP = { edit: x || null, pdf: x && x.keys && x.keys.pdf ? { key: x.keys.pdf, name: x.pdfName } : null }; medSet(x); const v = x || { sector: 'autre', currency: PJ.me.currency, countryCode: PJ.me.profil.countryCode, city: PJ.me.profil.city };
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">${x ? 'Modifier mon projet' : 'Publier un projet'}</div>
+    <label class="field-label">Ton activité en images ou en vidéo</label>${medForm()}
+    <label class="field-label">Nom du projet</label><input class="field" id="pp-title" maxlength="100" value="${escapeHtml(v.title || '')}">
+    <label class="field-label">Domaine</label><select class="field" id="pp-sec">${pjSecOpts(v.sector)}</select>
+    <label class="field-label">1. Toi et ton établissement (200 mots au maximum)</label>${box200('pp-own', PJ.me.profil.about, 'Qui es-tu ? Que fait ton établissement ?')}
+    <label class="field-label">2. Ton projet (200 mots au maximum)</label>${box200('pp-about', v.about, 'Quel est ton projet ? À quoi servira l\'argent ?')}
+    <label class="field-label">Fichier PDF du projet (facultatif, 10 Mo au maximum)</label><div class="md-pick" style="grid-template-columns:1fr;"><label class="mini-btn">${im('pdf')}<span id="pp-pdf" translate="no"></span><input type="file" accept="application/pdf,.pdf" onchange="ppPdf(this)"></label></div><p class="feed-type" style="margin:-4px 0 10px;">Le PDF n'est ouvert qu'aux bailleurs inscrits.</p>
+    <label class="field-label">Montant recherché (facultatif)</label><div style="display:flex;gap:6px;"><input class="field" id="pp-amount" inputmode="decimal" style="flex:1;" value="${escapeHtml(v.amount || '')}"><select class="field" id="pp-cur" style="width:auto;">${zdCurs(v.currency)}</select></div>
+    <label class="field-label">Pays</label><select class="field" id="pp-cc">${zdCountries(v.countryCode)}</select><label class="field-label">Ville</label><input class="field" id="pp-city" maxlength="80" value="${escapeHtml(v.city || '')}">
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="ppSave()">${x ? 'Enregistrer' : 'Publier'}</button>`, true);
+  ppPdfDraw();
+}
+function ppPdfDraw() { zdEl('pp-pdf').textContent = PP.pdf ? PP.pdf.name : i18nT('Choisir le PDF'); }
+function ppPdf(input) {
+  const f = input.files[0]; input.value = ''; if (!f) return;
+  if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return showToast(i18nT('Choisis un fichier PDF.'));
+  if (f.size > 10 * 1048576) return showToast(i18nT('Fichier trop lourd : 10 Mo au maximum.'));
+  PP.pdf = { file: f, name: f.name }; ppPdfDraw();
+}
+async function ppSave() {
+  const b = zdEl('zd-go'), txt = b.textContent; zdErr('');
+  if (!MED.photos.length && !MED.videos.length) return zdErr(i18nT('Ajoute au moins une photo ou une vidéo.'));
+  if (zdVal('pp-title').length < 3) return zdErr(i18nT('Écris le nom du projet.'));
+  b.disabled = true;
+  try {
+    const m = await medUpload((t) => { b.textContent = t; });
+    if (PP.pdf && !PP.pdf.key) PP.pdf.key = await medSend(PP.pdf.file, 'projet.pdf', 'pdf');
+    const d = await apiCall('/api/projets' + (PP.edit ? '/' + PP.edit.id : ''), { method: PP.edit ? 'PATCH' : 'POST', body: { ...m, title: zdVal('pp-title'), sector: zdVal('pp-sec'), ownerAbout: zdVal('pp-own'), about: zdVal('pp-about'), pdfKey: PP.pdf ? PP.pdf.key : null, pdfName: PP.pdf ? PP.pdf.name : null, amount: zdVal('pp-amount').replace(/\s/g, '').replace(',', '.') || null, currency: zdVal('pp-cur'), countryCode: zdVal('pp-cc'), city: zdVal('pp-city') } });
+    showToast(i18nT('Projet enregistré ✓')); PJ.tab = 'projets'; pjOpen(); pjItem(PP.edit ? PP.edit.id : d.id);
+  } catch (e) { zdErr(e.message); b.disabled = false; b.textContent = txt; }
+}
+
+// ---- Cagnotte ----
+async function pjAskFund() {
+  if (!PJ.me.profil || !PJ.me.profil.owner) return pjProfilForm();
+  let d; try { d = await apiCall('/api/projets?mine=1'); } catch (e) { return showToast(e.message); }
+  const l = d.projets.filter((x) => !x.fund || ['refusee', 'fermee'].includes(x.fund.status));
+  if (!d.projets.length) { showToast(i18nT('Publie d\'abord ton projet.')); return pjForm(); }
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">Pour quel projet ?</div>${l.length ? `<div class="cp-grid" style="margin:0 0 12px;">${l.map((x) => giCell({ id: x.id, title: x.title, cover: x.cover, icon: 'idee', views: x.views, open: `pjItem('${escapeHtml(x.id)}').then(pjFundForm)` })).join('')}</div>` : '<p class="feed-empty">Tous tes projets ont déjà une cagnotte.</p>'}`);
+}
+function pjFundForm() {
+  const x = PJ.cur, p = PJ.me.profil;
+  zdSheet(`<div class="section-title" style="margin:0 0 6px;color:var(--text);">Demander une cagnotte</div><p><b translate="no">${escapeHtml(x.title)}</b></p>
+    <label class="field-label">Montant à atteindre</label><div style="display:flex;gap:6px;"><input class="field" id="cg-goal" inputmode="decimal" style="flex:1;" value="${escapeHtml(x.amount || '')}"><select class="field" id="cg-cur" style="width:auto;">${zdCurs(x.currency)}</select></div>
+    <div class="section-title" style="color:var(--text);">Où l'argent arrive</div><p class="feed-type">Les contributions vont directement sur ton numéro mobile money. Eaji ne touche pas cet argent.</p>
+    <label class="field-label">Réseau (M-Pesa, Orange Money, Airtel Money…)</label><input class="field" id="cg-op" maxlength="40">
+    <label class="field-label">Numéro mobile money</label><input class="field" id="cg-num" inputmode="tel" value="${escapeHtml(p.phone || '')}">
+    <label class="field-label">Nom du titulaire du numéro</label><input class="field" id="cg-who" maxlength="80">
+    <p class="zd-warn">Ce numéro et ce nom seront visibles par les personnes qui contribuent. L'équipe Eaji vérifie ton identité et ton projet avant d'ouvrir la cagnotte.</p>
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="pjFundSend()">Envoyer ma demande</button>`);
+}
+async function pjFundSend() {
+  const b = zdEl('zd-go'); zdErr(''); b.disabled = true;
+  try { await apiCall(`/api/projets/${PJ.cur.id}/cagnotte`, { method: 'POST', body: { goal: zdVal('cg-goal').replace(/\s/g, '').replace(',', '.'), currency: zdVal('cg-cur'), operator: zdVal('cg-op'), number: zdVal('cg-num'), holder: zdVal('cg-who') } }); }
+  catch (e) { b.disabled = false; zdErr(e.message); if (e.code === 'identite_requise') zdEl('zd-err').insertAdjacentHTML('beforeend', `<br><button class="mini-btn" style="margin-top:8px;" onclick="zdClose();goToIdentity()">Vérifier mon identité</button>`); return; }
+  showToast(i18nT('Demande envoyée. Tu seras prévenu dès la réponse.')); pjItem(PJ.cur.id); pjOpen();
+}
+function goToIdentity() { document.querySelector('.tab[data-target="s-profil"]').click(); setTimeout(() => { const e = zdEl('kyc-block') || zdEl('kyc-btn'); if (e) { e.closest('details') && (e.closest('details').open = true); e.scrollIntoView({ block: 'center' }); } }, 500); }
+function pjGive() {
+  const x = PJ.cur, p = x.fund.pay;
+  zdSheet(`<div class="section-title" style="margin:0 0 6px;color:var(--text);">Contribuer</div><p><b translate="no">${escapeHtml(x.title)}</b></p>
+    <label class="field-label">Montant</label><div style="display:flex;gap:6px;"><input class="field" id="gv-amount" inputmode="decimal" style="flex:1;"><select class="field" id="gv-cur" style="width:auto;">${zdCurs(PJ.me.currency)}</select></div>
+    <div class="zd-card"><b>1. Envoie l'argent sur ce numéro</b><div class="fiche" style="margin:8px 0 0;"><div>${im('mobile')}<span><small translate="no">${escapeHtml(p.operator)}</small><b style="font-size:17px;" translate="no">${escapeHtml(p.number)}</b><br><span translate="no">${escapeHtml(p.holder)}</span></span></div></div></div>
+    <div class="zd-card"><b>2. Écris la référence du SMS reçu</b><input class="field" id="gv-ref" maxlength="60" style="margin:8px 0 0;"></div>
+    <label class="zd-check"><input type="checkbox" id="gv-anon"> <span>Ne pas montrer mon nom</span></label>
+    <p class="zd-warn">Vérifie bien le nom qui s'affiche sur ton téléphone avant de valider. L'argent va directement au porteur du projet : Eaji ne le garde pas et ne peut pas le rendre.</p>
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="pjGiveSend('direct')">J'ai envoyé l'argent</button>${p.wallet ? `<button class="mini-btn" style="width:100%;padding:13px;margin-top:8px;" onclick="pjGiveSend('portefeuille')">Payer avec mon portefeuille Eaji</button>` : ''}`);
+}
+async function pjGiveSend(method) {
+  zdErr(''); const amount = zdVal('gv-amount').replace(/\s/g, '').replace(',', '.');
+  if (method === 'portefeuille' && !window.confirm(i18nF('Donner {0} avec ton portefeuille ?', zdMoney(Number(amount) || 0, zdVal('gv-cur'))))) return;
+  try { const d = await apiCall(`/api/projets/${PJ.cur.id}/don`, { method: 'POST', pin: method === 'portefeuille', body: { method, amount, currency: zdVal('gv-cur'), reference: zdVal('gv-ref'), anonymous: zdEl('gv-anon').checked } });
+    showToast(i18nT(d.status === 'recu' ? 'Merci ! Le porteur du projet a reçu ton argent.' : 'Merci ! Le porteur du projet va confirmer dès qu\'il voit ton argent.')); pjItem(PJ.cur.id); } catch (e) { zdErr(e.message); }
+}
+
+// ---- Entretien vidéo à plusieurs ----
+async function pjMeet() {
+  const p = PJ.me.profil, by = new Map(PJ.talk.map((c) => [c.other_id, { id: c.other_id, name: c.other_name, photo: c.otherPhotoUrl }]));
+  if (p && p.owner) try { (await apiCall('/api/projets/bailleurs')).bailleurs.forEach((f) => by.has(f.id) || by.set(f.id, { id: f.id, name: f.name, photo: f.photoUrl })); } catch (e) { /* liste des conversations seulement */ }
+  zdSheet(`<div class="section-title" style="margin:0 0 6px;color:var(--text);">Entretien à plusieurs</div><p class="feed-type">Choisis les personnes. Elles reçoivent une notification pour entrer. En vidéo : 6 personnes au maximum.</p>
+    <label class="field-label">Nom de l'entretien</label><input class="field" id="mt-name" maxlength="60" value="${escapeHtml(i18nT('Entretien'))}">
+    <div id="mt-list">${[...by.values()].map((c) => `<label class="pick-row"><input type="checkbox" value="${escapeHtml(c.id)}">${avatarHtml(c.name, c.photo, 40)}<span class="grow" translate="no">${escapeHtml(c.name)}</span></label>`).join('') || '<p class="feed-empty">Écris d\'abord à un bailleur ou à un porteur de projet.</p>'}</div>
+    <p class="form-error" id="zd-err"></p>${by.size ? `<button class="primary-btn" id="zd-go" style="margin-top:12px;" onclick="pjMeetGo()">${im('video')}<span>Commencer l'entretien vidéo</span></button>` : ''}`);
+}
+async function pjMeetGo() {
+  const ids = [...document.querySelectorAll('#mt-list input:checked')].map((i) => i.value); zdErr('');
+  if (!ids.length) return zdErr(i18nT('Choisis au moins une personne.'));
+  if (ids.length > 5) return zdErr(i18nT('En vidéo : 6 personnes au maximum, toi compris.'));
+  let g; try { g = await apiCall('/api/groups', { method: 'POST', body: { name: zdVal('mt-name') || i18nT('Entretien'), memberIds: ids, space: 'projets' } }); } catch (e) { return zdErr(e.message); }
+  zdClose(); await openGroup(g.groupId); if (CHAT_GROUP_ID === g.groupId) startCall('video');
+}
+// Images de l'entretien : une case par personne.
+function gcallTile(id, name, stream, me) {
+  const box = zdEl('gcall-tiles'); let t = box.querySelector(`[data-id="${id}"]`);
+  if (!t) { t = document.createElement('div'); t.className = 'gv' + (me ? ' me' : ''); t.dataset.id = id; t.innerHTML = `<video autoplay playsinline muted poster="${VIDE}"></video><i>${im('moi')}</i><b translate="no"></b>`; t.querySelector('video').muted = true; box.appendChild(t); }
+  t.querySelector('b').textContent = name || '…';
+  const v = t.querySelector('video'), tr = stream && stream.getVideoTracks()[0], on = Boolean(tr && tr.readyState === 'live' && !tr.muted && tr.enabled);
+  if (stream && v.srcObject !== stream) { v.srcObject = stream; v.play().catch(() => {}); }
+  // Plus aucune nouvelle image depuis 4 secondes (caméra coupée) : la silhouette revient.
+  const f = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality().totalVideoFrames : 0, now = Date.now(); if (f !== t._f || !t._at) { t._f = f; t._at = now; }
+  t.classList.toggle('on', on && (me || f === 0 ? on : now - t._at < 4000)); if (on && v.paused) v.play().catch(() => {});
+}
+function gcallTiles() {
+  const g = GCALL; if (!g || g.kind !== 'video') return;
+  const ids = [...new Set([...(g.present || []), ...Object.keys(g.pcs)])], box = zdEl('gcall-tiles');
+  gcallTile('moi', i18nT('Moi') + (g.muted ? ' 🔇' : ''), g.stream, true); box.querySelector('.me').classList.toggle('arr', g.facing === 'environment');
+  ids.forEach((id) => gcallTile(id, g.names[id], (g.streams || {})[id]));
+  [...box.children].forEach((t) => { if (t.dataset.id !== 'moi' && !ids.includes(t.dataset.id)) t.remove(); });
+  const n = box.children.length; box.className = n < 2 ? 'n1' : n === 2 ? 'n2' : 'n3';
+  const cam = g.stream.getVideoTracks()[0]; zdEl('gcall-cam').textContent = i18nT(cam && cam.enabled ? '🎥 Caméra' : '🚫 Caméra coupée'); zdEl('gcall-flip').style.display = cam && cam.enabled ? '' : 'none';
+}
+const gcallVideo = (facing) => ({ facingMode: facing || 'user', width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 15, max: 15 } });
+// Caméra coupée : plus rien n'est envoyé (les autres voient la silhouette, et ça économise les mégas).
+function gcallSendCam(pc) { const t = GCALL && GCALL.stream.getVideoTracks()[0]; pc.getSenders().forEach((x) => { if (x._v) x.replaceTrack(t && t.enabled ? t : null).catch(() => {}); }); }
+async function gcallCam() {
+  const g = GCALL; if (!g) return; const cam = g.stream.getVideoTracks()[0];
+  if (cam) { cam.enabled = !cam.enabled; Object.values(g.pcs).forEach(gcallSendCam); return gcallTiles(); }
+  let s; try { s = await navigator.mediaDevices.getUserMedia({ video: gcallVideo(g.facing) }); } catch (e) { return showToast(i18nT('Autorise la caméra pour te montrer.')); }
+  if (GCALL !== g) return s.getTracks().forEach((t) => t.stop());
+  g.stream.addTrack(s.getVideoTracks()[0]); gcallTiles(); Object.keys(g.pcs).forEach((id) => gcallOffer(id).catch(() => {}));
+}
+async function gcallFlip() {
+  const g = GCALL, old = g && g.stream.getVideoTracks()[0]; if (!old) return;
+  const to = g.facing === 'environment' ? 'user' : 'environment'; old.stop(); let s;
+  try { s = await navigator.mediaDevices.getUserMedia({ video: gcallVideo(to) }); g.facing = to; } catch (e) { try { s = await navigator.mediaDevices.getUserMedia({ video: gcallVideo(g.facing) }); } catch (e2) { g.stream.removeTrack(old); return gcallTiles(); } }
+  const t = s.getVideoTracks()[0]; if (GCALL !== g) return t.stop();
+  g.stream.removeTrack(old); g.stream.addTrack(t);
+  Object.values(g.pcs).forEach(gcallSendCam);
+  const v = zdEl('gcall-tiles').querySelector('.me video'); if (v) { v.srcObject = null; v.srcObject = g.stream; v.play().catch(() => {}); } gcallTiles();
+}
+
+// ---- Mon espace ----
+async function pjMine(box, ok) {
+  const p = PJ.me.profil;
+  if (!p) { box.innerHTML = `<div class="zd-card" style="text-align:center;"><div style="font-size:84px;">${im('accord')}</div><b style="font-size:16px;">Un espace pour les porteurs de projet et les bailleurs</b><p>Montre ton activité en images, explique ton projet, et parle directement avec ceux qui peuvent le financer.</p><button class="primary-btn" onclick="pjProfilForm()">Créer mon établissement</button></div>`; return; }
+  const d = await apiCall('/api/projets?mine=1'); if (!ok()) return; PJ.items = d.projets;
+  box.innerHTML = `<div class="zd-card"><div class="zd-line">${avatarHtml(p.name, p.photoUrl, 64)}<div><b style="font-size:15px;" translate="no">${escapeHtml(p.name)}</b> ${p.verified ? OK_ID : ''}<br><span>${[p.owner && 'Porteur de projet', p.funder && 'Bailleur'].filter(Boolean).join('</span> · <span>')}</span></div></div>${p.status === 'suspendu' ? `<p class="zd-warn">⛔ Établissement suspendu <span translate="no">${escapeHtml(p.adminNote || '')}</span></p>` : `<div class="zd-acts"><button class="mini-btn" onclick="pjEtab('${escapeHtml(p.id)}')">Voir ma page</button><button class="mini-btn" onclick="pjProfilForm()">Modifier</button></div>`}</div>
+    ${p.owner ? `<button class="primary-btn gi-new" onclick="pjForm()">${im('idee')}<span>Publier un projet</span></button><button class="mini-btn gi-new" style="padding:13px;" onclick="spMine()">${im('fusee')}<span>Mes sponsorisations et mon budget</span></button>${d.projets.length ? `<div class="cp-grid">${d.projets.map(pjCell).join('')}</div>` : '<p class="feed-empty">Aucun projet publié.</p>'}` : ''}`;
+}
+
+// ==================== 🚀 Sponsoriser : montant par jour, durée, pays. Budget à part. ====================
+let SPO = null;
+const SP_DAYS = [[1, '1 jour'], [2, '2 jours'], [3, '3 jours'], [5, '5 jours'], [7, '1 semaine'], [14, '2 semaines'], [30, '1 mois'], [60, '2 mois'], [90, '3 mois'], [180, '6 mois'], [null, 'En continu']];
+const spUsd = (n) => zdMoney(n, 'USD');
+async function spOpen(kind, id, title) {
+  let d; try { d = await apiCall('/api/promo'); } catch (e) { return showToast(e.message); }
+  SPO = { d, kind, id, title, daily: 1, days: 3, where: 'pays', countries: [d.countryCode] };
+  zdSheet(`<div style="text-align:center;font-size:72px;line-height:1;">${im('fusee')}</div><div class="section-title" style="display:block;text-align:center;margin:4px 0 2px;color:var(--text);">${{ article: 'Sponsoriser mon article', projet: 'Sponsoriser mon projet', cagnotte: 'Sponsoriser ma cagnotte' }[kind]}</div><p style="text-align:center;margin:0 0 12px;"><b translate="no">${escapeHtml(title)}</b></p>
+    <label class="field-label">Montant par jour, en dollars</label><div class="sp-day"><input type="range" id="sp-r" min="${d.dailyMin}" max="${d.dailyMax}" step="1" value="1" oninput="spDaily(this.value)" aria-label="Montant par jour"><input class="field" id="sp-n" type="number" inputmode="numeric" min="${d.dailyMin}" max="${d.dailyMax}" step="1" value="1" oninput="spDaily(this.value, true)"></div>
+    <p id="sp-reach" style="margin:0 0 14px;font-weight:700;"></p>
+    <label class="field-label">Pendant combien de temps</label><div class="chips" id="sp-days">${SP_DAYS.map(([n, l]) => `<button data-n="${n === null ? '' : n}" onclick="spDays(${n})">${l}</button>`).join('')}<button data-n="x" onclick="spDays('x')">Autre durée</button></div><input class="field" id="sp-dn" type="number" inputmode="numeric" min="1" max="${d.maxDays}" placeholder="Nombre de jours" style="display:none;" oninput="spDays('x')">
+    <label class="field-label">Où le montrer</label><div class="chips" id="sp-where"><button data-w="pays" onclick="spWhere('pays')">${im('pin')}<span>Mon pays</span></button><button data-w="choix" onclick="spWhere('choix')">${im('monde')}<span>Choisir des pays</span></button><button data-w="monde" onclick="spWhere('monde')">${im('globe')}<span>International</span></button></div>
+    <div id="sp-cc-box" style="display:none;"><select class="field" id="sp-cc" onchange="spCountry(this)"></select><div class="chips" id="sp-ccs"></div></div>
+    <div class="sp-sum" id="sp-sum"></div><p class="feed-type" style="margin:0 0 10px;"><span>${kind === 'article' ? 'Ton article est montré en premier dans Zando.' : 'Il est montré en premier dans Entrepreneurs, à tout le monde.'}</span> <span>Tu paies seulement les affichages vraiment vus à l'écran : ce qui n'est pas utilisé reste dans ton budget. Le nombre de personnes dépend du nombre d'utilisateurs présents.</span></p>
+    <p class="form-error" id="zd-err"></p><button class="primary-btn" id="zd-go" onclick="spGo()">${im('fusee')}<span>Sponsoriser</span></button><button class="mini-btn" style="width:100%;padding:12px;margin-top:8px;" onclick="spMine()">Mes sponsorisations et mon budget</button>`, true);
+  zdEl('sp-cc').innerHTML = '<option value="">Ajouter un pays…</option>' + zdCountries('', false); spDraw();
+}
+function spDaily(v, typed) { const n = Math.min(SPO.d.dailyMax, Math.max(SPO.d.dailyMin, Math.round(Number(v)) || SPO.d.dailyMin)); SPO.daily = n; if (!typed) zdEl('sp-n').value = n; zdEl('sp-r').value = n; spDraw(); }
+function spDays(n) { const x = n === 'x'; SPO.custom = x; if (x) { const k = Math.round(Number(zdVal('sp-dn'))); SPO.days = k >= 1 && k <= SPO.d.maxDays ? k : 0; } else SPO.days = n; zdEl('sp-dn').style.display = x ? '' : 'none'; if (x && !zdVal('sp-dn')) zdEl('sp-dn').focus(); spDraw(); }
+function spWhere(w) { SPO.where = w; if (w === 'pays') SPO.countries = [SPO.d.countryCode]; if (w === 'choix' && !SPO.countries.length) SPO.countries = [SPO.d.countryCode]; spDraw(); }
+function spCountry(s) { if (s.value && !SPO.countries.includes(s.value)) SPO.countries.push(s.value); s.value = ''; spDraw(); }
+function spDraw() {
+  const s = SPO, total = s.days ? s.daily * s.days : 0;
+  document.querySelectorAll('#sp-days button').forEach((b) => b.classList.toggle('sel', s.custom ? b.dataset.n === 'x' : b.dataset.n === String(s.days === null ? '' : s.days)));
+  document.querySelectorAll('#sp-where button').forEach((b) => b.classList.toggle('sel', b.dataset.w === s.where));
+  zdEl('sp-reach').textContent = i18nF('Jusqu\'à {0} affichages par jour', kfmt(s.daily * s.d.viewsPerUsd));
+  zdEl('sp-cc-box').style.display = s.where === 'choix' ? '' : 'none';
+  zdEl('sp-ccs').innerHTML = s.countries.map((c) => `<button class="sel" data-c="${c}" onclick="SPO.countries = SPO.countries.filter((x) => x !== this.dataset.c);spDraw()"><span translate="no">${escapeHtml(i18nName('region', c, (COUNTRY_BY_CODE[c] || {}).name || c))}</span> ✕</button>`).join('');
+  const line = (l, v) => `<div style="display:flex;justify-content:space-between;gap:10px;"><span>${l}</span><b style="font-size:15px;" translate="no">${escapeHtml(v)}</b></div>`;
+  zdEl('sp-sum').innerHTML = (s.days === null ? line('Par jour, jusqu\'à ce que tu l\'arrêtes', spUsd(s.daily)) : line('Total', s.days ? spUsd(total) : '—')) + line('Dans mon budget', spUsd(s.d.balance)) + (s.days !== 0 && s.d.balance < (total || s.daily) ? line('À ajouter', spUsd(Math.round(((total || s.daily) - s.d.balance) * 100) / 100)) : '');
+}
+async function spGo() {
+  const s = SPO, b = zdEl('zd-go'); zdErr('');
+  if (s.days === 0) return zdErr(i18nF('Écris un nombre de jours entre 1 et {0}.', s.d.maxDays));
+  if (s.where === 'choix' && !s.countries.length) return zdErr(i18nT('Choisis au moins un pays.'));
+  b.disabled = true;
+  try {
+    const r = await apiCall('/api/promo', { method: 'POST', body: { kind: s.kind, targetId: s.id, daily: s.daily, days: s.days, countries: s.where === 'monde' ? [] : s.countries } });
+    if (r.missing > 0) return spPay(r.missing, s.days === null);
+    showToast(i18nT('🚀 Sponsorisation commencée.')); spMine();
+  } catch (e) { zdErr(e.message); b.disabled = false; }
+}
+// Ajouter de l'argent au budget. Dans l'application Android : aux prix de Google ; ailleurs : le montant exact.
+function spPay(need, open) {
+  const g = GPAY ? (SPO && SPO.d ? SPO.d.googlePrices : []).filter((p) => p >= 1) : null, all = g || [5, 10, 20, 50, 100, 200, 500, 1000];
+  const near = need > 0 ? (g ? all.find((p) => p >= need) || all[all.length - 1] : Math.max(1, need)) : 0, list = [...new Set([...(near ? [near] : []), ...all.filter((p) => p > near)])].slice(0, 7);
+  zdSheet(`<div style="text-align:center;font-size:72px;line-height:1;">${im('billets')}</div><div class="section-title" style="display:block;text-align:center;margin:4px 0 6px;color:var(--text);">Mon budget de sponsorisation</div><p style="text-align:center;">${need > 0 ? `<span>${open ? 'Choisis un montant : ta sponsorisation continue tant qu\'il reste de l\'argent.' : escapeHtml(i18nF('Il manque {0} pour commencer.', spUsd(need)))}</span>` : 'Choisis un montant à ajouter.'}</p>
+    <div class="chips" style="justify-content:center;">${list.map((p) => `<button class="${p === near ? 'sel' : ''}" onclick="spBuy(${p})" translate="no">${escapeHtml(spUsd(p))}</button>`).join('')}</div>${g ? '' : `<div style="display:flex;gap:8px;"><input class="field" id="sp-own" inputmode="decimal" placeholder="Autre montant en dollars" style="flex:1;"><button class="mini-btn" onclick="spBuy(Number(zdVal('sp-own').replace(',', '.')))">Ajouter</button></div>`}
+    ${near && near < need ? `<p class="feed-type">${escapeHtml(i18nT('Recommence pour ajouter le reste.'))}</p>` : ''}<p class="feed-type">Ce budget sert seulement à sponsoriser dans Zando et Entrepreneurs. Il est à part de ton portefeuille et ne se retire pas.</p><button class="mini-btn" style="width:100%;padding:12px;" onclick="spMine()">Mes sponsorisations et mon budget</button>`);
+}
+function spBuy(a) { if (!(a >= 1)) return showToast(i18nT('1 $ au minimum.')); zdClose(); startPayment('promo', { amount: a }); }
+async function spMine() {
+  let d; try { d = await apiCall('/api/promo'); } catch (e) { return showToast(e.message); }
+  SPO = { ...(SPO || {}), d }; const ST = { active: ['✅', 'En cours'], pause: ['⏸', 'En pause'], finie: ['🏁', 'Terminée'], budget: ['💵', 'En attente de budget'], cachee: ['⏳', 'En attente : pas encore visible par tous'] }, K = { article: 'sacs', projet: 'idee', cagnotte: 'argent' };
+  zdSheet(`<div class="section-title" style="margin:0 0 10px;color:var(--text);">Mes sponsorisations et mon budget</div><div class="sp-sum" style="text-align:center;"><span>Mon budget</span><br><b style="font-size:28px;" translate="no">${escapeHtml(spUsd(d.balance))}</b><br><button class="mini-btn btn-on-gold" style="margin-top:6px;padding:10px 16px;" onclick="spPay(0)">Ajouter de l'argent</button></div>
+    ${d.campaigns.map((c) => `<div class="zd-card"><div class="zd-line"><span style="font-size:38px;">${im(K[c.kind])}</span><div><b translate="no">${escapeHtml(c.title || '')}</b><br><span>${ST[c.state][0]} <span>${ST[c.state][1]}</span></span></div></div>
+      <p style="margin:8px 0 0;"><b>${escapeHtml(i18nF('{0} par jour', spUsd(c.daily)))}</b> · <span>${c.days ? escapeHtml(c.endsAt ? i18nF('jusqu\'au {0}', new Date(c.endsAt).toLocaleDateString(I18N.lang || 'fr')) : i18nF('{0} jour(s)', c.days)) : 'En continu'}</span> · <span translate="no">${c.countries.length ? escapeHtml(c.countries.map((x) => i18nName('region', x, (COUNTRY_BY_CODE[x] || {}).name || x)).join(', ')) : escapeHtml(i18nT('International'))}</span></p>
+      <div class="sp-nb"><div><b translate="no">${escapeHtml(kfmt(c.displays))}</b><span>affichages</span></div><div><b translate="no">${escapeHtml(kfmt(c.people))}</b><span>personnes</span></div><div><b translate="no">${escapeHtml(kfmt(c.clicks))}</b><span>ouvertures</span></div></div><small class="feed-type">${escapeHtml(i18nF('Aujourd\'hui : {0} sur {1} · Dépensé : {2}', kfmt(c.today), kfmt(c.perDay), spUsd(c.spent)))}</small>
+      ${c.state === 'finie' ? '' : `<div class="zd-acts">${c.state === 'pause' ? `<button class="mini-btn" onclick="spAct('${escapeHtml(c.id)}', 'reprendre')">Reprendre</button>` : `<button class="mini-btn" onclick="spAct('${escapeHtml(c.id)}', 'pause')">Mettre en pause</button>`}<button class="mini-btn danger" onclick="spAct('${escapeHtml(c.id)}', 'arreter')">Arrêter</button></div>`}</div>`).join('') || '<p class="feed-empty">Aucune sponsorisation. Ouvre ton article ou ton projet, puis touche « Sponsoriser ».</p>'}`, true);
+}
+async function spAct(id, a) { if (a === 'arreter' && !window.confirm(i18nT('Arrêter cette sponsorisation ? Ton budget reste à toi.'))) return; try { await apiCall(`/api/promo/${id}/${a}`, { method: 'POST' }); } catch (e) { showToast(e.message); } spMine(); }
+// Affichage compté quand la case est vraiment à l'écran, au moins une seconde.
+let PRO_IO = null, PRO_Q = new Set(), PRO_T = null;
+function promoSend(clic) { const ids = [...PRO_Q]; PRO_Q.clear(); if (CREATOR_TOKEN && (ids.length || clic)) apiCall('/api/promo-vu', { method: 'POST', body: { ids, clic } }).catch(() => {}); }
+function promoClick(id) { PRO_Q.add(id); promoSend(id); }
+function promoWatch() {
+  if (!('IntersectionObserver' in window)) return;
+  if (!PRO_IO) PRO_IO = new IntersectionObserver((l) => l.forEach((x) => {
+    clearTimeout(x.target._pt); if (!x.isIntersecting) return;
+    x.target._pt = setTimeout(() => { if (document.hidden || !x.target.isConnected) return; PRO_IO.unobserve(x.target); PRO_Q.add(x.target.dataset.promo); clearTimeout(PRO_T); PRO_T = setTimeout(promoSend, 1200); }, 1000);
+  }), { threshold: 0.5 });
+  document.querySelectorAll('.cp-cell[data-promo]').forEach((e) => { if (!e._pw) { e._pw = 1; PRO_IO.observe(e); } });
+}
+
+// Android : une vidéo sans image d'attente affiche une grande boule grise avec un triangle. Elle n'apparaît plus nulle part.
+if (/Android/i.test(navigator.userAgent)) {
+  const noBall = () => document.querySelectorAll('video:not([poster])').forEach((v) => { v.poster = VIDE; });
+  noBall(); let t = 0; new MutationObserver(() => { if (!t) t = requestAnimationFrame(() => { t = 0; noBall(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+}
 </script>
 <div class="sheet" id="zd-sheet" onclick="if (event.target === this) zdClose()"><div class="sheet-card" style="max-height:92vh;"><div style="display:flex;justify-content:flex-end;margin:-6px 0 4px;"><button class="mini-btn" onclick="zdClose()">✕ Fermer</button></div><div id="zd-body"></div></div></div>
 <div class="toast" id="toast"></div>
@@ -17359,11 +17903,14 @@ document.getElementById('theme-pref').value = storeGet('eaji_theme') || 'clair';
   <div class="call-title" id="gcall-title">Appel de groupe</div>
   <div class="call-status" id="gcall-status">Connexion…</div>
   <div id="gcall-timer"></div>
+  <div id="gcall-tiles"></div>
   <div class="gcall-people" id="gcall-people"></div>
   <div id="gcall-audios"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
     <button id="gcall-mute" style="background:var(--surface2);color:var(--text);" onclick="toggleGcallMute()">🎙️ Micro</button>
     <button class="speaker-btn" onclick="toggleSpeaker()" aria-pressed="false">🔈 Haut-parleur</button>
+    <button class="gc-v" id="gcall-cam" style="background:var(--surface2);color:var(--text);" onclick="gcallCam()">🎥 Caméra</button>
+    <button class="gc-v" id="gcall-flip" style="background:var(--surface2);color:var(--text);" onclick="gcallFlip()">🔄 Tourner</button>
     <button id="gcall-add" style="background:var(--surface2);color:var(--text);display:none;" onclick="callAddOpen()">➕ Ajouter</button>
     <button style="background:var(--coral);color:#fff;" onclick="leaveGroupCall()">Raccrocher</button>
   </div>
@@ -17384,7 +17931,7 @@ document.getElementById('theme-pref').value = storeGet('eaji_theme') || 'clair';
       <p class="feed-type" style="margin:0 0 8px;">💻 Pour ouvrir Eaji sur un ordinateur : va sur le site Eaji avec l'ordinateur, choisis « Se connecter avec un code QR », puis scanne le code affiché. Scanne aussi le code QR d'un autre compte pour l'ouvrir.</p>
       <button class="primary-btn" onclick="startQrScan()">📷 Scanner un code QR</button>
       <div id="se-scan-box" style="display:none;margin-top:10px;text-align:center;">
-        <video id="se-scan-video" muted playsinline style="width:100%;max-width:320px;border-radius:12px;background:#000;"></video>
+        <video id="se-scan-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" muted playsinline style="width:100%;max-width:320px;border-radius:12px;background:#000;"></video>
         <p class="feed-type" id="se-scan-msg" style="margin:6px 0;"></p>
         <button class="mini-btn" onclick="stopQrScan()">Arrêter</button>
       </div>
@@ -17786,7 +18333,7 @@ document.getElementById('theme-pref').value = storeGet('eaji_theme') || 'clair';
 <!-- Caméra intégrée -->
 <div class="cam-overlay" id="cam-overlay">
   <div class="cam-top"><button class="ed-x" onclick="camCancel()" aria-label="Fermer">✕</button><span style="flex:1;"></span><button class="ed-x cam-top-flip" onclick="camFlip()" aria-label="Changer de caméra">🔄</button></div>
-  <div class="cam-stage"><video id="cam-video" autoplay playsinline muted></video><div class="cam-tint" id="cam-tint"></div><div class="cam-preview" id="cam-preview"></div>
+  <div class="cam-stage"><video id="cam-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" autoplay playsinline muted></video><div class="cam-tint" id="cam-tint"></div><div class="cam-preview" id="cam-preview"></div>
     <div class="cam-count" id="cam-count"></div>
     <div class="cam-side cam-side-live">
       <button onclick="camFlip()"><span>🔄</span><b>Retourner</b></button>
@@ -17896,7 +18443,7 @@ document.getElementById('theme-pref').value = storeGet('eaji_theme') || 'clair';
   </div>
 </div>
 <div class="live-overlay" id="live-overlay">
-  <video id="live-video" autoplay playsinline></video>
+  <video id="live-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" autoplay playsinline></video>
   <div class="live-top">
     <span class="live-badge">EN DIRECT</span>
     <span class="live-title" id="live-title"></span>
@@ -18050,8 +18597,8 @@ document.getElementById('theme-pref').value = storeGet('eaji_theme') || 'clair';
   <audio id="remote-audio" autoplay playsinline></audio>
   <button id="call-sound-btn" class="mini-btn" style="display:none;margin:8px auto;" onclick="playRemoteAudio(true)">🔊 Touche ici pour entendre</button>
   <div class="call-videos" id="call-videos">
-    <video id="remote-video" autoplay playsinline muted></video>
-    <video id="local-video" autoplay playsinline muted></video>
+    <video id="remote-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" autoplay playsinline muted></video>
+    <video id="local-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" autoplay playsinline muted></video>
   </div>
   <div class="call-actions">
     <button id="call-accept" onclick="acceptCall()">Décrocher</button>
