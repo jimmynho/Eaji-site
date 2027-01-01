@@ -1463,6 +1463,23 @@ html[dir=rtl] .car-p{left:auto;right:8px;} html[dir=rtl] .car-n{right:auto;left:
 /* Publier plusieurs fichiers */
 .pub-strip{display:none;gap:8px;overflow-x:auto;padding:12px 2px 6px;align-items:center;} .ps-i{position:relative;flex:none;width:64px;height:64px;border-radius:12px;background:var(--surface2);border:2px solid transparent;cursor:pointer;} .ps-i.on{border-color:#2563EB;box-shadow:0 0 0 2px #2563EB;} .ps-i img,.ps-i video{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;} .ps-i i{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:26px;font-style:normal;}
 .ps-i b{position:absolute;left:4px;bottom:4px;min-width:18px;height:18px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;line-height:18px;text-align:center;} .ps-i button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border:none;border-radius:50%;background:var(--coral);color:#fff;font-size:12px;cursor:pointer;} .ps-add{flex:none;min-width:76px;height:64px;border:1.5px dashed var(--on-gold);border-radius:12px;background:rgba(255,255,255,.35);color:var(--on-gold);cursor:pointer;} .ps-add b{display:block;font-size:20px;line-height:1.1;} .ps-add small,.ps-max{font-size:11px;color:var(--on-gold);}
+/* Interrupteurs : liste de mes abonnés, messages, appels (profil) et commentaires (publier) */
+.sw-row{display:flex;align-items:center;gap:12px;padding:9px 2px;font-size:13px;line-height:1.35;cursor:pointer;} .sw-row span{flex:1;min-width:0;}
+input.sw{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:44px;height:20px;margin:0 4px;border:none;border-radius:99px;background:#8E9299;cursor:pointer;transition:background .15s;}
+input.sw::before{content:"";position:absolute;top:-3px;left:-3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:transform .15s;}
+input.sw:checked{background:#3E92FF;} input.sw:checked::before{background:#0B4A8F;transform:translateX(24px);}
+input.sw:disabled{opacity:.45;cursor:default;} input.sw:focus-visible{outline:2px solid #0B4A8F;outline-offset:5px;}
+.sw-note{margin:4px 0 0;}
+#up-comments-row{margin:2px 0 8px;}
+/* Liste des abonnés, un par un, avec « Ajouter » */
+.fan-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);} .fan-row:last-child{border-bottom:none;}
+.fan-who{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;} .fan-who > div{min-width:0;}
+.fan-who b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .fan-who small{display:block;font-size:12px;color:var(--muted);}
+.fan-row .follow-btn{flex:none;font-size:12px;padding:7px 14px;}
+.cp-nb > div[role="button"]{cursor:pointer;}
+/* Conversation avec un compte qui a désactivé ses messages ou ses appels */
+.dm-closed{display:none;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--surface2);color:var(--text);font-size:13px;line-height:1.45;text-align:center;}
+#dm-thread-view.no-msg .dm-compose,#dm-thread-view.no-msg #dm-input-count,#dm-thread-view.no-call .call-btn{display:none!important;} #dm-thread-view.no-msg .dm-closed,#dm-thread-view.no-call .dm-closed{display:block;}
 /* Mode sombre : choisi dans Profil */
 html.sombre{color-scheme:dark;--bg:#0E1016;--surface:#1B1E29;--surface2:#262B3B;--line:#343A4D;--text:#F3F1EB;--muted:#A3A9BA;--on-gold:#F3F1EB;--on-gold-muted:#B9BECB;
   --diamond:linear-gradient(135deg,#1D2130 0%,#1A1E2B 45%,#201F31 75%,#1B202D 100%);--diamond-edge:linear-gradient(120deg,#39415a,#4a6b80,#39415a,#5a4d80,#39415a);}
@@ -1622,7 +1639,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2027.01.01.3`, `i18n/${I18N.lang}.js?v=2027.01.01.3`];
+  const tries = [`lang-${I18N.lang}.js?v=2027.01.01.4`, `i18n/${I18N.lang}.js?v=2027.01.01.4`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -2164,6 +2181,7 @@ window.eajiLoader = (function () {
       <textarea class="field grow-ta" id="up-title" rows="1" data-max-words="5000" data-max-h="0.7" placeholder="Titre de ton contenu"></textarea>
       <p class="ta-count" id="up-title-count"></p>
       <p class="feed-type" id="up-tags-hint" style="margin:-4px 0 8px;font-size:11px;">Astuce : ajoute des #hashtags pour être trouvé plus facilement (ex. : #kinshasa #musique).</p>
+      <label class="sw-row" id="up-comments-row"><span>💬 Autoriser les commentaires</span><input type="checkbox" role="switch" class="sw" id="up-comments" checked></label>
       <button class="mini-btn pub-more" id="pub-more" onclick="pubMoreToggle()">⚙️ Plus d'options</button>
       <label class="field-label pub-opt" for="up-visibility" style="margin-top:10px;">Qui peut voir</label>
       <select class="field pub-opt" id="up-visibility">
@@ -2559,6 +2577,7 @@ window.eajiLoader = (function () {
         <p class="dm-presence" id="dm-presence"></p>
         <div id="dm-thread" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
         <p class="ta-count" id="dm-input-count" style="margin:0;"></p>
+        <p class="dm-closed" id="dm-closed"></p>
         <div class="comment-input-row dm-compose">
           <button class="voice-btn" title="Envoyer un fichier (photo, vidéo, document…)" onclick="document.getElementById('dm-file').click()">＋</button>
           <button class="voice-btn" title="Prendre une photo ou filmer" onclick="openCamera(sendCameraFileToChat)"><i class="im im-camera"></i></button>
@@ -2669,6 +2688,12 @@ window.eajiLoader = (function () {
         <label style="display:flex;gap:10px;align-items:center;font-size:13px;margin-top:8px;">
           <input type="checkbox" id="pref-findable" checked onchange="saveFindable(this.checked)"> Les personnes qui ont mon numéro dans leurs contacts peuvent me trouver sur Eaji
         </label>
+        <div id="pref-sw" style="margin-top:10px;">
+          <label class="sw-row"><span>👥 Tout le monde peut voir mes abonnés</span><input type="checkbox" role="switch" class="sw" id="pref-fans" checked onchange="savePref('followersListPublic', this)"></label>
+          <label class="sw-row"><span>💬 Recevoir des messages privés</span><input type="checkbox" role="switch" class="sw" id="pref-msgs" checked onchange="savePref('allowMessages', this)"></label>
+          <label class="sw-row"><span>📞 Recevoir des appels</span><input type="checkbox" role="switch" class="sw" id="pref-calls" checked onchange="savePref('allowCalls', this)"></label>
+          <p class="feed-type sw-note">Toi seul vois ces réglages. Messages ou appels désactivés : seules les personnes que tu contactes toi-même peuvent te répondre.</p>
+        </div>
         <p class="feed-type" style="margin-top:8px;">Ton profil et tes publications publiques sont visibles par tout le monde, abonn&eacute; ou non, pour qu'on puisse s'abonner. Ton solde reste toujours priv&eacute;.</p>
       </div>
 
@@ -2814,7 +2839,7 @@ const DANS_APPLI = PLAY_APP || Boolean(window.EajiNative) || (window.matchMedia 
 if (DANS_APPLI) document.documentElement.classList.add('dans-appli');
 const EST_IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // pas de Play Store
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2027.01.01.3';
+const APP_VERSION = '2027.01.01.4';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -4051,7 +4076,7 @@ async function publishTextPost(text, visibilityScope) {
   const errorEl = document.getElementById('up-error'), successEl = document.getElementById('up-success'), btn = document.getElementById('up-btn');
   if (!text) { errorEl.textContent = i18nT('Écris le texte de ta publication.'); errorEl.style.display = 'block'; return; }
   btn.disabled = true; const count = pubCountNow();
-  const body = { contentType: 'publication', title: text, visibilityScope, textBg: UP_TEXT_BG || null };
+  const body = { contentType: 'publication', title: text, visibilityScope, textBg: UP_TEXT_BG || null, allowComments: document.getElementById('up-comments').checked };
   try {
     if (!navigator.onLine) throw offlineError();
     const thumb = await prepareThumb('text', { text, bg: UP_TEXT_BG });
@@ -4063,7 +4088,7 @@ async function publishTextPost(text, visibilityScope) {
       ? i18nT('Publication envoyée : elle sera visible après une vérification rapide par l\'équipe Eaji.')
       : i18nT('Publication en ligne !');
     successEl.style.display = 'block';
-    const ta = document.getElementById('up-title'); ta.value = ''; growTa(ta);
+    const ta = document.getElementById('up-title'); ta.value = ''; growTa(ta); document.getElementById('up-comments').checked = true;
     if (typeof loadFeed === 'function') loadFeed();
     loadMyContent();
     pubGoDiscover(successEl.textContent);
@@ -4074,7 +4099,7 @@ async function publishTextPost(text, visibilityScope) {
         await queueOutbox({ kind: 'post_text', body });
         successEl.textContent = i18nT("📴 Pas d'Internet : ta publication est en attente. Elle sera publiée toute seule dès le retour de la connexion.");
         successEl.style.display = 'block';
-        const ta = document.getElementById('up-title'); ta.value = ''; growTa(ta);
+        const ta = document.getElementById('up-title'); ta.value = ''; growTa(ta); document.getElementById('up-comments').checked = true;
         pubGoDiscover(successEl.textContent);
         return;
       } catch (e2) { e = e2; }
@@ -4500,7 +4525,7 @@ async function uploadContentOnce() {
   if (EDITED && EDITED.aiMarker && !aiMarkers.includes(EDITED.aiMarker)) aiMarkers.push(EDITED.aiMarker); // photo qui parle : contenu IA
   const params = { clientRef: newClientRef(), contentType, title, visibilityScope, name: more.length ? pubName(file) : undefined, durationSeconds, mediaWidth: vInfo.width, mediaHeight: vInfo.height, salePrice, safetyCheck,
     soundContentId: EDITED ? EDITED.soundId : null, aiMarkers,
-    importedFrom: IMPORTED ? IMPORTED.url : null, fingerprint, sourceFingerprint, allowDownload: document.getElementById('up-allow-dl').checked,
+    importedFrom: IMPORTED ? IMPORTED.url : null, fingerprint, sourceFingerprint, allowDownload: document.getElementById('up-allow-dl').checked, allowComments: document.getElementById('up-comments').checked,
     lyrics: ['musique', 'podcast', 'audio'].includes(contentType) ? (document.getElementById('up-lyrics').value || '').trim() || undefined : undefined };
   count.stop();
     let d3;
@@ -4551,7 +4576,7 @@ function resetUploadForm() {
   document.getElementById('up-price').value = '';
   document.getElementById('up-lyrics').value = '';
   document.getElementById('up-duration').textContent = '';
-  document.getElementById('up-allow-dl').checked = true;
+  document.getElementById('up-allow-dl').checked = true; document.getElementById('up-comments').checked = true;
   EDITED = null; PENDING_SOUND = null; IMPORTED = null; refreshEditButton();
 }
 // Envoi d'une publication avec fichier (photo, vidéo, musique…) : utilisé tout de suite, ou plus tard pour une publication en attente.
@@ -4576,7 +4601,7 @@ async function sendMediaPost(p, file, more, onStep) {
     method: 'POST', headers,
     body: JSON.stringify({ ...(thumb || {}), clientRef: p.clientRef, contentType: p.contentType, title: p.title, storageUrl: d1.storageKey, visibilityScope: p.visibilityScope, fileSizeBytes: file.size,
       durationSeconds: p.durationSeconds, mediaWidth: p.mediaWidth, mediaHeight: p.mediaHeight, salePrice: p.salePrice, safetyCheck: p.safetyCheck,
-      soundContentId: p.soundContentId, aiMarkers: p.aiMarkers, importedFrom: p.importedFrom, fingerprint: p.fingerprint, sourceFingerprint: p.sourceFingerprint, lyrics: p.lyrics, allowDownload: p.allowDownload !== false, ...(extra.length ? { name: p.name, more: extra } : {}) }),
+      soundContentId: p.soundContentId, aiMarkers: p.aiMarkers, importedFrom: p.importedFrom, fingerprint: p.fingerprint, sourceFingerprint: p.sourceFingerprint, lyrics: p.lyrics, allowDownload: p.allowDownload !== false, allowComments: p.allowComments !== false, ...(extra.length ? { name: p.name, more: extra } : {}) }),
   }));
   const d3 = await r3.json();
   if (!r3.ok) { const e = new Error(d3.error || 'Enregistrement impossible.'); e.status = r3.status; throw e; }
@@ -4798,11 +4823,11 @@ function feedCardHtml(item) {
       ${media}${/vue-eye/.test(texte + media) || item.view_count === undefined ? '' : `<div class="vue-row">${vueEye(item)}</div>`}
       <div class="feed-actions fstats">
         <button aria-label="J'aime" class="feed-action${likedSet.has(item.id) ? ' liked' : ''}" onclick="toggleLike('${id}', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2.2 0 3.6 1.3 6 3.6C14.4 5.3 15.8 4 18 4c4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>${nbHtml('like-count', item.like_count)}</button>
-        <button aria-label="Commentaires" class="feed-action" onclick="toggleComments('${id}', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${nbHtml('comment-count', item.comment_count)}</button>
+        ${item.comments_off ? '' : `<button aria-label="Commentaires" class="feed-action" onclick="toggleComments('${id}', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${nbHtml('comment-count', item.comment_count)}</button>`}
         <button aria-label="Partager" class="feed-action" onclick="shareContent('${id}', this.closest('.feed-card').querySelector('.feed-title').textContent, ${mine ? 'true' : 'false'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg>${nbHtml('repost-count', item.repost_count)}</button>
         <button aria-label="Favori" class="feed-action save-btn${item.is_favorite ? ' on' : ''}" data-kind="favori" onclick="toggleSave('${id}', 'favori', this)" title="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>${nbHtml('fav-count', item.favorite_count)}</button>
         ${mine ? '' : `
-        <button aria-label="&Eacute;crire" class="feed-action" onclick="openConversation('${cid}', this.closest('.feed-card').querySelector('.feed-creator').textContent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2V4z"/></svg></button>
+        ${item.creator_messages_off ? '' : `<button aria-label="&Eacute;crire" class="feed-action" onclick="openConversation('${cid}', this.closest('.feed-card').querySelector('.feed-creator').textContent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2V4z"/></svg></button>`}
         <button aria-label="Soutenir" class="feed-action" onclick="openPostSupport('${id}', this)" ${item.creator_monetized === false ? 'style="display:none;"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></button>
         <button aria-label="Signaler" class="feed-action" onclick="reportContent('${id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4h12l-1.5 4L16 12H4"/></svg></button>
         `}
@@ -5088,6 +5113,7 @@ async function openComments(contentId, title) {
   try {
     const d = await apiCall(`/api/content/${contentId}/comments`);
     if (!CMW || CMW.id !== contentId) return;
+    if (d.closed) { closeReelComments(); return showToast(i18nT("L'auteur a désactivé les commentaires de cette publication.")); }
     list.innerHTML = commentsListHtml(contentId, d.comments || []) || cmEmpty();
     list.scrollTop = list.scrollHeight;
   } catch (e) { if (CMW && CMW.id === contentId) list.innerHTML = `<div class="comment-line" style="color:var(--coral);">${escapeHtml(e.message)}</div>`; }
@@ -6283,6 +6309,8 @@ async function loadProfile() {
   document.getElementById('cur-email').textContent = p.email || i18nT('Aucune adresse e-mail enregistrée.');
   emailBlock(Boolean(p.email));
   document.getElementById('pref-subcount').checked = Boolean(p.subscriberCountPublic);
+  for (const k in PREF_SW) document.getElementById(PREF_SW[k]).checked = p[k] !== false;
+  prefFansLock();
   document.getElementById('megas-pref').value = storeGet(MEGAS_KEY) || 'auto';
   const zones = ZONE_LABELS;
   const verifs = { verifie: 'Confirmée', en_attente: 'En attente', rejete: 'Refusée' };
@@ -6358,7 +6386,8 @@ async function afterLogin() {
 }
 
 // ==== Profil public d'un créateur (point 6) ====
-let CP_ID = null, CP_NAME = '', CP_FOLLOWING = false, CP_BACK = 's-decouvrir';
+let CP_ID = null, CP_NAME = '', CP_FOLLOWING = false, CP_FANS = false, CP_BACK = 's-decouvrir';
+function cpFans() { CP_FANS ? showFollowers(CP_ID, CP_NAME) : showToast(i18nT('Ce créateur garde la liste de ses abonnés privée.')); }
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -6378,11 +6407,14 @@ async function openCreatorProfile(creatorId) {
   const country = COUNTRY_BY_CODE[p.countryCode]?.name || '';
   document.getElementById('cp-meta').textContent = [country, contentTypeLabel(p.primaryContentType)].filter(Boolean).join(' · ');
   const nb = (v, label) => v === null || v === undefined ? '' : `<div><b data-n="${Number(v) || 0}" translate="no">${escapeHtml(kfmt(Number(v) || 0))}</b><small>${escapeHtml(i18nT(label))}</small></div>`;
-  document.getElementById('cp-nb').innerHTML = nb(p.subscriberCount, 'Abonnés') + nb(p.likesTotal, "J'aime");
+  CP_FANS = Boolean(p.isMe || (p.followersListPublic === undefined ? p.subscriberCount !== null && p.subscriberCount !== undefined : p.followersListPublic));
+  document.getElementById('cp-nb').innerHTML = nb(p.subscriberCount, 'Abonnés').replace('<div>', '<div role="button" tabindex="0" onclick="cpFans()">') + nb(p.likesTotal, "J'aime");
   renderOnlineStatus(p);
   document.getElementById('cp-follow').style.display = p.isMe ? 'none' : '';
-  document.getElementById('cp-write').style.display = p.isMe ? 'none' : '';
-  document.getElementById('cp-followers').style.display = (p.isMe || (p.followersListPublic === undefined ? p.subscriberCount !== null && p.subscriberCount !== undefined : p.followersListPublic)) ? '' : 'none';
+  // Messages désactivés : on peut encore l'appeler (si les appels sont ouverts). Les deux désactivés : pas de bouton.
+  document.getElementById('cp-write').style.display = p.isMe || (p.messagesOff && p.callsOff) ? 'none' : '';
+  document.getElementById('cp-write').textContent = i18nT(p.messagesOff ? '📞 Appeler' : 'Écrire');
+  document.getElementById('cp-followers').style.display = CP_FANS ? '' : 'none';
   updateProfileFollowButton();
   // Les publications s'affichent comme dans le fil.
   document.getElementById('cp-contents').innerHTML = p.contents.map(c => feedCardHtml({
@@ -6425,7 +6457,7 @@ async function loadMyContent() {
   try {
     const { items } = await apiCall('/api/my/content');
     const rowHtml = (c) => `
-      <div class="list-row" data-id="${escapeHtml(c.id)}" data-scope="${escapeHtml(c.visibility_scope)}" data-price="${c.sale_price ? Number(c.sale_price) : ''}" data-text="${c.text_only ? 1 : 0}" data-bg="${escapeHtml(c.text_bg || '')}" data-dlok="${c.allow_download === false ? 0 : 1}">
+      <div class="list-row" data-id="${escapeHtml(c.id)}" data-scope="${escapeHtml(c.visibility_scope)}" data-price="${c.sale_price ? Number(c.sale_price) : ''}" data-text="${c.text_only ? 1 : 0}" data-bg="${escapeHtml(c.text_bg || '')}" data-dlok="${c.allow_download === false ? 0 : 1}" data-cmok="${c.comments_off ? 0 : 1}">
         <div class="grow"><span class="my-title">${escapeHtml(c.title)}</span>
           <div class="sub">${escapeHtml(contentTypeLabel(c.content_type))} · ${c.visibility_scope === 'abonnes' ? 'abonnés' : 'tout le monde'} · ${Number(c.view_count) || 0} vues · ${Number(c.like_count) || 0} j'aime${c.sale_price ? ` · en vente ${escapeHtml(formatMoney(c.sale_price, 'USD'))} · ${Number(c.sales_count) || 0} vente(s)` : (videoPriceFor(c.duration_seconds) ? ` · payante ${escapeHtml(formatMoney(videoPriceFor(c.duration_seconds), 'USD'))}` : '')}</div>${c.ai_generated ? '<div class="ai-badge">🤖 Contenu créé par IA : non rémunéré, ses vues ne comptent pas pour ta rémunération</div>' : ''}
           <div style="margin-top:6px;"><button class="mini-btn" onclick="openContentStats(this.closest('.list-row').dataset.id)">📊 Statistiques</button></div>
@@ -6478,6 +6510,7 @@ function editMyContent(btn) {
         <option value="public" ${isAbonnes ? '' : 'selected'}>Tout le monde</option>
         <option value="abonnes" ${isAbonnes ? 'selected' : ''}>Mes abonnés seulement</option>
       </select>
+      <label class="feed-type" style="display:flex;gap:8px;align-items:center;margin:8px 0 0;"><input type="checkbox" class="edit-cm" ${row.dataset.cmok === '0' ? '' : 'checked'}> <span>${escapeHtml(i18nT('💬 Autoriser les commentaires'))}</span></label>
       ${row.dataset.text === '1' ? '' : `<label class="feed-type" style="display:flex;gap:8px;align-items:center;margin:8px 0 0;"><input type="checkbox" class="edit-dl" ${row.dataset.dlok === '0' ? '' : 'checked'}> <span>${escapeHtml(i18nT('⬇️ Autoriser le téléchargement par les autres'))}</span></label>
       <input class="field edit-price" style="margin:6px 0 0;" inputmode="decimal" placeholder="Prix de vente en $ (vide = gratuit, premium)" value="${escapeHtml(row.dataset.price)}">`}
     </div>
@@ -6493,7 +6526,7 @@ async function saveMyContent(btn) {
   const row = btn.closest('.list-row');
   try {
     await apiCall(`/api/my/content/${row.dataset.id}`, { method: 'PATCH',
-      body: { title: row.querySelector('.edit-title').value, visibilityScope: row.querySelector('.edit-scope').value,
+      body: { title: row.querySelector('.edit-title').value, visibilityScope: row.querySelector('.edit-scope').value, allowComments: row.querySelector('.edit-cm').checked,
               ...(row.querySelector('.edit-dl') ? { allowDownload: row.querySelector('.edit-dl').checked } : {}),
               ...(row.querySelector('.edit-bg') ? { textBg: row.querySelector('.edit-bg').dataset.bg || null } : {}),
               ...(row.querySelector('.edit-price') ? { salePrice: row.querySelector('.edit-price').value.trim() ? parseFloat(row.querySelector('.edit-price').value.replace(',', '.')) : null } : {}) } });
@@ -6602,7 +6635,21 @@ async function savePayoutAccount() {
   } catch (e) { status.textContent = e.message; }
 }
 
+// Interrupteurs du profil : liste de mes abonnés, messages privés, appels. Remis comme avant si le serveur n'a pas enregistré.
+const PREF_SW = { followersListPublic: 'pref-fans', allowMessages: 'pref-msgs', allowCalls: 'pref-calls' };
+async function savePref(key, box) {
+  const on = box.checked; box.disabled = true;
+  try {
+    const d = await apiCall('/api/creators/me/visibility', { method: 'PATCH', body: { [key]: on } });
+    if (d[key] !== on) throw new Error(i18nT('Ce réglage sera disponible dans quelques minutes. Réessaie.'));
+    showToast(i18nT('Préférence enregistrée.'));
+  } catch (e) { box.checked = !on; showToast(e.message); }
+  box.disabled = false; prefFansLock();
+}
+// Nombre d'abonnés caché : la liste l'est aussi.
+function prefFansLock() { document.getElementById('pref-fans').disabled = !document.getElementById('pref-subcount').checked; }
 async function saveVisibility() {
+  prefFansLock();
   try {
     await apiCall('/api/creators/me/visibility', { method: 'PATCH',
       body: { subscriberCountPublic: document.getElementById('pref-subcount').checked } });
@@ -14480,8 +14527,14 @@ async function toggleGroupsNotif(box) {
   } catch (e) { showToast(e.message); }
 }
 
+// Messages ou appels désactivés par cette personne : la conversation le dit, et ce qui n'est pas possible n'est pas proposé.
+function dmClosed(c) {
+  const v = document.getElementById('dm-thread-view'), m = Boolean(c && c.messagesOff), a = Boolean(c && c.callsOff);
+  v.classList.toggle('no-msg', m); v.classList.toggle('no-call', a);
+  document.getElementById('dm-closed').textContent = [m ? i18nT('Ce compte ne reçoit pas de messages privés.') : '', a ? i18nT("Ce compte ne reçoit pas d'appels.") : ''].filter(Boolean).join(' ');
+}
 function showThread(title) {
-  dmLastCount = -1; dmSignature = '';
+  dmLastCount = -1; dmSignature = ''; dmClosed(null);
   document.getElementById('dm-presence').textContent = '';
   CHAT_MESSAGES = [];
   document.getElementById('dm-title').textContent = title;
@@ -14591,6 +14644,7 @@ async function renderDmThread(force) {
     const msgs = data.messages || [];
     // En ligne / vu à…
     const pres = document.getElementById('dm-presence');
+    dmClosed(CHAT_GROUP_ID ? null : data.contact);
     if (CHAT_GROUP_ID || !data.contact) pres.textContent = '';
     else pres.innerHTML = data.contact.online ? '<span class="online-dot"></span> En ligne' : escapeHtml(lastSeenLabel(data.contact.lastSeen));
     // On ne redessine que si quelque chose a changé (nouveau message, lu, modifié, supprimé).
@@ -14619,7 +14673,7 @@ async function renderDmThread(force) {
         <div class="dm-meta">${m.edited_at ? 'modifié · ' : ''}${time} ${ticks}</div>
         <button class="dm-fwd" title="Options" onclick="openMsgMenu('${kind}', '${escapeHtml(String(m.id))}')">⋯</button>
       </div>`;
-    }).join('') || '<p class="feed-empty">Écris le premier message.</p>';
+    }).join('') || (data.contact && data.contact.messagesOff ? '' : '<p class="feed-empty">Écris le premier message.</p>');
     renderDmPending();
     thread.scrollIntoView({ block: 'end' });
   } catch (e) {
@@ -15051,7 +15105,14 @@ async function submitIdentity() {
 
 // ==== Abonnés avec leurs photos ====
 let FP = null;
+// Un abonné par ligne : toucher son nom ouvre sa page, « Ajouter » pour s'abonner à lui aussi.
+function fanRowHtml(f) {
+  const id = escapeHtml(f.id), on = followingSet.has(f.id);
+  return `<div class="fan-row"><div class="fan-who" onclick="document.getElementById('followers-panel').style.display='none';openCreatorProfile('${id}')">${avatarHtml(f.name, f.photoUrl, 44)}<div><b translate="no">${escapeHtml(f.name)}</b><small>${escapeHtml(COUNTRY_BY_CODE[f.country_code]?.name || '')}</small></div></div>
+    ${f.id === CREATOR_ID ? `<small class="feed-type">${escapeHtml(i18nT('Toi'))}</small>` : `<button class="follow-btn add-btn${on ? ' following' : ''}" onclick="toggleFollow('${id}', this)">${escapeHtml(i18nT(on ? 'Suivi' : 'Ajouter'))}</button>`}</div>`;
+}
 async function showFollowers(creatorId, name, offset = 0) {
+  if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi pour voir les abonnés.'));
   const panel = document.getElementById('followers-panel');
   const list = document.getElementById('fp-list');
   if (!offset) { FP = { creatorId, name, items: [] }; list.innerHTML = '<p class="feed-type">Chargement…</p>'; document.getElementById('fp-more').style.display = 'none'; }
@@ -15061,9 +15122,8 @@ async function showFollowers(creatorId, name, offset = 0) {
     const d = await apiCall(`${base}?limit=50&offset=${offset}`);
     FP.items = FP.items.concat(d.followers);
     document.getElementById('fp-title').textContent = `Abonnés de ${name} (${kfmt(d.total)})`;
-    list.innerHTML = FP.items.map(f => `
-      <div class="fp-item" onclick="document.getElementById('followers-panel').style.display='none';openCreatorProfile('${escapeHtml(f.id)}')">
-        ${avatarHtml(f.name, f.photoUrl, 56)}<span translate="no">${escapeHtml(f.name)}</span></div>`).join('') || '<p class="feed-type">Aucun abonné pour le moment.</p>';
+    for (const f of d.followers) if (f.following !== undefined) f.following ? followingSet.add(f.id) : followingSet.delete(f.id);
+    list.innerHTML = FP.items.map(fanRowHtml).join('') || '<p class="feed-type">Aucun abonné pour le moment.</p>';
     const more = document.getElementById('fp-more');
     more.style.display = FP.items.length < d.total ? 'block' : 'none';
     more.textContent = `Voir plus (${d.total - FP.items.length})`;
@@ -15811,7 +15871,7 @@ function fsData(el) {
   const card = el && el.closest ? el.closest('.feed-card') : null; if (!card || !card.dataset.id) return null;
   const q = (sel) => card.querySelector(sel), id = card.dataset.id, sup = q('.feed-action[onclick^="openPostSupport"]');
   return { id, title: (q('.feed-title')?.textContent || '').trim(), creator: (q('.feed-creator')?.textContent || '').trim(), repostId: card.dataset.repost || null,
-    liked: likedSet.has(id), likes: nbGet(q('.like-count')), comments: nbGet(q('.comment-count')), views: q('.vue-eye') ? Number(q('.vue-eye').dataset.n) || 0 : null,
+    liked: likedSet.has(id), likes: nbGet(q('.like-count')), comments: nbGet(q('.comment-count')), closed: !q('.feed-action[onclick^="toggleComments"]'), views: q('.vue-eye') ? Number(q('.vue-eye').dataset.n) || 0 : null,
     fav: !!q('.save-btn[data-kind="favori"].on'), later: !!q('.save-btn[data-kind="plus_tard"].on'), mine: !q('.follow-btn') && !!CREATOR_ID,
     support: !!sup && getComputedStyle(sup).display !== 'none',
     creatorId: (/openCreatorProfile\('([^']+)'\)/.exec(q('.feed-creator')?.getAttribute('onclick') || '') || [])[1] || null,
@@ -15820,7 +15880,7 @@ function fsData(el) {
 function fsActsHtml(x, dl) {
   const id = escapeHtml(x.id), b = (kind, on, click, ic, n, label) => `<button type="button" class="reel-act${on ? ' on' : ''}" data-kind="${kind}"${label ? ` aria-label="${escapeHtml(label)}"` : ''} onclick="${click}"><span class="ic">${ic}</span><span class="n${label ? '' : ' mot'}">${escapeHtml(n)}</span></button>`;
   return b('like', x.liked, `fsLike('${id}')`, '❤', nbTexte(x.likes), i18nT("J'aime"))
-    + b('comment', false, `fsComments('${id}')`, '💬', nbTexte(x.comments), i18nT('Commentaires'))
+    + (x.closed ? '' : b('comment', false, `fsComments('${id}')`, '💬', nbTexte(x.comments), i18nT('Commentaires')))
     + b('share', false, `fsShare('${id}', ${x.mine ? 'true' : 'false'})`, '↗', i18nT('Partager'))
     + (x.support ? b('soutenir', false, `fsSupport('${id}', '${escapeHtml(x.repostId || '')}')`, fsSvg.soutenir, i18nT('Soutenir')) : '')
     + (x.views === null || x.views === undefined ? '' : `<span class="reel-act" data-kind="vues" data-n="${x.views}" role="img" aria-label="${escapeHtml(vueTexte(x.views))}"><span class="ic">👀</span><span class="n">${escapeHtml(nbTexte(x.views))}</span></span>`)
@@ -17528,7 +17588,7 @@ async function saveDraft() {
   const g = (id) => document.getElementById(id), file = (EDITED && EDITED.file) || g('up-file').files[0] || null, title = g('up-title').value;
   if (!title.trim() && !file) return showToast(i18nT('Écris un texte ou choisis un fichier avant d\'enregistrer le brouillon.'));
   const d = { id: DRAFT_CUR || newClientRef(), owner: CREATOR_ID, at: Date.now(), type: g('up-type').value, title, visibility: g('up-visibility').value, bg: UP_TEXT_BG, price: g('up-price').value, lyrics: g('up-lyrics').value,
-    allowDl: g('up-allow-dl').checked, more: PUB_MORE.map((f) => ({ blob: f, name: f.name, mime: f.type })), blob: file, name: file ? file.name : null, mime: file ? file.type : null, sound: EDITED ? EDITED.soundId : null, duration: EDITED ? EDITED.duration : null, imported: IMPORTED ? IMPORTED.url : null, aiMarker: EDITED ? EDITED.aiMarker || null : null };
+    allowDl: g('up-allow-dl').checked, allowCm: g('up-comments').checked, more: PUB_MORE.map((f) => ({ blob: f, name: f.name, mime: f.type })), blob: file, name: file ? file.name : null, mime: file ? file.type : null, sound: EDITED ? EDITED.soundId : null, duration: EDITED ? EDITED.duration : null, imported: IMPORTED ? IMPORTED.url : null, aiMarker: EDITED ? EDITED.aiMarker || null : null };
   try { await draftDb('readwrite', (s) => s.put(d)); }
   catch (e) { return showToast(i18nT('Le téléphone n\'a plus assez de place pour garder ce brouillon.')); }
   DRAFT_CUR = null; resetUploadForm(); pubBack(); showToast(i18nT('📝 Brouillon enregistré sur ce téléphone.')); loadDrafts();
@@ -17549,7 +17609,7 @@ async function openDraft(id) {
   const d = await draftDb('readonly', (s) => s.get(id)).catch(() => null); if (!d) return loadDrafts();
   const g = (x) => document.getElementById(x);
   resetUploadForm(); pickPubType(d.type, true);
-  g('up-visibility').value = d.visibility || 'public'; g('up-price').value = d.price || ''; g('up-lyrics').value = d.lyrics || ''; g('up-allow-dl').checked = d.allowDl !== false;
+  g('up-visibility').value = d.visibility || 'public'; g('up-price').value = d.price || ''; g('up-lyrics').value = d.lyrics || ''; g('up-allow-dl').checked = d.allowDl !== false; g('up-comments').checked = d.allowCm !== false;
   if (d.type === 'publication') { UP_TEXT_BG = d.bg || ''; g('up-bg-row').innerHTML = bgSwatchesHtml(UP_TEXT_BG, 'pickUpTextBg'); }
   if (d.blob) { const f = new File([d.blob], d.name || 'fichier', { type: d.mime || d.blob.type }); if (putFileInInput(g('up-file'), f)) await onUploadFileChange();
     PUB_MORE = (d.more || []).map((m) => new File([m.blob], m.name || 'fichier', { type: m.mime || '' })); if (PUB_MORE.length) pubRenderReady();
@@ -18701,7 +18761,7 @@ if (/Android/i.test(navigator.userAgent)) {
 <div class="sheet" id="followers-panel" onclick="if (event.target === this) this.style.display='none'">
   <div class="sheet-card">
     <div class="section-title" style="margin:0 0 12px;color:var(--text);" id="fp-title">Abonnés</div>
-    <div class="fp-grid" id="fp-list"></div>
+    <div id="fp-list"></div>
     <button class="mini-btn" id="fp-more" style="width:100%;margin-top:10px;display:none;" onclick="FP && showFollowers(FP.creatorId, FP.name, FP.items.length)">Voir plus</button>
     <button class="mini-btn" style="width:100%;margin-top:14px;padding:10px;" onclick="document.getElementById('followers-panel').style.display='none'">Fermer</button>
   </div>
