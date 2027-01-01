@@ -1480,6 +1480,8 @@ input.sw:disabled{opacity:.45;cursor:default;} input.sw:focus-visible{outline:2p
 /* Conversation avec un compte qui a désactivé ses messages ou ses appels */
 .dm-closed{display:none;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--surface2);color:var(--text);font-size:13px;line-height:1.45;text-align:center;}
 #dm-thread-view.no-msg .dm-compose,#dm-thread-view.no-msg #dm-input-count,#dm-thread-view.no-call .call-btn{display:none!important;} #dm-thread-view.no-msg .dm-closed,#dm-thread-view.no-call .dm-closed{display:block;}
+/* Émojis et animations dans les messages : les mêmes que dans les commentaires */
+.dm-tools{margin:8px 0 14px;} #dm-thread-view.no-msg .dm-tools,#dm-thread-view.no-msg #dm-panel{display:none!important;} .dm-bubble .cm-anim{display:block;margin:2px auto 4px;}
 /* Mode sombre : choisi dans Profil */
 html.sombre{color-scheme:dark;--bg:#0E1016;--surface:#1B1E29;--surface2:#262B3B;--line:#343A4D;--text:#F3F1EB;--muted:#A3A9BA;--on-gold:#F3F1EB;--on-gold-muted:#B9BECB;
   --diamond:linear-gradient(135deg,#1D2130 0%,#1A1E2B 45%,#201F31 75%,#1B202D 100%);--diamond-edge:linear-gradient(120deg,#39415a,#4a6b80,#39415a,#5a4d80,#39415a);}
@@ -1639,7 +1641,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2027.01.01.4`, `i18n/${I18N.lang}.js?v=2027.01.01.4`];
+  const tries = [`lang-${I18N.lang}.js?v=2027.01.01.5`, `i18n/${I18N.lang}.js?v=2027.01.01.5`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -2586,6 +2588,11 @@ window.eajiLoader = (function () {
           <button class="voice-btn" id="voice-btn" title="Message vocal" onclick="toggleVoiceRecording()"><i class="im im-micro"></i></button>
           <button class="comment-send" onclick="sendDm()">Envoyer</button>
         </div>
+        <div class="cm-panel" id="dm-panel" translate="no"></div>
+        <div class="cm-tools dm-tools" id="dm-tools">
+          <button type="button" data-k="emoji" onclick="dmPanel('emoji')"><span aria-hidden="true">😊</span>Émoji</button>
+          <button type="button" data-k="anim" onclick="dmPanel('anim')"><span aria-hidden="true">🎞️</span>Animation</button>
+        </div>
       </div>
     </section>
 
@@ -2839,7 +2846,7 @@ const DANS_APPLI = PLAY_APP || Boolean(window.EajiNative) || (window.matchMedia 
 if (DANS_APPLI) document.documentElement.classList.add('dans-appli');
 const EST_IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // pas de Play Store
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2027.01.01.4';
+const APP_VERSION = '2027.01.01.5';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -4688,7 +4695,11 @@ function cutTextHtml(text) {
 }
 function moreBtnHtml() { return `<button class="more-btn" onclick="event.stopPropagation();toggleMoreText(this)">${escapeHtml(i18nT('Voir plus'))}</button>`; }
 // Texte d'un message privé (bulle) : même règle des 200 mots.
+// Animation envoyée en message : son émoji suivi d'un signe invisible (un ancien téléphone ou une notification montre l'émoji).
+const DM_ANIM = String.fromCharCode(0x2060);
+const dmAnimKey = (t) => { const x = String(t || ''); return x.endsWith(DM_ANIM) ? Object.keys(CM_ANIMS).find((k) => CM_ANIMS[k] + DM_ANIM === x) || null : null; };
 function dmTextHtml(text, style) {
+  const an = dmAnimKey(text); if (an) return `<span class="cm-anim an-${an}" translate="no">${CM_ANIMS[an]}</span>`;
   const c = cutTextHtml(text);
   return `<span translate="no"${style ? ` style="${style}"` : ''}${c.cut ? ' class="cut" onclick="toggleCut(this)"' : ''}>${c.html}</span>${c.cut ? moreBtnHtml() : ''}`;
 }
@@ -14534,7 +14545,7 @@ function dmClosed(c) {
   document.getElementById('dm-closed').textContent = [m ? i18nT('Ce compte ne reçoit pas de messages privés.') : '', a ? i18nT("Ce compte ne reçoit pas d'appels.") : ''].filter(Boolean).join(' ');
 }
 function showThread(title) {
-  dmLastCount = -1; dmSignature = ''; dmClosed(null);
+  dmLastCount = -1; dmSignature = ''; dmClosed(null); dmPanel('');
   document.getElementById('dm-presence').textContent = '';
   CHAT_MESSAGES = [];
   document.getElementById('dm-title').textContent = title;
@@ -14692,7 +14703,7 @@ function openMsgMenu(kind, id) {
   const mine = m.sender_id === CREATOR_ID;
   const items = [['↪ Transférer', `closeMsgMenu();openForward('${kind}', '${escapeHtml(String(id))}')`]];
   if (m.fileUrl) items.push(['⬇️ Télécharger', `closeMsgMenu();downloadChatFile('${escapeHtml(String(id))}')`]);
-  if (mine && !m.audioUrl && !m.file_name) items.push(['✏️ Modifier', `closeMsgMenu();editChatMessage('${kind}', '${escapeHtml(String(id))}')`]);
+  if (mine && !m.audioUrl && !m.file_name && !dmAnimKey(m.text)) items.push(['✏️ Modifier', `closeMsgMenu();editChatMessage('${kind}', '${escapeHtml(String(id))}')`]);
   if (mine) items.push(['🗑️ Supprimer pour tout le monde', `closeMsgMenu();deleteChatMessage('${kind}', '${escapeHtml(String(id))}')`]);
   if (!mine && m.text) items.push(['📋 Copier le texte', `closeMsgMenu();navigator.clipboard && navigator.clipboard.writeText(CHAT_MESSAGES.find(x => String(x.id) === '${escapeHtml(String(id))}').text).then(() => showToast('Texte copié.'))`]);
   document.getElementById('msg-menu-list').innerHTML = items.map(([l, f]) => `<button onclick="${f}">${l}</button>`).join('') + '<button onclick="closeMsgMenu()">Annuler</button>';
@@ -14731,6 +14742,36 @@ async function postChatMessage(body) {
   return apiCall(CHAT_GROUP_ID ? `/api/groups/${CHAT_GROUP_ID}/messages` : `/api/messages/${dmContactId}`, { method: 'POST', body: CHAT_SPACE ? { ...body, space: CHAT_SPACE } : body });
 }
 
+// Émojis : ajoutés dans le message à l'endroit du curseur. Animations : envoyées tout de suite.
+function dmPanel(kind) {
+  const p = document.getElementById('dm-panel'), open = p.classList.contains(kind) ? '' : kind;
+  p.className = 'cm-panel' + (open ? ' ' + open : '');
+  p.innerHTML = open === 'emoji' ? CM_EMOJIS.map((e) => `<button type="button" onclick="dmEmoji('${e}')">${e}</button>`).join('')
+    : open === 'anim' ? Object.keys(CM_ANIMS).map((k) => `<button type="button" data-k="${k}" onclick="dmSendAnim('${k}')"><span class="an-${k}">${CM_ANIMS[k]}</span></button>`).join('') : '';
+  document.querySelectorAll('#dm-tools button').forEach((b) => b.classList.toggle('on', Boolean(open) && b.dataset.k === open));
+  if (open) document.getElementById('dm-tools').scrollIntoView({ block: 'end' });
+}
+function dmEmoji(e) {
+  const i = document.getElementById('dm-input'), a = i.selectionStart == null ? i.value.length : i.selectionStart, z = i.selectionEnd == null ? a : i.selectionEnd;
+  i.setRangeText(e, a, z, 'end'); growTa(i);
+}
+let DM_ANIM_BUSY = false;
+async function dmSendAnim(k) {
+  if (DM_ANIM_BUSY || !CM_ANIMS[k] || (!dmContactId && !CHAT_GROUP_ID)) return;
+  const text = CM_ANIMS[k] + DM_ANIM; DM_ANIM_BUSY = true; dmPanel('');
+  try {
+    if (!navigator.onLine) throw offlineError();
+    await postChatMessage({ text });
+    await renderDmThread(true); document.getElementById('dm-tools').scrollIntoView({ block: 'end' }); // l'animation envoyée et le message à écrire se voient ensemble
+  } catch (e) {
+    if (!isOfflineErr(e)) showToast(e.message);
+    else try { // pas d'Internet : elle attend sur le téléphone, comme un message
+      await queueOutbox({ kind: 'dm', group: CHAT_GROUP_ID || null, contact: CHAT_GROUP_ID ? null : dmContactId, space: CHAT_SPACE, text });
+      showToast(i18nT("📴 Pas d'Internet : ton message partira tout seul dès le retour de la connexion."));
+    } catch (e2) { showToast(e2.message); }
+  }
+  DM_ANIM_BUSY = false;
+}
 async function sendDm() {
   const input = document.getElementById('dm-input');
   const text = input.value.trim();
@@ -14747,7 +14788,7 @@ async function sendDm() {
     catch (e2) { return showToast(e2.message); }
   }
   input.value = '';
-  growTa(input);
+  growTa(input); dmPanel('');
   if (queued) { showToast(i18nT("📴 Pas d'Internet : ton message partira tout seul dès le retour de la connexion.")); return; }
   renderDmThread(true);
 }
