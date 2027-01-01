@@ -1520,7 +1520,7 @@ function renderInspector() {
     b.innerHTML = `<div class="sup-wrap"><div class="sup-list">${d.groups.map((g) => `<div class="sup-item" data-group="${escapeHtml(g.id)}" onclick="inspGroup(this)"><b>${escapeHtml(g.name)}</b><div class="small">${g.sent} message(s) envoyé(s) par ce compte</div></div>`).join('') || '<p class="empty">Aucun groupe.</p>'}</div>
       <div class="sup-thread" id="insp-thread"><p class="small">Choisis un groupe.</p></div></div>`;
   } else if (INSP.tab === 'commentaires') {
-    b.innerHTML = d.comments.map((c) => `<div class="bubble"><div class="small">sur « ${escapeHtml(c.content_title || '')} »</div>${highlight(c.text)}<div class="meta">${when(c.created_at)}</div></div>`).join('') || '<p class="empty">Aucun commentaire.</p>';
+    b.innerHTML = d.comments.map((c) => `<div class="bubble"><div class="small">sur « ${escapeHtml(c.content_title || '')} »</div>${highlight(c.text)}${c.media_type === 'anim' ? `<div class="small">🎞️ Animation (${escapeHtml(c.media_key)})</div>` : c.url ? mediaPreview(c.url, c.media_type === 'audio' ? 'audio/webm' : 'image/jpeg') : ''}<div class="meta">${when(c.created_at)}</div></div>`).join('') || '<p class="empty">Aucun commentaire.</p>';
   } else if (INSP.tab === 'statuts') {
     b.innerHTML = d.statuses.map((s) => `<div class="bubble">${s.text ? highlight(s.text) : ''}${mediaPreview(s.url, s.mime)}<div class="meta">${escapeHtml(s.kind)} · ${when(s.created_at)} · ${new Date(s.expires_at) > new Date() ? 'en ligne' : 'expiré'}</div></div>`).join('') || '<p class="empty">Aucun statut.</p>';
   } else if (INSP.tab === 'archive') {
