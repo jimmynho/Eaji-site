@@ -1432,6 +1432,37 @@ body.barre-rangee .call-mini[style*="none"] ~ .topbar{transform:translateY(calc(
 @keyframes cm-coeur{0%,40%,100%{transform:scale(.88);}20%,60%{transform:scale(1.12);}} @keyframes cm-feu{0%,100%{transform:scale(1,1) skewX(0);}30%{transform:scale(.94,1.12) skewX(4deg);}65%{transform:scale(1.05,.94) skewX(-4deg);}}
 @keyframes cm-clap{0%,100%{transform:rotate(0) scale(1);}50%{transform:rotate(-16deg) scale(1.14);}} @keyframes cm-pop{0%{transform:scale(.6);}35%{transform:scale(1.18) rotate(8deg);}60%,100%{transform:scale(1);}}
 @keyframes cm-tour{to{transform:rotate(360deg);}} @keyframes cm-vol{0%,100%{transform:translate(-8%,7%) scale(.86);}55%{transform:translate(8%,-7%) scale(1);}} @keyframes cm-pleur{0%,100%{transform:translateX(-4%) rotate(-5deg);}50%{transform:translateX(4%) rotate(5deg) translateY(4%);}}
+/* ===== Pleins écrans : mêmes boutons partout ; publications à plusieurs fichiers ===== */
+.fs-acts{--ic:clamp(30px,5.3vh,46px);} .reel-actions.fs-acts{gap:clamp(3px,1vh,12px);max-height:calc(100% - 190px);}
+.reel-actions.fs-acts .reel-act{line-height:1.25;} .fs-acts .reel-act .ic{width:var(--ic);height:var(--ic);font-size:calc(var(--ic) * .48);flex:none;} .fs-acts .reel-act .n{min-height:14px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fs-acts .ic svg{width:55%;height:55%;} .reel-act[data-kind="soutenir"] .ic,.reel-act[data-kind="vues"] .ic{filter:none;} .reel-act[data-kind="vues"]{cursor:default;}
+.fs-row{display:flex;align-items:flex-start;justify-content:center;--ic:36px;} .fs-row .reel-act{flex:0 1 43px;min-width:0;padding:0;} .fs-row .n.mot{display:none;}
+.mp .fs-row{margin:8px 8px 0;} .mp .fs-row .ic{background:rgba(255,255,255,.1);} .mp .fs-row .reel-act{text-shadow:none;} .mp .fs-row .reel-act.on .ic{background:rgba(232,48,79,.35);} .mp-top .reel-go{margin:0;} .mp-top b{flex:1;text-align:center;} .mp-top #mp-pos{min-width:0;margin-right:8px;opacity:.8;}
+body.mp-on .sheet,body.mp-on .pay-sheet,body.mp-on .dl-choice{z-index:120;}
+.dv-fs{display:none;align-items:flex-start;justify-content:center;gap:4px;padding:7px 6px 2px;background:var(--dv-bar);box-shadow:0 -1px 0 rgba(0,0,0,.08);} .dv-fs.on{display:flex;} .dv-fs .fs-row{--ic:34px;flex:1;min-width:0;} .dv-fs .fs-row .reel-act{color:var(--dv-fg);text-shadow:none;flex:1 1 0;} .dv-fs .reel-go{gap:6px;} .dv-fs .reel-go button{width:34px;height:34px;} .dv-fs .reel-go .tab-im{width:34px;height:34px;}
+.dv-part{display:none;justify-content:center;padding:6px 0 0;background:var(--dv-bar);} .dv-part.on{display:flex;}
+.pv .reel-actions{right:6px;bottom:180px;z-index:3;} .pv-who{padding:4px 12px 0;} .pv-who .reel-who{margin:0;} .pv-who:empty{display:none;}
+.fs-part{display:inline-flex;align-items:center;gap:8px;padding:3px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;} .fs-part button{width:38px;height:38px;border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer;} .fs-part button:disabled{opacity:.3;} .fs-part em{font-style:normal;font-size:13px;font-weight:700;min-width:34px;text-align:center;}
+.reel-slide > .fs-part{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);} .pv-top .fs-part{flex:none;}
+.tv{position:fixed;inset:0;z-index:97;display:none;background:#14161f;color:#fff;} .tv-in{position:absolute;inset:0;overflow-y:auto;display:flex;padding:calc(64px + env(safe-area-inset-top,0px)) 72px calc(120px + env(safe-area-inset-bottom,0px)) 22px;color:#fff;} .tv-in.tp-dark{color:#1A1206;} .tv-in.tp-none{background:linear-gradient(160deg,#2b3147,#14161f)!important;color:#fff;}
+.tv-in > div{margin:auto;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.6;} .tv-in > div.grand{font-family:'Sora',sans-serif;font-size:25px;font-weight:700;line-height:1.35;text-align:center;} .tv-in.tp-panel > div{background:rgba(10,12,18,.55);border-radius:14px;padding:16px;color:#fff;} .tv .hashtag{color:inherit;text-decoration:underline;}
+.tv .reel-info{padding-right:78px;} .tp.tp-oeil{cursor:pointer;} .tp .tp-zoom{right:58px!important;bottom:13px!important;}
+#pv-count .fs-part{visibility:visible;} .pv .reel-act .ic,.tv .reel-act .ic{background:rgba(70,72,84,.62);} .pv .reel-act.on .ic,.tv .reel-act.on .ic{background:rgba(232,48,79,.4);} .pv .reel-act.on:not([data-kind="like"]) .ic,.tv .reel-act.on:not([data-kind="like"]) .ic{background:rgba(228,174,58,.45);} .pv-who .reel-go button,.tv .reel-go button{background:rgba(70,72,84,.62);}
+/* Page d'un compte : abonnés et j'aime à côté de « Écrire », vues et j'aime sur chaque publication */
+.cp-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;} .cp-nb{display:flex;gap:4px;} .cp-nb > div{min-width:54px;padding:2px 4px;text-align:center;color:var(--on-gold);} .cp-nb b{display:block;font-size:17px;line-height:1.25;} .cp-nb small{display:block;font-size:11px;line-height:1.2;white-space:nowrap;opacity:.85;}
+.cp-cell .cp-v{display:flex;gap:10px;align-items:center;} .cp-cell .cp-v i{font-style:normal;white-space:nowrap;} .cp-cell .cp-v i:empty{display:none;}
+/* Carrousel */
+.car{position:relative;margin:8px 0;} #s-decouvrir #feed-list .car:not(.car-doc){margin:8px -16px;} .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;} .car-track::-webkit-scrollbar{display:none;}
+.car-s{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;} .car-s > *{flex:1;min-width:0;} .car:not(.car-doc) .car-s{height:min(112vw,66vh,560px);background:#0b0b10;}
+.car .car-s .fv-wrap,#s-decouvrir #feed-list .car .car-s .fv-wrap{width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;aspect-ratio:auto;} .car .car-s .ph-wrap,#s-decouvrir #feed-list .car .car-s .ph-wrap{height:100%;margin:0;border-radius:0;} .car .car-s .ph-wrap img,#s-decouvrir #feed-list .car .car-s .ph-wrap img{width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0;}
+.car-b{position:absolute;top:50%;z-index:3;width:38px;height:38px;margin-top:-19px;padding:0 0 3px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;} .car-p{left:8px;} .car-n{right:8px;}
+.car-c{position:absolute;top:10px;right:10px;z-index:2;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;pointer-events:none;} .car-d{display:flex;justify-content:center;gap:5px;padding:7px 0 0;} .car-d i{width:6px;height:6px;border-radius:50%;background:var(--line);} .car-d i.on{width:16px;border-radius:9px;background:var(--gold);}
+.car-doc .mcard,.car-doc .dcard{margin:0;} .car-doc .car-b{top:auto;bottom:-3px;margin:0;width:32px;height:26px;border-radius:99px;font-size:20px;background:var(--surface2);color:var(--text);border:1px solid var(--line);} .car-doc .car-c{top:auto;bottom:-2px;right:50%;transform:translateX(50%);background:transparent;color:var(--muted);} .car-doc .car-d{visibility:hidden;padding:12px 0 8px;} .car-doc .car-p{left:0;} .car-doc .car-n{right:0;}
+html[dir=rtl] .car-p{left:auto;right:8px;} html[dir=rtl] .car-n{right:auto;left:8px;} html[dir=rtl] .car-doc .car-p{right:0;} html[dir=rtl] .car-doc .car-n{left:0;} .car-c,.fs-part em{direction:ltr;unicode-bidi:isolate;}
+.dv{color:var(--dv-fg);} .dv-wait .mini-btn{color:inherit;} .dv-fs .reel-act .ic,.dv-fs .reel-go button{background:rgba(40,44,58,.8);color:#fff;} .dv-fs .reel-act.on .ic{background:rgba(232,48,79,.45);} .dv-part .fs-part{background:rgba(40,44,58,.8);}
+/* Publier plusieurs fichiers */
+.pub-strip{display:none;gap:8px;overflow-x:auto;padding:12px 2px 6px;align-items:center;} .ps-i{position:relative;flex:none;width:64px;height:64px;border-radius:12px;background:var(--surface2);border:2px solid transparent;cursor:pointer;} .ps-i.on{border-color:#2563EB;box-shadow:0 0 0 2px #2563EB;} .ps-i img,.ps-i video{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;} .ps-i i{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:26px;font-style:normal;}
+.ps-i b{position:absolute;left:4px;bottom:4px;min-width:18px;height:18px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;line-height:18px;text-align:center;} .ps-i button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border:none;border-radius:50%;background:var(--coral);color:#fff;font-size:12px;cursor:pointer;} .ps-add{flex:none;min-width:76px;height:64px;border:1.5px dashed var(--on-gold);border-radius:12px;background:rgba(255,255,255,.35);color:var(--on-gold);cursor:pointer;} .ps-add b{display:block;font-size:20px;line-height:1.1;} .ps-add small,.ps-max{font-size:11px;color:var(--on-gold);}
 /* Mode sombre : choisi dans Profil */
 html.sombre{color-scheme:dark;--bg:#0E1016;--surface:#1B1E29;--surface2:#262B3B;--line:#343A4D;--text:#F3F1EB;--muted:#A3A9BA;--on-gold:#F3F1EB;--on-gold-muted:#B9BECB;
   --diamond:linear-gradient(135deg,#1D2130 0%,#1A1E2B 45%,#201F31 75%,#1B202D 100%);--diamond-edge:linear-gradient(120deg,#39415a,#4a6b80,#39415a,#5a4d80,#39415a);}
@@ -1591,7 +1622,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2027.01.01.2`, `i18n/${I18N.lang}.js?v=2027.01.01.2`];
+  const tries = [`lang-${I18N.lang}.js?v=2027.01.01.3`, `i18n/${I18N.lang}.js?v=2027.01.01.3`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -2053,10 +2084,11 @@ window.eajiLoader = (function () {
         <div class="section-title" style="margin:0;" id="cp-name"></div>
         <div class="feed-type" id="cp-meta"></div>
         <div id="cp-status"></div>
-        <div style="display:flex;gap:8px;">
+        <div class="cp-acts">
           <button class="primary-btn" style="width:auto;padding:10px 18px;" id="cp-follow" onclick="toggleFollowFromProfile()">S'abonner</button>
           <button class="mini-btn" id="cp-write" onclick="writeFromProfile()">&Eacute;crire</button>
           <button class="mini-btn" id="cp-followers" onclick="showFollowers(CP_ID, CP_NAME)">👥 Abonnés</button>
+          <div class="cp-nb" id="cp-nb"></div>
         </div>
       </div>
       <div class="cp-tabs" id="cp-tabs"><button data-k="tout" aria-label="Toutes les publications" onclick="cpGrid('tout')">▦</button><button data-k="video" aria-label="Vidéos" onclick="cpGrid('video')">🎬</button><button data-k="photo" aria-label="Photos" onclick="cpGrid('photo')">📷</button><button data-k="autre" aria-label="Autres publications" onclick="cpGrid('autre')">📄</button></div>
@@ -2106,6 +2138,7 @@ window.eajiLoader = (function () {
       <div id="pub-ready" style="display:none;">
         <div class="pub-ready-top"><button class="pub-x" id="pub-cancel" onclick="pubCancel()" aria-label="Annuler">✕</button><b id="pub-ready-name"></b><button class="mini-btn" id="pub-change" onclick="pubChangeFile()">Changer</button><button class="pub-go" id="pub-go" onclick="pubGo()">Publier</button></div>
         <div class="pub-ready-media" id="pub-ready-media"></div>
+        <div class="pub-strip" id="pub-strip"></div>
       </div>
       <div id="up-type-wrap" style="display:none;">
       <label class="field-label" for="up-type">Type</label>
@@ -2146,7 +2179,7 @@ window.eajiLoader = (function () {
       <label class="feed-type" style="display:flex;gap:8px;align-items:center;margin:6px 0 8px;"><input type="checkbox" id="up-allow-dl" checked> <span>⬇️ Autoriser le téléchargement par les autres</span></label>
       <div id="up-pick-wrap">
       <label class="field-label" for="up-file" style="margin-top:10px;">Fichier</label>
-      <input class="field" id="up-file" type="file" onchange="pubFilePicked()">
+      <input class="field" id="up-file" type="file" onchange="pubFilePicked()"><input id="up-more" type="file" hidden onchange="pubMorePicked(this)">
       </div>
       <p class="feed-type" id="up-duration" style="margin:-6px 0 10px;"></p>
       <div id="up-alt-row" style="display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 10px;">
@@ -2781,7 +2814,7 @@ const DANS_APPLI = PLAY_APP || Boolean(window.EajiNative) || (window.matchMedia 
 if (DANS_APPLI) document.documentElement.classList.add('dans-appli');
 const EST_IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // pas de Play Store
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2027.01.01.2';
+const APP_VERSION = '2027.01.01.3';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -3796,12 +3829,9 @@ async function sendOutboxItem(it) {
   }
   if (it.kind === 'post_media') {
     const file = new File([it.blob], it.fileName || 'fichier', { type: it.fileType || it.blob.type || '' });
-    const params = { ...it.params };
-    if (params.safetyCheck !== 'ok') { // pas vérifiée sans Internet : vérification maintenant
-      params.safetyCheck = await checkNudity(file);
-      if (params.safetyCheck === 'bloque') throw new Error(NUDITY_BLOCKED_MESSAGE);
-    }
-    return sendMediaPost(params, file);
+    const params = { ...it.params }, more = (it.more || []).map((m) => ({ ...m, file: new File([m.blob], m.fileName || 'fichier', { type: m.fileType || '' }) }));
+    if (params.safetyCheck !== 'ok') params.safetyCheck = await pubCheckAll([file, ...more.map((m) => m.file)]); // pas vérifiée sans Internet : vérification maintenant
+    return sendMediaPost(params, file, more);
   }
   if (it.kind === 'dm') return apiCall(it.group ? `/api/groups/${it.group}/messages` : `/api/messages/${it.contact}`, { method: 'POST', body: { text: it.text, ...(it.space ? { space: it.space } : {}) } });
   return null;
@@ -3966,6 +3996,8 @@ function lazyPosters() {
 }
 function renderMedia(item) {
   if (!item.fileUrl) return '';
+  if (item.media && item.media.length > 1) return carHtml(item); // plusieurs fichiers dans une seule publication
+  const suite = item.parts > 1 ? ` data-part="${Number(item.part)}" data-parts="${Number(item.parts)}"` : '';
   // Téléchargement permis seulement pour les contenus gratuits, et si l'auteur ne l'a pas désactivé (l'auteur, lui, peut toujours).
   const free = !item.for_sale && !Number(item.price) && (item.allow_download !== false || item.creator_id === CREATOR_ID);
   const t = item.content_type;
@@ -3979,7 +4011,7 @@ function renderMedia(item) {
     const w = Number(item.media_width), h = Number(item.media_height), known = w > 0 && h > 0;
     const css = `${known ? `--ar:${(w / h).toFixed(4)};` : ''}${item.thumbUrl ? `--flou:url('${escapeHtml(item.thumbUrl)}');` : ''}`;
     return `<div class="fv-wrap${item.thumbUrl ? ' flou' : ''}" onclick="openReel(this.querySelector('video'))" role="button" aria-label="Plein écran"${css ? ` style="${css}"` : ''}>
-        <video playsinline muted controlsList="nodownload" oncontextmenu="return false" data-dl="${free ? 1 : 0}" preload="${known ? 'none' : 'metadata'}"${item.thumbUrl ? ` data-poster="${escapeHtml(item.thumbUrl)}"` : ''} src="${url}" data-dims="${known ? 1 : 0}" onloadedmetadata="fvRatio(this, '${id}')" onplay="countView('${id}', this)" onended="onFeedVideoEnded(this)"></video>
+        <video playsinline muted controlsList="nodownload" oncontextmenu="return false"${suite} data-dl="${free ? 1 : 0}" preload="${known ? 'none' : 'metadata'}"${item.thumbUrl ? ` data-poster="${escapeHtml(item.thumbUrl)}"` : ''} src="${url}" data-dims="${known ? 1 : 0}" onloadedmetadata="fvRatio(this, '${id}')" onplay="countView('${id}', this)" onended="onFeedVideoEnded(this)"></video>
         ${vueEye(item)}<button class="fv-snd" onclick="fvSound(event)" aria-label="Activer le son">${FEED_SOUND ? '🔊' : '🔇'}</button>
       </div>`;
   }
@@ -3989,7 +4021,7 @@ function renderMedia(item) {
     const photo = item.creator_photo ? escapeHtml(item.creator_photo) : '';
     const pod = t === 'podcast';
     return `<div class="mcard${pod ? ' mcard-pod' : ''}" onclick="openMusic(this)" data-src="${url}" data-id="${id}" data-title="${ttl}" data-type="${escapeHtml(t)}"
-        data-artist="${artist}" data-photo="${photo}" data-cid="${escapeHtml(item.creator_id || '')}">
+        data-artist="${artist}" data-photo="${photo}" data-cid="${escapeHtml(item.creator_id || '')}" data-dl="${free ? 1 : 0}"${suite}>
         <div class="mcard-disc"${photo ? ` style="background-image:url('${photo}')"` : ''}>${photo ? '' : escapeHtml((item.creator_name || '♪')[0])}</div>
         <div class="mcard-txt"><b translate="no">${ttl}</b><span>${pod ? '🎙️ ' + escapeHtml(i18nT('Écouter le podcast : vitesse, reprise, minuterie')) : '🎵 ' + escapeHtml(i18nT('Ouvrir le lecteur : effets DJ et paroles'))}</span></div>
         <div class="vue-col"><div class="mcard-play">▶</div>${vueEye(item)}</div>
@@ -3997,7 +4029,7 @@ function renderMedia(item) {
   }
   if (t === 'photo' || t === 'publication')
     // Toucher la photo : plein écran, zoom, rotation, glisser vers les autres photos.
-    return `<div class="ph-wrap" onclick="openPhoto(this)" data-src="${url}" data-id="${id}" data-title="${ttl}" data-artist="${artist}" data-dl="${free ? 1 : 0}">
+    return `<div class="ph-wrap" onclick="openPhoto(this)" data-src="${url}" data-id="${id}" data-title="${ttl}" data-artist="${artist}" data-dl="${free ? 1 : 0}"${suite}>
         <img loading="lazy" src="${url}" alt="" oncontextmenu="return false" onload="countView('${id}', this)">${vueEye(item)}<span class="ph-zoom" aria-hidden="true">⤢</span></div>`;
   if (['pdf', 'livre', 'powerpoint'].includes(t)) {
     // Livres, PDF et PowerPoint : lecteur intégré (pages, sommaire, recherche, thèmes, diaporama…).
@@ -4005,7 +4037,7 @@ function renderMedia(item) {
     const kind = t === 'powerpoint' ? 'ppt' : ext === 'epub' ? 'epub' : 'pdf';
     const meta = { pdf: ['📄', 'Document PDF · lecteur intégré', 'Lire'], livre: ['📚', 'Livre · lecture page par page', 'Lire'], powerpoint: ['📊', 'Présentation · diaporama', 'Voir'] }[t];
     return `<div class="dcard dcard-${escapeHtml(t)}" onclick="openDoc(this)" data-src="${url}" data-id="${id}" data-title="${ttl}" data-artist="${artist}"
-        data-kind="${kind}" data-type="${escapeHtml(t)}" data-dl="${free ? 1 : 0}">
+        data-kind="${kind}" data-type="${escapeHtml(t)}" data-dl="${free ? 1 : 0}"${suite}>
         <div class="dcard-ic">${meta[0]}</div>
         <div class="dcard-txt"><b translate="no">${ttl}</b><span>${escapeHtml(i18nT(meta[1]))}${ext ? ' · ' + escapeHtml(ext.toUpperCase()) : ''}</span></div>
         <div class="vue-col"><div class="dcard-go">${escapeHtml(i18nT(meta[2]))}</div>${vueEye(item)}</div>
@@ -4178,6 +4210,7 @@ function pubPickFile() {
   // et de quoi reprendre au même endroit si le téléphone ferme quand même Eaji.
   document.querySelectorAll('video').forEach((v) => { try { if (!v.paused) v.pause(); } catch (e) {} });
   try { localStorage.setItem(PUB_RESUME_KEY, JSON.stringify({ type: document.getElementById('up-type').value, title: document.getElementById('up-title').value.slice(0, 2000), at: Date.now() })); } catch (e) {}
+  input.multiple = pubMany() && pubMax() > 1 && !input.hasAttribute('capture');
   if (!input.dataset.cancelHook) { input.dataset.cancelHook = '1'; input.addEventListener('cancel', () => { PUB_AUTO = null; pubCaptureOff(); pubWait(false); pubNothingChosen(); }); }
   input.click();
 }
@@ -4226,10 +4259,12 @@ async function pubFilePicked() {
   IMPORTED = null;
   pubCaptureOff();
   const auto = PUB_AUTO; PUB_AUTO = null;
-  const studio = auto && Date.now() - auto.at < 5 * 60 * 1000 && edEl('up-file').files[0];
+  const picked = [...edEl('up-file').files]; PUB_MORE = []; PUB_SEE = 0;
+  const studio = auto && Date.now() - auto.at < 5 * 60 * 1000 && picked.length === 1; // plusieurs fichiers : pas d'éditeur, ils sont publiés ensemble
   if (studio) pubWait(true, i18nT('Préparation de ta vidéo…'));
   try {
     await onUploadFileChange();
+    if (picked.length > 1) pubAddFiles(picked.slice(1));
     if (studio) await studioEdit('filtres', auto);
   } finally { pubWait(false); }
 }
@@ -4338,6 +4373,79 @@ document.addEventListener('input', (e) => { if (e.target && e.target.classList &
 setInterval(() => document.querySelectorAll('textarea.grow-ta').forEach((el) => { if (String(el.value.length) !== el.dataset.lastLen && el.offsetParent) growTa(el); }), 700);
 window.addEventListener('resize', () => document.querySelectorAll('textarea.grow-ta').forEach(growTa));
 
+// ==== Plusieurs fichiers dans une seule publication : 6 vidéos, 10 photos, 10 musiques, 10 livres… ====
+const PUB_MAX = { video_courte: 6, video_longue: 6, film: 6, photo: 10, musique: 10, podcast: 10, livre: 10, pdf: 10, powerpoint: 10 };
+let PUB_MORE = [], PUB_SEE = 0, PUB_ADD = false; // fichiers en plus du premier ; celui qui est montré ; « Ajouter » en cours
+const pubMax = () => PUB_MAX[edEl('up-type').value] || 1;
+const pubMain = () => (EDITED && EDITED.file) || edEl('up-file').files[0] || null;
+const pubAll = () => [pubMain(), ...PUB_MORE].filter(Boolean);
+// L'application Android 3.1.0 ne sait rendre qu'un fichier à la fois : on y ajoute les fichiers un par un (ou avec « Partager » depuis la galerie).
+const pubMany = () => !window.EajiNative || typeof window.EajiNative.multi === 'function';
+const pubKindOk = (f) => { const t = edEl('up-type').value, m = f.type || '', n = (f.name || '').toLowerCase();
+  return t === 'photo' ? /^image\//.test(m) : ['video_courte', 'video_longue', 'film'].includes(t) ? /^video\//.test(m) || /\.(mp4|mov|webm|mkv|3gp|m4v)$/.test(n)
+    : ['musique', 'podcast'].includes(t) ? /^audio\//.test(m) || /\.(mp3|m4a|aac|ogg|opus|wav|flac|webm)$/.test(n) : t === 'pdf' ? /pdf/.test(m) || /\.pdf$/.test(n) : t === 'livre' ? /\.(pdf|epub)$/.test(n) || /pdf|epub/.test(m) : /\.(ppt|pptx)$/.test(n) || /powerpoint|presentation/.test(m); };
+function pubAddFiles(files) {
+  const ok = [...files].filter(pubKindOk), room = Math.max(0, pubMax() - pubAll().length);
+  if (ok.length < files.length) showToast(i18nT('Une publication garde un seul type : les autres fichiers ont été laissés de côté.'));
+  if (ok.length > room) showToast(i18nF('{0} fichiers au maximum pour ce type de publication.', pubMax()));
+  PUB_MORE.push(...ok.slice(0, room));
+  PUB_SEE = 0; pubRenderReady();
+}
+// « Ajouter » : d'autres fichiers du même type, à la suite.
+function pubAddPick() {
+  const i = edEl('up-more'); i.accept = edEl('up-file').accept; i.multiple = pubMany(); i.value = '';
+  document.querySelectorAll('video, audio').forEach((v) => { try { if (!v.paused) v.pause(); } catch (e) {} });
+  i.click();
+}
+function pubMorePicked(input) { const f = [...input.files]; input.value = ''; if (f.length) pubAddFiles(f); }
+function pubRemove(k) {
+  if (k > 0) PUB_MORE.splice(k - 1, 1);
+  else { const next = PUB_MORE.shift(); if (!next) return pubCancel(); EDITED = null; putFileInInput(edEl('up-file'), next); showEditedInfo(); }
+  PUB_SEE = 0; PUB_PREV.file = null; pubRenderReady();
+}
+function pubSee(k) { PUB_SEE = k; pubRenderReady(); }
+let PUB_URLS = [];
+function pubStrip() {
+  const box = edEl('pub-strip'), all = pubAll(), max = pubMax();
+  PUB_URLS.forEach((u) => URL.revokeObjectURL(u)); PUB_URLS = [];
+  box.style.display = all.length && max > 1 ? 'flex' : 'none';
+  if (!all.length || max < 2) { box.innerHTML = ''; return; }
+  const url = (f) => { const u = URL.createObjectURL(f); PUB_URLS.push(u); return u; };
+  box.innerHTML = (all.length > 1 ? all.map((f, k) => `<span class="ps-i${k === PUB_SEE ? ' on' : ''}" onclick="pubSee(${k})">${/^image\//.test(f.type) ? `<img src="${url(f)}" alt="">` : /^video\//.test(f.type) ? `<video src="${url(f)}#t=0.5" muted playsinline preload="metadata"></video>` : `<i>${PUB_ICONS[edEl('up-type').value] || '📄'}</i>`}<b translate="no">${k + 1}</b><button type="button" onclick="event.stopPropagation();pubRemove(${k})" aria-label="${escapeHtml(i18nT('Supprimer'))}">✕</button></span>`).join('') : '')
+    + (all.length < max ? `<button type="button" class="ps-add" onclick="pubAddPick()"><b>＋</b><small>${escapeHtml(i18nT('Ajouter'))} <span translate="no">${all.length}/${max}</span></small></button>` : `<small class="ps-max" translate="no">${all.length}/${max}</small>`);
+  edEl('up-tools').style.display = all.length > 1 ? 'none' : edEl('up-tools').style.display; // les outils du créateur travaillent sur un seul fichier
+  const ly = edEl('up-lyrics-wrap'); if (ly && ['musique', 'podcast'].includes(edEl('up-type').value)) ly.style.display = all.length > 1 ? 'none' : 'block';
+}
+// Fiche de chaque fichier en plus : durée, format, nom (pour une musique, un livre…).
+const pubName = (f) => String(f.name || '').replace(/\.[a-z0-9]{1,5}$/i, '').replace(/[_]+/g, ' ').trim().slice(0, 120);
+async function pubMoreInfo(files) {
+  const out = [];
+  for (const f of files) { const v = await readVideoInfo(f); out.push({ file: f, name: pubName(f), durationSeconds: v.duration, mediaWidth: v.width, mediaHeight: v.height }); }
+  return out;
+}
+// Vérifie tous les fichiers ; dit lequel pose problème.
+async function pubCheckAll(files, onStatus) {
+  let res = 'ok';
+  for (let k = 0; k < files.length; k++) {
+    const r = await checkNudity(files[k], onStatus);
+    if (r === 'bloque') { const e = new Error((files.length > 1 ? i18nF('Fichier {0} :', k + 1) + ' ' : '') + i18nT(NUDITY_BLOCKED_MESSAGE)); e.nudite = true; throw e; }
+    if (r !== 'ok') res = r;
+  }
+  return res;
+}
+// Envoie les fichiers en plus ; renvoie ce que le serveur doit garder pour chacun.
+async function sendMoreFiles(p, more, onPart) {
+  const out = [];
+  for (let k = 0; k < more.length; k++) {
+    const m = more[k], f = m.file;
+    let up; try { up = await apiCall('/api/content/upload-url', { method: 'POST', body: { contentType: p.contentType, fileName: f.name, mimeType: f.type, fileSizeBytes: f.size } }); await sendFileToStorage(up, f, onPart ? (x) => onPart(k, x) : null); }
+    catch (e) { throw isOfflineErr(e) ? offlineError() : e; }
+    const kind = thumbKindOf(p.contentType, f), thumb = kind ? await prepareThumb(kind, { file: f }) : null;
+    out.push({ storageUrl: up.storageKey, fileSizeBytes: f.size, name: m.name || '', durationSeconds: m.durationSeconds || null, mediaWidth: m.mediaWidth || null, mediaHeight: m.mediaHeight || null, ...(thumb || {}) });
+  }
+  return out;
+}
+
 let UPLOAD_BUSY = false;
 async function uploadContent() {
   // Une publication à la fois : un deuxième appui (ou la publication automatique d'un lien) ne la publie pas deux fois.
@@ -4382,19 +4490,21 @@ async function uploadContentOnce() {
   // Photos et vidéos : vérification automatique (nudité, sexe) avant tout envoi, pendant que le reste se prépare.
   // Sans Internet, elle sera faite au moment de l'envoi de la publication en attente.
   // Marques laissées par les outils d'IA : cherchées dans le fichier d'origine (l'éditeur les efface).
+  const moreFiles = PUB_MORE.slice(0, pubMax() - 1), more = await pubMoreInfo(moreFiles);
+  if (more.some((m) => m.durationSeconds > 3600)) { errorEl.textContent = 'Une vidéo ne peut pas dépasser 60 minutes.'; errorEl.style.display = 'block'; return; }
   const [safetyCheck, [aiMarkers, fingerprint, sourceFingerprint]] = await Promise.all([
-    offline ? 'non_verifie' : checkNudity(file, (m) => pubProgressSet(1, i18nT(m))),
+    offline ? 'non_verifie' : pubCheckAll([file, ...moreFiles], (m) => pubProgressSet(1, i18nT(m))),
     (async () => [await aiMarkersOf(original || file), await fileFingerprint(file), original && original !== file ? await fileFingerprint(original) : null])(),
   ]);
-  if (safetyCheck === 'bloque') { errorEl.textContent = NUDITY_BLOCKED_MESSAGE; errorEl.style.display = 'block'; return; }
+  for (const f of moreFiles) for (const m of await aiMarkersOf(f)) if (!aiMarkers.includes(m)) aiMarkers.push(m);
   if (EDITED && EDITED.aiMarker && !aiMarkers.includes(EDITED.aiMarker)) aiMarkers.push(EDITED.aiMarker); // photo qui parle : contenu IA
-  const params = { clientRef: newClientRef(), contentType, title, visibilityScope, durationSeconds, mediaWidth: vInfo.width, mediaHeight: vInfo.height, salePrice, safetyCheck,
+  const params = { clientRef: newClientRef(), contentType, title, visibilityScope, name: more.length ? pubName(file) : undefined, durationSeconds, mediaWidth: vInfo.width, mediaHeight: vInfo.height, salePrice, safetyCheck,
     soundContentId: EDITED ? EDITED.soundId : null, aiMarkers,
     importedFrom: IMPORTED ? IMPORTED.url : null, fingerprint, sourceFingerprint, allowDownload: document.getElementById('up-allow-dl').checked,
     lyrics: ['musique', 'podcast', 'audio'].includes(contentType) ? (document.getElementById('up-lyrics').value || '').trim() || undefined : undefined };
   count.stop();
     let d3;
-    try { if (offline) throw offlineError(); d3 = await sendMediaPost(params, file, (step, f) => {
+    try { if (offline) throw offlineError(); d3 = await sendMediaPost(params, file, more, (step, f) => {
       // 0 → 15 % préparation · 15 → 90 % envoi du fichier · 90 → 100 % enregistrement
       if (step === 'upload') pubProgressSet(15 + f * 75, i18nT('Envoi de la vidéo…'));
       else if (step === 'save') pubProgressSet(92, i18nT('Enregistrement…'));
@@ -4402,7 +4512,7 @@ async function uploadContentOnce() {
     catch (e) {
       if (!isOfflineErr(e)) throw e;
       // Pas d'Internet : la publication (avec son fichier) attend sur le téléphone et sera publiée toute seule.
-      await queueOutbox({ kind: 'post_media', params, blob: file, fileName: file.name, fileType: file.type });
+      await queueOutbox({ kind: 'post_media', params, blob: file, fileName: file.name, fileType: file.type, more: more.map((m) => ({ ...m, file: undefined, blob: m.file, fileName: m.file.name, fileType: m.file.type })) });
       successEl.textContent = i18nT("📴 Pas d'Internet : ta publication est en attente. Elle sera publiée toute seule dès le retour de la connexion.");
       successEl.style.display = 'block';
       resetUploadForm();
@@ -4437,7 +4547,7 @@ function pubCountNow() {
 }
 function resetUploadForm() {
   document.getElementById('up-title').value = ''; growTa(document.getElementById('up-title'));
-  document.getElementById('up-file').value = '';
+  document.getElementById('up-file').value = ''; PUB_MORE = []; PUB_SEE = 0;
   document.getElementById('up-price').value = '';
   document.getElementById('up-lyrics').value = '';
   document.getElementById('up-duration').textContent = '';
@@ -4445,7 +4555,9 @@ function resetUploadForm() {
   EDITED = null; PENDING_SOUND = null; IMPORTED = null; refreshEditButton();
 }
 // Envoi d'une publication avec fichier (photo, vidéo, musique…) : utilisé tout de suite, ou plus tard pour une publication en attente.
-async function sendMediaPost(p, file, onStep) {
+async function sendMediaPost(p, file, more, onStep) {
+  more = more || [];
+  const total = file.size + more.reduce((n, m) => n + m.file.size, 0), part = (before, size, f) => onStep && onStep('upload', (before + size * f) / total);
   const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${CREATOR_TOKEN}` };
   const net = async (f) => { try { return await f(); } catch (e) { throw isOfflineErr(e) ? offlineError() : e; } };
   const r1 = await net(() => fetch(`${API_BASE_URL}/api/content/upload-url`, {
@@ -4454,7 +4566,8 @@ async function sendMediaPost(p, file, onStep) {
   }));
   const d1 = await r1.json();
   if (!r1.ok) { const e = new Error(d1.error || 'Envoi refusé.'); e.status = r1.status; throw e; }
-  await net(() => sendFileToStorage(d1, file, onStep ? (f) => onStep('upload', f) : null));
+  await net(() => sendFileToStorage(d1, file, onStep ? (f) => part(0, file.size, f) : null));
+  const extra = more.length ? await sendMoreFiles(p, more, (k, f) => part(file.size + more.slice(0, k).reduce((n, m) => n + m.file.size, 0), more[k].file.size, f)) : [];
   if (onStep) onStep('save');
   // Image d'aperçu pour les liens partagés (ne bloque jamais la publication).
   const thumbKind = thumbKindOf(p.contentType, file);
@@ -4463,7 +4576,7 @@ async function sendMediaPost(p, file, onStep) {
     method: 'POST', headers,
     body: JSON.stringify({ ...(thumb || {}), clientRef: p.clientRef, contentType: p.contentType, title: p.title, storageUrl: d1.storageKey, visibilityScope: p.visibilityScope, fileSizeBytes: file.size,
       durationSeconds: p.durationSeconds, mediaWidth: p.mediaWidth, mediaHeight: p.mediaHeight, salePrice: p.salePrice, safetyCheck: p.safetyCheck,
-      soundContentId: p.soundContentId, aiMarkers: p.aiMarkers, importedFrom: p.importedFrom, fingerprint: p.fingerprint, sourceFingerprint: p.sourceFingerprint, lyrics: p.lyrics, allowDownload: p.allowDownload !== false }),
+      soundContentId: p.soundContentId, aiMarkers: p.aiMarkers, importedFrom: p.importedFrom, fingerprint: p.fingerprint, sourceFingerprint: p.sourceFingerprint, lyrics: p.lyrics, allowDownload: p.allowDownload !== false, ...(extra.length ? { name: p.name, more: extra } : {}) }),
   }));
   const d3 = await r3.json();
   if (!r3.ok) { const e = new Error(d3.error || 'Enregistrement impossible.'); e.status = r3.status; throw e; }
@@ -4584,7 +4697,7 @@ function feedTitleHtml(item) {
   if (item.content_type === 'publication' && item.text_only) {
     const a = textBgAttrs(item.text_bg);
     const big = !c.cut && title.length <= 160 && (title.match(/\n/g) || []).length <= 4;
-    return `<div class="tp ${a.cls}${big ? ' tp-big' : ''}${item.view_count === undefined ? '' : ' tp-oeil'}" style="${a.style}"><div class="tp-in">${p}</div>${vueEye(item)}</div>${more}`;
+    return `<div class="tp ${a.cls}${big ? ' tp-big' : ''}${item.view_count === undefined ? '' : ' tp-oeil'}" style="${a.style}" onclick="openTexte(event, this)"><div class="tp-in">${p}</div>${vueEye(item)}${item.view_count === undefined ? '' : '<span class="ph-zoom tp-zoom" aria-hidden="true">⤢</span>'}</div>${more}`;
   }
   return p + more;
 }
@@ -4592,6 +4705,7 @@ function feedTitleHtml(item) {
 function toggleCut(el) {
   if (!el) return;
   try { if (window.getSelection && String(window.getSelection())) return; } catch (e) {} // l'utilisateur sélectionne du texte
+  if (el.closest('.tp') && window.event) window.event.stopPropagation(); // texte coupé : il s'ouvre sur place, comme avant
   const open = el.classList.toggle('open');
   const holder = el.closest('.tp') || el;
   const btn = holder.nextElementSibling;
@@ -4635,6 +4749,7 @@ function vueShow(e, b) {
 }
 function vuePlus(contentId) {
   document.querySelectorAll(`.feed-card[data-id="${contentId}"] .vue-eye`).forEach((b) => { const n = (Number(b.dataset.n) || 0) + 1; b.dataset.n = n; b.querySelector('em').textContent = vueTexte(n); });
+  document.querySelectorAll(`.fs-acts[data-cid="${contentId}"] .reel-act[data-kind="vues"]`).forEach((b) => { const n = (Number(b.dataset.n) || 0) + 1; b.dataset.n = n; b.querySelector('.n').textContent = nbTexte(n); });
 }
 // Publication texte : lue quand elle reste à l'écran. Ce compte sert à l'affichage ; il n'entre pas dans la rémunération.
 const LIRE = { io: null, vus: new WeakSet(), t: new Map() };
@@ -4750,6 +4865,7 @@ renderFeedTypes();
 async function openHashtag(raw) {
   const tag = String(raw || '').trim().replace(/^#/, '').toLowerCase();
   if (!tag) return;
+  if (TV.open) closeTexte();
   const tabBtn = document.querySelector('.tab[data-target="s-decouvrir"]');
   if (tabBtn && !document.getElementById('s-decouvrir').classList.contains('active')) tabBtn.click();
   TAG_VIEW = tag;
@@ -4892,12 +5008,13 @@ async function toggleLike(contentId, btn) {
   nbSet(countEl, isLiked ? before - 1 : before + 1);
   btn.classList.toggle('liked', !isLiked);
   isLiked ? likedSet.delete(contentId) : likedSet.add(contentId);
+  cpLike(contentId, isLiked ? -1 : 1);
   try {
     await apiCall(`/api/content/${contentId}/like`, { method: isLiked ? 'DELETE' : 'POST' });
   } catch (e) {
     nbSet(countEl, before);
     btn.classList.toggle('liked', isLiked);
-    isLiked ? likedSet.add(contentId) : likedSet.delete(contentId);
+    isLiked ? likedSet.add(contentId) : likedSet.delete(contentId); cpLike(contentId, isLiked ? 1 : -1);
     showToast(e.message);
   }
 }
@@ -4906,7 +5023,7 @@ async function toggleLike(contentId, btn) {
 async function toggleSave(contentId, kind, btn) {
   if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi d\'abord.'));
   const sel = `.save-btn[data-kind="${kind}"]`;
-  const all = [...document.querySelectorAll(`.feed-card[data-id="${contentId}"] ${sel}, .reel-slide[data-cid="${contentId}"] .reel-act[data-kind="${kind}"]`)];
+  const all = [...document.querySelectorAll(`.feed-card[data-id="${contentId}"] ${sel}, .fs-acts[data-cid="${contentId}"] .reel-act[data-kind="${kind}"]`)];
   const was = btn ? btn.classList.contains('on') : false;
   all.forEach((b) => b.classList.toggle('on', !was));
   const favs = (d) => { if (kind === 'favori' && d) all.forEach((b) => { const n = b.querySelector('.fav-count'); if (n) nbSet(n, nbGet(n) + d); }); };
@@ -4959,7 +5076,8 @@ const cmEl = (id) => document.getElementById(id);
 const cmEmpty = () => `<div class="comment-line comment-empty" style="color:var(--muted);">${escapeHtml(i18nT('Aucun commentaire pour le moment.'))}</div>`;
 async function openComments(contentId, title) {
   const box = cmEl('reel-cm'), input = cmEl('reel-cm-input'), list = cmEl('reel-cm-list');
-  (REEL ? cmEl('reel') : document.body).appendChild(box); // le plein écran du navigateur ne montre que ce qu'il contient
+  const fs = document.fullscreenElement;
+  (REEL ? cmEl('reel') : fs && fs.id === 'dv' ? fs : document.body).appendChild(box); // le plein écran du navigateur ne montre que ce qu'il contient
   if (input.dataset.cid !== contentId) input.value = '';
   input.dataset.cid = contentId;
   CMW = { id: contentId };
@@ -4978,7 +5096,6 @@ function toggleComments(contentId, btn) {
   const t = btn && btn.closest('.feed-card') && btn.closest('.feed-card').querySelector('.feed-title');
   return openComments(contentId, t ? t.textContent.trim() : '');
 }
-function reelComments(i) { if (REEL && REEL.list[i]) return openComments(REEL.list[i].id, REEL.list[i].title); }
 function cmReset() {
   commentReplyCancel(cmEl('reel-cm-input')); cmVoiceEnd(); cmImageDrop(); cmPanel('');
   const f = document.querySelector('#reel-cm .cm-full'); if (f) f.remove();
@@ -4993,12 +5110,8 @@ function cmBack() { const f = document.querySelector('#reel-cm .cm-full'); if (f
 // Le nombre de commentaires suit partout où la publication est affichée (cartes et plein écran).
 function cmCount(contentId, delta) {
   document.querySelectorAll(`.feed-card[data-id="${contentId}"] .comment-count`).forEach((c) => { nbSet(c, nbGet(c) + delta); });
-  if (!REEL) return;
-  REEL.list.forEach((x, i) => {
-    if (x.id !== contentId) return;
-    x.comments = Math.max(0, x.comments + delta);
-    const n = document.querySelector(`#reel-scroll .reel-slide[data-i="${i}"] .reel-act[data-kind="comment"] .n`); if (n) n.textContent = kfmt(x.comments);
-  });
+  if (REEL) REEL.list.forEach((x) => { if (x.id === contentId) x.comments = Math.max(0, x.comments + delta); });
+  document.querySelectorAll(`.fs-acts[data-cid="${contentId}"] .reel-act[data-kind="comment"] .n`).forEach((n) => { n.textContent = nbTexte(nbGet(document.querySelector(`.feed-card[data-id="${contentId}"] .comment-count`))); });
 }
 function cmStatus(t) { const b = cmEl('cm-send'); b.disabled = Boolean(t); b.textContent = i18nT(t || 'Envoyer'); cmEl('cm-voc-send').disabled = Boolean(t); cmEl('cm-voc-send').textContent = i18nT(t || 'Envoyer'); }
 // Envoie le commentaire : du texte, une image, un vocal ou une animation (avec ou sans texte).
@@ -5089,7 +5202,7 @@ async function cmVoice() {
   try { v.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (e) { if (CM_VOC === v) CM_VOC = null; return showToast(i18nT("Autorise l'accès au micro pour envoyer un vocal.")); }
   if (CM_VOC !== v) return v.stream.getTracks().forEach((t) => t.stop()); // fenêtre fermée pendant la demande du micro
-  document.querySelectorAll('#reel-cm audio').forEach((a) => a.pause());
+  document.querySelectorAll('#reel-cm audio').forEach((a) => a.pause()); if (mpPlaying()) mpPause();
   if (typeof fvPick === 'function') fvPick(); // les vidéos du fil se taisent pendant l'enregistrement
   if (REEL) document.querySelectorAll('#reel-scroll video').forEach((x) => { if (!x.paused) { x.pause(); v.reel = x; } });
   cmPanel('');
@@ -5129,6 +5242,7 @@ function cmPlay(btn) {
   const a = btn.parentElement.querySelector('audio');
   if (!a.paused) return a.pause();
   document.querySelectorAll('#reel-cm audio').forEach((x) => { if (x !== a) x.pause(); });
+  if (mpPlaying()) mpPause();
   a.play().catch(() => showToast(i18nT('Lecture impossible.')));
 }
 function cmPlayState(a) {
@@ -6262,12 +6376,13 @@ async function openCreatorProfile(creatorId) {
   photo.textContent = p.photoUrl ? '' : (p.name || '?')[0].toUpperCase();
   document.getElementById('cp-name').innerHTML = escapeHtml(p.name) + (p.business ? ' <span class="biz-badge">Entreprise</span>' : (p.premium ? ' <span class="premium-badge">✓ Premium</span>' : ''));
   const country = COUNTRY_BY_CODE[p.countryCode]?.name || '';
-  document.getElementById('cp-meta').textContent = [country, contentTypeLabel(p.primaryContentType),
-    p.subscriberCount !== null && p.subscriberCount !== undefined ? `${p.subscriberCount} abonné(s)` : ''].filter(Boolean).join(' · ');
+  document.getElementById('cp-meta').textContent = [country, contentTypeLabel(p.primaryContentType)].filter(Boolean).join(' · ');
+  const nb = (v, label) => v === null || v === undefined ? '' : `<div><b data-n="${Number(v) || 0}" translate="no">${escapeHtml(kfmt(Number(v) || 0))}</b><small>${escapeHtml(i18nT(label))}</small></div>`;
+  document.getElementById('cp-nb').innerHTML = nb(p.subscriberCount, 'Abonnés') + nb(p.likesTotal, "J'aime");
   renderOnlineStatus(p);
   document.getElementById('cp-follow').style.display = p.isMe ? 'none' : '';
   document.getElementById('cp-write').style.display = p.isMe ? 'none' : '';
-  document.getElementById('cp-followers').style.display = (p.isMe || p.subscriberCount !== null && p.subscriberCount !== undefined) ? '' : 'none';
+  document.getElementById('cp-followers').style.display = (p.isMe || (p.followersListPublic === undefined ? p.subscriberCount !== null && p.subscriberCount !== undefined : p.followersListPublic)) ? '' : 'none';
   updateProfileFollowButton();
   // Les publications s'affichent comme dans le fil.
   document.getElementById('cp-contents').innerHTML = p.contents.map(c => feedCardHtml({
@@ -10957,17 +11072,18 @@ function refreshEditButton() {
 let PUB_PREV = { file: null, url: null };
 function pubRenderReady() {
   const box = edEl('pub-ready'); if (!box) return;
-  const f = (EDITED && EDITED.file) || edEl('up-file').files[0] || null;
+  if (!pubMain()) PUB_MORE = [];
+  const f = pubAll()[PUB_SEE] || pubMain();
   box.style.display = f ? 'block' : 'none';
   edEl('up-pick-wrap').style.display = f ? 'none' : '';
   edEl('up-alt-row').style.display = f ? 'none' : 'flex';
-  pubFocus();
+  pubFocus(); pubStrip();
   if (PUB_PREV.file === f) return;
   if (PUB_PREV.url) URL.revokeObjectURL(PUB_PREV.url);
   PUB_PREV = { file: f, url: f ? URL.createObjectURL(f) : null };
   const media = edEl('pub-ready-media');
   if (!f) { media.innerHTML = ''; return; }
-  edEl('pub-ready-name').textContent = EDITED && EDITED.file === f ? i18nT('Montage prêt') : f.name;
+  edEl('pub-ready-name').textContent = EDITED && EDITED.file === f ? i18nT('Montage prêt') : pubAll().length > 1 ? `${PUB_SEE + 1} / ${pubAll().length} · ${f.name}` : f.name;
   const u = PUB_PREV.url;
   if (f.type.startsWith('video/')) media.innerHTML = `<video src="${u}" autoplay muted loop playsinline controls></video>`;
   else if (f.type.startsWith('image/')) media.innerHTML = `<img src="${u}" alt="">`;
@@ -11028,18 +11144,20 @@ async function openNativeShare() {
   try { d = JSON.parse(window.EajiNative.shared() || 'null'); } catch (e) { d = null; }
   if (!d) return;
   if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi : ton fichier t\'attend pour être publié.')); // repris après la connexion
-  let f = null;
-  if (d.files && d.files[0]) {
+  const got = [];
+  if (d.files && d.files.length) {
     showToast(i18nT('Préparation du fichier…'));
-    try {
-      const r = await fetch('/_partage/0', { cache: 'no-store' }); if (!r.ok) throw new Error('lecture');
-      const blob = await r.blob(); if (!blob.size) throw new Error('vide');
-      f = new File([blob], d.files[0].name || 'fichier', { type: d.files[0].type || blob.type || '' });
-    } catch (e) { try { window.EajiNative.sharedDone(); } catch (x) { /* déjà fait */ } return showToast(i18nT('Ce fichier n\'a pas pu être lu. Réessaie, ou choisis-le depuis « Publier ».')); }
+    for (let k = 0; k < Math.min(10, d.files.length); k++) {
+      try {
+        const r = await fetch('/_partage/' + k, { cache: 'no-store' }); if (!r.ok) throw new Error('lecture');
+        const blob = await r.blob(); if (!blob.size) throw new Error('vide');
+        got.push(new File([blob], d.files[k].name || 'fichier', { type: d.files[k].type || blob.type || '' }));
+      } catch (e) { if (k === 0) { try { window.EajiNative.sharedDone(); } catch (x) { /* déjà fait */ } return showToast(i18nT('Ce fichier n\'a pas pu être lu. Réessaie, ou choisis-le depuis « Publier ».')); } }
+    }
   }
   try { window.EajiNative.sharedDone(); } catch (e) { /* déjà fait */ }
-  if (d.files && d.files.length > 1) setTimeout(() => showToast(i18nT('Un fichier à la fois : le premier est prêt à être publié.')), 2500);
-  return sharedToPublish(f, d.text || '');
+  await sharedToPublish(got[0] || null, d.text || '');
+  if (got.length > 1) pubAddFiles(got.slice(1));
 }
 async function sharedToPublish(f, text) {
   if (f) {
@@ -13314,7 +13432,7 @@ function eajiQuiet() {
   try {
     if (!CREATOR_TOKEN || SENDING || OUTBOX_BUSY || callBusy() || incomingCall || LIVE || TAG_VIEW || mpPlaying() || document.body.classList.contains('search-open')) return false;
     if (['call-overlay', 'gcall', 'call-mini', 'call2', 'cam-overlay', 'ed-overlay', 'cl-overlay', 'reel', 'reel-cm', 'st-view', 'msg-menu', 'picker', 'ginfo', 'sup-overlay', 'shared-view', 'st-new',
-      'share-sheet', 'se-sheet', 'notif-panel', 'app-menu', 'dm-thread-view', 'login-screen', 'onboarding-screen', 'mp', 'mp-mini', 'dv', 'pv', 'cpick', 'live-type-sheet', 'pub-form'].some(backById)) return false;
+      'share-sheet', 'se-sheet', 'notif-panel', 'app-menu', 'dm-thread-view', 'login-screen', 'onboarding-screen', 'mp', 'mp-mini', 'dv', 'pv', 'tv', 'cpick', 'live-type-sheet', 'pub-form'].some(backById)) return false;
     if ([...document.querySelectorAll('[onclick*="event.target === this"], .pub-wait, .dl-choice')].some(backVisible)) return false;
     const a = document.querySelector('.screen.active'), up = document.getElementById('up-btn'), file = document.getElementById('up-file');
     if (!a || a.id === 's-creator' || a.classList.contains('pub-focus') || (up && up.disabled) || (file && file.files.length)) return false;
@@ -14998,7 +15116,7 @@ function mpFmt(s) { s = Math.max(0, Math.floor(Number(s) || 0)); return `${Math.
 function openMusic(card) {
   const root = card.closest('#feed-list, #cp-contents, #my-content, #shared-body') || document;
   const cards = [...root.querySelectorAll('.mcard')];
-  MP.list = cards.map((c) => ({ el: c, src: c.dataset.src, id: c.dataset.id, title: c.dataset.title, artist: c.dataset.artist, photo: c.dataset.photo, cid: c.dataset.cid, type: c.dataset.type || 'musique' }));
+  MP.list = cards.map((c) => ({ el: c, src: c.dataset.src, id: c.dataset.id, title: c.dataset.title, artist: c.dataset.artist, photo: c.dataset.photo, cid: c.dataset.cid, type: c.dataset.type || 'musique', dl: c.dataset.dl === '1', part: Number(c.dataset.part) || 0, parts: Number(c.dataset.parts) || 1, x: fsData(c) }));
   const start = Math.max(0, cards.indexOf(card));
   mpShow(true);
   mpLoad(start, true);
@@ -15324,7 +15442,9 @@ function mpState() {
 function mpMeta(t) {
   mpEl('mp-title').textContent = t.title || '';
   mpEl('mp-artist').textContent = t.artist || '';
-  mpEl('mp-pos').textContent = MP.list.length > 1 ? `${MP.i + 1} / ${MP.list.length}` : '';
+  mpEl('mp-pos').textContent = t.parts > 1 ? `${t.part + 1} / ${t.parts}` : MP.list.length > 1 ? `${MP.i + 1} / ${MP.list.length}` : '';
+  const x = (t.id && fsData(document.querySelector(`.feed-card[data-id="${t.id}"] .mcard`))) || t.x, acts = mpEl('mp-fs');
+  acts.style.display = x ? '' : 'none'; acts.dataset.cid = x ? x.id : ''; acts.innerHTML = x ? fsActsHtml(x, t.dl ? 'mpDownload()' : '') : ''; mpEl('mp-go').innerHTML = reelGoHtml();
   const lab = mpEl('mp-label');
   lab.style.backgroundImage = t.photo ? `url('${t.photo.replace(/'/g, '%27')}')` : '';
   lab.textContent = t.photo ? '' : (t.artist || '♪')[0];
@@ -15342,6 +15462,7 @@ function mpMeta(t) {
   }
   mpState();
 }
+function mpDownload() { const t = MP.list[MP.i]; if (t && t.dl) eajiDownload(t.id, t.src, t.title, dvExt(t.src) || 'mp3', t.part); }
 function mpArtist() { const t = MP.list[MP.i]; if (t && t.cid) { mpClose(); openCreatorProfile(t.cid); } }
 function mpMini() {
   const bar = mpEl('mp-mini');
@@ -15391,13 +15512,13 @@ function mpParseLyrics(txt) {
   return { lines, timed };
 }
 async function mpLoadLyrics(t) {
-  MP.lyrFor = t.id;
+  const cle = MP.lyrFor = t.id + ':' + (t.part || 0);
   MP.lyr = { lines: [], timed: false, source: null, mine: false, raw: '' };
   mpRenderLyrics();
-  if (!t.id) return;
+  if (!t.id || t.part) return; // paroles : pour la première musique de la publication
   try {
     const d = await apiCall(`/api/content/${t.id}/lyrics`);
-    if (MP.lyrFor !== t.id) return;
+    if (MP.lyrFor !== cle) return;
     MP.lyr = { ...mpParseLyrics(d.lyrics), source: d.source, mine: !!d.mine, raw: d.lyrics || '' };
   } catch (e) { /* hors ligne : pas de paroles */ }
   mpRenderLyrics(); mpRenderStudio();
@@ -15602,10 +15723,10 @@ async function dvDownload(src, title, ext) {
 // (la première fois seulement, quelques secondes à quelques minutes pour une vidéo), puis on l'enregistre.
 let EAJI_DL_BUSY = false;
 let DL_NOMARK_WAIT = null; // téléchargement sans marque qui attend son paiement
-function eajiDownload(id, src, title, ext) {
+function eajiDownload(id, src, title, ext, part) {
   if (!id) return dvDownload(src, title, ext);
   // Application Play Store (règle de Google) ou pas connecté : téléchargement gratuit avec la marque seulement.
-  if (PLAY_APP || !CREATOR_TOKEN) return eajiDownloadMarked(id, src, title, ext);
+  if (PLAY_APP || !CREATOR_TOKEN) return eajiDownloadMarked(id, src, title, ext, part);
   // Plein écran du navigateur : il cacherait le choix et le paiement (comme pour « Partager »).
   if (typeof reelLeaveNativeFullscreen === 'function') reelLeaveNativeFullscreen();
   document.querySelector('.dl-choice')?.remove();
@@ -15621,17 +15742,17 @@ function eajiDownload(id, src, title, ext) {
   const close = () => box.remove();
   box.addEventListener('click', (e) => { if (e.target === box) close(); });
   box.querySelector('.dl-cancel').onclick = close;
-  box.querySelector('[data-k="free"]').onclick = () => { close(); eajiDownloadMarked(id, src, title, ext); };
-  box.querySelector('[data-k="pay"]').onclick = () => { close(); eajiDownloadOriginal(id, title, ext, true); };
+  box.querySelector('[data-k="free"]').onclick = () => { close(); eajiDownloadMarked(id, src, title, ext, part); };
+  box.querySelector('[data-k="pay"]').onclick = () => { close(); eajiDownloadOriginal(id, title, ext, true, part); };
   document.body.appendChild(box);
 }
 // Sans la marque : si un achat est déjà disponible on télécharge, sinon on ouvre le paiement (0,50 $).
-async function eajiDownloadOriginal(id, title, ext, mayPay) {
+async function eajiDownloadOriginal(id, title, ext, mayPay, part) {
   let d;
-  try { d = await apiCall(`/api/content/${id}/download?original=1`); }
+  try { d = await apiCall(`/api/content/${id}/download?original=1${part ? '&part=' + part : ''}`); }
   catch (e) {
     if (e.status === 402 && mayPay) {
-      DL_NOMARK_WAIT = { id, title, ext };
+      DL_NOMARK_WAIT = { id, title, ext, part };
       return startPayment('sans_marque', { targetId: id });
     }
     return showToast(e.message);
@@ -15641,16 +15762,16 @@ async function eajiDownloadOriginal(id, title, ext, mayPay) {
 function noMarkPaid(p) {
   if (!DL_NOMARK_WAIT || p.targetId !== DL_NOMARK_WAIT.id) return;
   const w = DL_NOMARK_WAIT; DL_NOMARK_WAIT = null;
-  setTimeout(() => eajiDownloadOriginal(w.id, w.title, w.ext, false), 300);
+  setTimeout(() => eajiDownloadOriginal(w.id, w.title, w.ext, false, w.part), 300);
 }
-async function eajiDownloadMarked(id, src, title, ext) {
+async function eajiDownloadMarked(id, src, title, ext, part) {
   if (EAJI_DL_BUSY) return showToast(i18nT('Un téléchargement est déjà en préparation…'));
   EAJI_DL_BUSY = true;
   try {
     showToast(i18nT('Téléchargement en cours…'));
     let d = null;
     for (let k = 0; k < 120; k++) { // jusqu'à 10 minutes pour une longue vidéo
-      d = await apiCall(`/api/content/${id}/download`);
+      d = await apiCall(`/api/content/${id}/download${part ? '?part=' + part : ''}`);
       if (!d || !d.preparing) break;
       if (k === 0 || k % 6 === 0) showToast(i18nT('⏳ Préparation du fichier avec le nom Eaji… garde l\'application ouverte.'));
       await new Promise((r) => setTimeout(r, 5000));
@@ -15682,10 +15803,145 @@ function dvFullscreen(el) {
   try { if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) {}
 }
 
+// ==== Pleins écrans : les mêmes boutons pour tous les types de publication ====
+// J'aime, commentaires, partager, soutenir, 👀 vues, télécharger, favori, plus tard, et Publier / Messages à côté du nom.
+const fsSvg = { soutenir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>' };
+// Ce que la carte de la publication montre déjà (nombres, auteur, soutien possible ou non) sert aussi en plein écran.
+function fsData(el) {
+  const card = el && el.closest ? el.closest('.feed-card') : null; if (!card || !card.dataset.id) return null;
+  const q = (sel) => card.querySelector(sel), id = card.dataset.id, sup = q('.feed-action[onclick^="openPostSupport"]');
+  return { id, title: (q('.feed-title')?.textContent || '').trim(), creator: (q('.feed-creator')?.textContent || '').trim(), repostId: card.dataset.repost || null,
+    liked: likedSet.has(id), likes: nbGet(q('.like-count')), comments: nbGet(q('.comment-count')), views: q('.vue-eye') ? Number(q('.vue-eye').dataset.n) || 0 : null,
+    fav: !!q('.save-btn[data-kind="favori"].on'), later: !!q('.save-btn[data-kind="plus_tard"].on'), mine: !q('.follow-btn') && !!CREATOR_ID,
+    support: !!sup && getComputedStyle(sup).display !== 'none',
+    creatorId: (/openCreatorProfile\('([^']+)'\)/.exec(q('.feed-creator')?.getAttribute('onclick') || '') || [])[1] || null,
+    photo: (/url\('([^']+)'\)/.exec(q('.feed-avatar')?.getAttribute('style') || '') || [])[1] || '' };
+}
+function fsActsHtml(x, dl) {
+  const id = escapeHtml(x.id), b = (kind, on, click, ic, n, label) => `<button type="button" class="reel-act${on ? ' on' : ''}" data-kind="${kind}"${label ? ` aria-label="${escapeHtml(label)}"` : ''} onclick="${click}"><span class="ic">${ic}</span><span class="n${label ? '' : ' mot'}">${escapeHtml(n)}</span></button>`;
+  return b('like', x.liked, `fsLike('${id}')`, '❤', nbTexte(x.likes), i18nT("J'aime"))
+    + b('comment', false, `fsComments('${id}')`, '💬', nbTexte(x.comments), i18nT('Commentaires'))
+    + b('share', false, `fsShare('${id}', ${x.mine ? 'true' : 'false'})`, '↗', i18nT('Partager'))
+    + (x.support ? b('soutenir', false, `fsSupport('${id}', '${escapeHtml(x.repostId || '')}')`, fsSvg.soutenir, i18nT('Soutenir')) : '')
+    + (x.views === null || x.views === undefined ? '' : `<span class="reel-act" data-kind="vues" data-n="${x.views}" role="img" aria-label="${escapeHtml(vueTexte(x.views))}"><span class="ic">👀</span><span class="n">${escapeHtml(nbTexte(x.views))}</span></span>`)
+    + (dl ? b('download', false, dl, '⬇', i18nT('Télécharger')) : '')
+    + b('favori', x.fav, `toggleSave('${id}', 'favori', this)`, '⭐', i18nT('Favori'))
+    + b('plus_tard', x.later, `toggleSave('${id}', 'plus_tard', this)`, '🕒', i18nT('Plus tard'));
+}
+// Photo et nom de l'auteur, « Ajouter », Publier et Messages.
+function fsWhoHtml(x) {
+  const c = escapeHtml(x.creatorId || '');
+  return `<div class="reel-who">${x.creatorId ? `<span class="reel-av" onclick="event.stopPropagation();reelOpenCreator('${c}')" ${x.photo ? `style="background-image:url('${escapeHtml(x.photo)}');color:transparent;"` : ''}>${escapeHtml((x.creator || '?')[0].toUpperCase())}</span>` : ''}<b translate="no" onclick="event.stopPropagation();reelOpenCreator('${c}')">${escapeHtml(x.creator)}</b>${x.creatorId && !x.mine && CREATOR_ID !== x.creatorId ? `<span onclick="event.stopPropagation()"><button class="follow-btn add-btn reel-follow${followingSet.has(x.creatorId) ? ' following' : ''}" onclick="toggleFollow('${c}', this)">${escapeHtml(i18nT(followingSet.has(x.creatorId) ? 'Suivi' : 'Ajouter'))}</button></span>` : ''}${reelGoHtml()}</div>`;
+}
+const fsTitleOf = (id) => { const t = document.querySelector(`.feed-card[data-id="${id}"] .feed-title`); return t ? t.textContent.trim() : ''; };
+function fsComments(id) { openComments(id, fsTitleOf(id)); }
+function fsShare(id, mine) { shareContent(id, fsTitleOf(id), mine); }
+function fsCloseAll() { if (document.getElementById('fs-sup').style.display === 'flex') fsSupClose(); closeReel(); closePhoto(); closeDoc(); closeTexte(); if (MP.open) mpClose(); }
+// J'aime : le nombre change partout où la publication est affichée (carte et plein écran).
+function fsLikeShow(id, on, delta) {
+  on ? likedSet.add(id) : likedSet.delete(id);
+  document.querySelectorAll(`.feed-card[data-id="${id}"] .feed-action .like-count`).forEach((c) => { if (delta) nbSet(c, nbGet(c) + delta); c.closest('.feed-action').classList.toggle('liked', on); });
+  if (REEL) REEL.list.forEach((x) => { if (x.id === id) { x.liked = on; x.likes = Math.max(0, x.likes + delta); } });
+  const c = document.querySelector(`.feed-card[data-id="${id}"] .like-count`);
+  document.querySelectorAll(`.fs-acts[data-cid="${id}"] .reel-act[data-kind="like"]`).forEach((b) => { b.classList.toggle('on', on); if (c) b.querySelector('.n').textContent = nbTexte(nbGet(c)); });
+  cpLike(id, delta);
+}
+async function fsLike(id) {
+  if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi pour aimer un contenu.'));
+  const was = likedSet.has(id);
+  fsLikeShow(id, !was, was ? -1 : 1);
+  try { await apiCall(`/api/content/${id}/like`, { method: was ? 'DELETE' : 'POST' }); }
+  catch (e) { fsLikeShow(id, was, was ? 1 : -1); showToast(e.message); }
+}
+// Soutenir depuis un plein écran : les mêmes montants et le même paiement que sous la publication.
+function fsSupport(id, repostId) {
+  if (!CREATOR_TOKEN) return showToast('Connecte-toi pour payer.');
+  reelLeaveNativeFullscreen();
+  const s = document.getElementById('fs-sup'); s.dataset.id = id; s.dataset.repost = repostId || '';
+  document.getElementById('fs-sup-chips').innerHTML = (PRICING ? PRICING.giftAmounts : [1, 2, 5, 10, 20, 50]).map((a) => `<div class="chip" onclick="fsSupPay(${Number(a)})">${escapeHtml(priceLabel(a).split(' (')[0])}</div>`).join('');
+  document.getElementById('fs-sup-amount').value = '';
+  s.style.display = 'flex';
+}
+function fsSupClose() { document.getElementById('fs-sup').style.display = 'none'; }
+function fsSupPay(a) {
+  const s = document.getElementById('fs-sup'), min = PRICING?.giftMin || 0.5;
+  const amount = a || parseFloat(String(document.getElementById('fs-sup-amount').value).replace(',', '.'));
+  if (!(amount >= min)) return showToast(`Montant minimum : ${min} $.`);
+  fsSupClose();
+  startPayment('soutien', { targetId: s.dataset.id, amount, ...(s.dataset.repost ? { repostId: s.dataset.repost } : {}) });
+}
+// « Retour » du téléphone avec les commentaires ou le soutien ouverts au-dessus d'un plein écran : seule cette fenêtre se ferme.
+window.addEventListener('popstate', (e) => {
+  const st = REEL ? { reel: 1 } : DV.open ? { dv: 1 } : PV.open ? { pv: 1 } : TV.open ? { tv: 1 } : null;
+  if (!st) return;
+  if (backById('fs-sup')) fsSupClose(); else if (backById('reel-cm')) cmBack(); else return;
+  e.stopImmediatePropagation();
+  try { history.pushState(st, ''); } catch (x) {}
+}, true);
+
+// ---------- Publication texte en plein écran : toucher le texte ----------
+const TV = { open: false };
+function openTexte(e, box) {
+  if (e && e.target && e.target.closest('a, button')) return;
+  try { if (window.getSelection && String(window.getSelection())) return; } catch (x) {} // on sélectionne du texte
+  const x = fsData(box); if (!x) return;
+  const t = document.getElementById('tv'), back = document.getElementById('tv-in');
+  TV.open = true;
+  back.className = 'tv-in ' + [...box.classList].filter((c) => /^tp-(none|dark|panel)$/.test(c)).join(' '); back.style.background = box.style.background || '';
+  document.getElementById('tv-txt').innerHTML = tagifyHtml(escapeHtml(x.title));
+  document.getElementById('tv-txt').classList.toggle('grand', x.title.length <= 160);
+  const acts = document.getElementById('tv-acts'); acts.dataset.cid = x.id; acts.innerHTML = fsActsHtml(x);
+  document.getElementById('tv-who').innerHTML = fsWhoHtml(x);
+  t.style.display = 'block'; back.scrollTop = 0; document.body.classList.add('dv-on');
+  try { history.pushState({ tv: 1 }, ''); } catch (x2) {}
+}
+function closeTexte(fromHistory) {
+  if (!TV.open) return;
+  TV.open = false; document.getElementById('tv').style.display = 'none'; document.body.classList.remove('dv-on');
+  if (!fromHistory && history.state && history.state.tv) { try { history.back(); } catch (e) {} }
+}
+window.addEventListener('popstate', () => { if (TV.open) closeTexte(true); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && TV.open) closeTexte(); });
+
+// ---------- Publication avec plusieurs fichiers : ils se suivent dans un carrousel ----------
+// Glisser ou toucher ‹ › pour passer à l'autre ; toucher un fichier l'ouvre en plein écran.
+function carHtml(item) {
+  const n = item.media.length, t = item.content_type, doc = !['video_courte', 'video_longue', 'film', 'photo', 'publication', 'telechargement'].includes(t);
+  const slides = item.media.map((m, k) => `<div class="car-s">${renderMedia({ ...item, media: null, part: k, parts: n, fileUrl: m.url, lightUrl: k ? null : item.lightUrl, thumbUrl: m.thumbUrl,
+    media_width: m.w, media_height: m.h, title: doc && m.name ? m.name : item.title })}</div>`).join('');
+  return `<div class="car${doc ? ' car-doc' : ''}"><div class="car-track" onscroll="carScroll(this)">${slides}</div>
+    <button type="button" class="car-b car-p" style="visibility:hidden;" onclick="carGo(event, -1)" aria-label="${escapeHtml(i18nT('Précédent'))}">‹</button><button type="button" class="car-b car-n" onclick="carGo(event, 1)" aria-label="${escapeHtml(i18nT('Suivant'))}">›</button>
+    <span class="car-c" translate="no">1 / ${n}</span><div class="car-d" aria-hidden="true">${item.media.map((m, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div></div>`;
+}
+const carIndex = (tr) => Math.max(0, Math.min(tr.children.length - 1, Math.round(Math.abs(tr.scrollLeft) / Math.max(1, tr.clientWidth))));
+function carScroll(tr) {
+  clearTimeout(tr.fin); tr.fin = setTimeout(() => { if (typeof fvPick === 'function') fvPick(); }, 180); // arrivé : la vidéo affichée se lance, l'autre s'arrête
+  const k = carIndex(tr), c = tr.parentElement; if (Number(c.dataset.i || 0) === k) return;
+  c.dataset.i = k; c.querySelector('.car-c').textContent = `${k + 1} / ${tr.children.length}`;
+  c.querySelectorAll('.car-d i').forEach((d, j) => d.classList.toggle('on', j === k));
+  c.querySelector('.car-p').style.visibility = k ? '' : 'hidden'; c.querySelector('.car-n').style.visibility = k < tr.children.length - 1 ? '' : 'hidden';
+}
+function carGo(e, step) {
+  e.stopPropagation(); const tr = e.currentTarget.parentElement.querySelector('.car-track'), s = tr.children[Math.max(0, Math.min(tr.children.length - 1, carIndex(tr) + step))];
+  tr.scrollBy({ left: s.getBoundingClientRect().left - tr.getBoundingClientRect().left, behavior: 'smooth' });
+}
+// ‹ › dans un plein écran : le fichier d'à côté, dans la même publication.
+const fsPartHtml = (p, go) => p.parts > 1 ? `<span class="fs-part" onclick="event.stopPropagation()"><button type="button"${p.part ? '' : ' disabled'} onclick="${go}(-1)" aria-label="${escapeHtml(i18nT('Précédent'))}">‹</button><em translate="no">${p.part + 1} / ${p.parts}</em><button type="button"${p.part < p.parts - 1 ? '' : ' disabled'} onclick="${go}(1)" aria-label="${escapeHtml(i18nT('Suivant'))}">›</button></span>` : '';
+function reelPart(step) {
+  if (!REEL) return; const a = REEL.list[REEL.index], b = REEL.list[REEL.index + step];
+  if (!a || !b || a.id !== b.id) return;
+  document.querySelectorAll('#reel-scroll .reel-slide')[REEL.index + step].scrollIntoView({ block: 'start' });
+}
+function dvPart(step) {
+  const el = DV.item && DV.item.el, tr = el && el.closest('.car-track'); if (!tr) return;
+  const next = tr.children[DV.item.part + step]; if (!next) return;
+  closeDoc(true); openDoc(next.querySelector('.dcard'), true);
+}
+
 // ---------- Documents (PDF, livre, PowerPoint) ----------
-function openDoc(card) {
+function openDoc(card, suite) {
   const d = card.dataset;
-  DV.item = { src: d.src, id: d.id, title: d.title, artist: d.artist, kind: d.kind, type: d.type, dl: d.dl === '1', el: card };
+  DV.item = { src: d.src, id: d.id, title: d.title, artist: d.artist, kind: d.kind, type: d.type, dl: d.dl === '1', el: card, part: Number(d.part) || 0, parts: Number(d.parts) || 1 };
   DV.open = true; DV.kind = d.kind;
   dvEl('dv').style.display = 'flex';
   document.body.classList.add('dv-on');
@@ -15695,7 +15951,10 @@ function openDoc(card) {
   dvEl('dv-bar').innerHTML = ''; dvEl('dv-panel').classList.remove('on');
   dvEl('dv').dataset.theme = DV.theme = dvStore('eaji_dv_theme') || 'clair';
   if (d.id) countView(d.id, card);
-  try { history.pushState({ dv: 1 }, ''); } catch (e) {}
+  const x = fsData(card), fx = dvEl('dv-fs'), dp = dvEl('dv-part');
+  fx.classList.toggle('on', !!x); fx.innerHTML = x ? `<div class="fs-acts fs-row" data-cid="${escapeHtml(x.id)}">${fsActsHtml(x)}</div>${reelGoHtml()}` : '';
+  dp.classList.toggle('on', DV.item.parts > 1); dp.innerHTML = fsPartHtml(DV.item, 'dvPart');
+  if (!suite) try { history.pushState({ dv: 1 }, ''); } catch (e) {}
   const run = d.kind === 'ppt' ? dvOpenPpt : d.kind === 'epub' ? dvOpenEpub : dvOpenPdf;
   run().catch((e) => { dvEl('dv-body').innerHTML = `<div class="dv-wait">${escapeHtml(e.message || i18nT('Ouverture impossible.'))}
     <br><a class="mini-btn" href="${escapeHtml(d.src)}" target="_blank" rel="noopener">${escapeHtml(i18nT('Ouvrir le fichier'))}</a></div>`; });
@@ -15722,8 +15981,8 @@ function dvActions(extra) {
   const it = DV.item;
   dvEl('dv-acts').innerHTML = (extra || '')
     + `<button class="dv-ic" title="${escapeHtml(i18nT('Plein écran'))}" onclick="dvFullscreen(document.getElementById('dv'))">⛶</button>`
-    + (it.id ? `<button class="dv-ic" title="${escapeHtml(i18nT('Partager'))}" onclick="shareContent('${escapeHtml(it.id)}', ${escapeHtml(JSON.stringify(it.title || ''))})">↗</button>` : '')
-    + (it.dl ? `<button class="dv-ic" title="${escapeHtml(i18nT('Télécharger'))}" onclick="eajiDownload(DV.item.id, DV.item.src, DV.item.title, '${escapeHtml(dvExt(it.src) || (DV.kind === 'ppt' ? 'pptx' : 'pdf'))}')">⬇</button>` : '');
+    + (it.id && !fsData(it.el) ? `<button class="dv-ic" title="${escapeHtml(i18nT('Partager'))}" onclick="shareContent('${escapeHtml(it.id)}', ${escapeHtml(JSON.stringify(it.title || ''))})">↗</button>` : '')
+    + (it.dl ? `<button class="dv-ic" title="${escapeHtml(i18nT('Télécharger'))}" onclick="eajiDownload(DV.item.id, DV.item.src, DV.item.title, '${escapeHtml(dvExt(it.src) || (DV.kind === 'ppt' ? 'pptx' : 'pdf'))}', DV.item.part)">⬇</button>` : '');
 }
 function dvTheme(t) {
   DV.theme = t; dvEl('dv').dataset.theme = t; dvStore('eaji_dv_theme', t);
@@ -15957,7 +16216,7 @@ const PV = { open: false, list: [], i: 0, zoom: 1, rot: 0 };
 function openPhoto(wrap) {
   const root = wrap.closest('#feed-list, #cp-contents, #my-content, #shared-body') || document;
   const all = [...root.querySelectorAll('.ph-wrap')];
-  PV.list = all.map((w) => ({ src: w.dataset.src, id: w.dataset.id, title: w.dataset.title, artist: w.dataset.artist, dl: w.dataset.dl === '1' }));
+  PV.list = all.map((w) => ({ src: w.dataset.src, id: w.dataset.id, title: w.dataset.title, artist: w.dataset.artist, dl: w.dataset.dl === '1', el: w, part: Number(w.dataset.part) || 0, parts: Number(w.dataset.parts) || 1 }));
   PV.i = Math.max(0, all.indexOf(wrap));
   PV.open = true;
   const track = dvEl('pv-track');
@@ -15981,8 +16240,13 @@ function closePhoto(fromHistory) {
 }
 function pvInfo() {
   const p = PV.list[PV.i]; if (!p) return;
-  dvEl('pv-count').textContent = PV.list.length > 1 ? `${PV.i + 1} / ${PV.list.length}` : '';
-  dvEl('pv-cap').innerHTML = `<b translate="no">${escapeHtml(p.artist || '')}</b> <span translate="no">${escapeHtml(p.title || '')}</span>`;
+  const c = dvEl('pv-count'); if (p.parts > 1) c.innerHTML = fsPartHtml(p, 'pvGo'); else c.textContent = PV.list.length > 1 ? `${PV.i + 1} / ${PV.list.length}` : '';
+  // Les mêmes boutons que pour une vidéo ; ❤ ↗ ⬇ du haut restent seulement quand la photo n'est pas dans une publication.
+  const x = fsData(p.el), acts = dvEl('pv-fs'), who = dvEl('pv-who');
+  acts.style.display = x ? '' : 'none'; dvEl('pv-old').style.display = x ? 'none' : '';
+  acts.dataset.cid = x ? x.id : ''; acts.innerHTML = x ? fsActsHtml(x, p.dl ? 'pvDownload()' : '') : ''; who.innerHTML = x ? fsWhoHtml(x) : '';
+  dvEl('pv-cap').innerHTML = `${x ? '' : `<b translate="no">${escapeHtml(p.artist || '')}</b> `}<span translate="no">${escapeHtml(p.title || '')}</span>`;
+  if (x) requestAnimationFrame(() => { if (PV.open) acts.style.bottom = Math.round(dvEl('pv').getBoundingClientRect().bottom - who.getBoundingClientRect().top + 8) + 'px'; });
   dvEl('pv-dl').style.display = p.dl ? '' : 'none';
   dvEl('pv-share').style.display = p.id ? '' : 'none';
   const liked = p.id && likedSet.has(p.id);
@@ -16023,8 +16287,8 @@ function pvTouch(track) {
   track.ontouchmove = (e) => { if (e.touches.length === 2 && d0) { e.preventDefault(); PV.zoom = Math.max(1, Math.min(5, z0 * dist(e.touches) / d0)); pvApply(); } };
   track.ontouchend = () => { d0 = 0; };
 }
-function pvDownload() { const p = PV.list[PV.i]; if (p && p.dl) eajiDownload(p.id, p.src, p.title, dvExt(p.src) || 'jpg'); }
-function reelDownload(i) { const x = REEL && REEL.list[i]; if (x && x.dl) eajiDownload(x.id, x.src, x.title, 'mp4'); }
+function pvDownload() { const p = PV.list[PV.i]; if (p && p.dl) eajiDownload(p.id, p.src, p.title, dvExt(p.src) || 'jpg', p.part); }
+function reelDownload(i) { const x = REEL && REEL.list[i]; if (x && x.dl) eajiDownload(x.id, x.src, x.title, 'mp4', x.part); }
 function pvShare() { const p = PV.list[PV.i]; if (p && p.id) shareContent(p.id, p.title); }
 function pvLike() {
   const p = PV.list[PV.i]; if (!p || !p.id) return;
@@ -16059,11 +16323,11 @@ function podSavePos(a) {
   const t = MP.list[MP.i]; if (!t || t.type !== 'podcast' || !t.id) return;
   const now = Date.now(); if (MP.podSaved && now - MP.podSaved < 4000) return; MP.podSaved = now;
   const dur = Number.isFinite(a.duration) ? a.duration : 0;
-  dvStore('eaji_pod_' + t.id, dur && a.currentTime > dur - 15 ? 0 : Math.floor(a.currentTime));
+  dvStore('eaji_pod_' + t.id + (t.part ? ':' + t.part : ''), dur && a.currentTime > dur - 15 ? 0 : Math.floor(a.currentTime));
 }
 function podResume(a, t) {
   if (!t || t.type !== 'podcast' || !t.id) return;
-  const pos = Number(dvStore('eaji_pod_' + t.id)) || 0;
+  const pos = Number(dvStore('eaji_pod_' + t.id + (t.part ? ':' + t.part : ''))) || 0;
   if (pos < 15) return;
   const go = () => { try { a.currentTime = pos; showToast(i18nF('Reprise à {0}.', mpFmt(pos))); } catch (e) {} };
   if (a.readyState >= 1) go(); else a.addEventListener('loadedmetadata', go, { once: true });
@@ -16090,14 +16354,14 @@ function fvUnlockSound(e) {
 ['touchend', 'pointerup', 'keydown', 'click'].forEach((ev) => window.addEventListener(ev, fvUnlockSound, { capture: true, passive: true }));
 const FV = { seen: new WeakSet(), ratio: new Map(), io: null, cur: null };
 function fvBlocked() {
-  return !!(REEL || cmMediaOn() || (typeof MP !== 'undefined' && (MP.open || mpPlaying())) || (typeof DV !== 'undefined' && DV.open) || (typeof PV !== 'undefined' && PV.open) || document.hidden);
+  return !!(REEL || cmMediaOn() || (typeof MP !== 'undefined' && (MP.open || mpPlaying())) || (typeof DV !== 'undefined' && DV.open) || (typeof PV !== 'undefined' && PV.open) || (typeof TV !== 'undefined' && TV.open) || document.hidden);
 }
 function fvPick() {
   // La vidéo qui prend le plus de place à l'écran (une vidéo plus haute que l'écran compte aussi).
   let best = null, br = 0.5; const H = window.innerHeight;
   FV.ratio.forEach((r, v) => {
     if (!(r > 0) || !v.isConnected || v.offsetParent === null) return;
-    const b = v.getBoundingClientRect(), see = (Math.min(b.bottom, H) - Math.max(b.top, 0)) / Math.min(b.height || 1, H * 0.8);
+    const b = v.getBoundingClientRect(), see = (Math.min(b.bottom, H) - Math.max(b.top, 0)) / Math.min(b.height || 1, H * 0.8) * Math.max(0, Math.min(1, (Math.min(b.right, window.innerWidth) - Math.max(b.left, 0)) / Math.max(1, Math.min(b.width, window.innerWidth)))); // carrousel : seule la vidéo affichée compte
     if (see > br + (best === FV.cur ? 0.1 : 0)) { best = v; br = Math.min(see, 1); }
   });
   if (fvBlocked()) best = null;
@@ -16436,7 +16700,7 @@ function collectReelVideos(fromVideo) {
       const card = v.closest('.feed-card');
       const m = /countView\('([^']+)'/.exec(v.getAttribute('onplay') || '');
       const q = (sel) => card?.querySelector(sel);
-      return { el: v, src: v.getAttribute('src'), id: m ? m[1] : null, poster: v.dataset.poster || (v.getAttribute('poster') === VIDE ? '' : v.getAttribute('poster')) || '',
+      return { ...fsData(v), el: v, part: Number(v.dataset.part) || 0, parts: Number(v.dataset.parts) || 1, src: v.getAttribute('src'), id: m ? m[1] : null, poster: v.dataset.poster || (v.getAttribute('poster') === VIDE ? '' : v.getAttribute('poster')) || '',
         title: (q('.feed-title')?.textContent || '').trim(),
         creator: (q('.feed-creator')?.textContent || '').trim(),
         repostId: card?.dataset.repost || null,
@@ -16451,13 +16715,13 @@ function collectReelVideos(fromVideo) {
     });
 }
 // Plein écran : toucher le nom ou la photo ouvre le profil du créateur.
-function reelOpenCreator(id) { if (!id) return; closeReel(); setTimeout(() => openCreatorProfile(id), 150); }
+function reelOpenCreator(id) { if (!id) return; fsCloseAll(); setTimeout(() => openCreatorProfile(id), 150); }
 // Publier et Messages restent à portée de main en plein écran : le plein écran se ferme et la page s'ouvre.
 function reelGoHtml() {
   const b = document.getElementById('msg-badge'), n = b && b.style.display !== 'none' ? b.textContent : '';
   return `<span class="reel-go" onclick="event.stopPropagation()"><button type="button" aria-label="${escapeHtml(i18nT('Publier'))}" onclick="reelGoTab('s-contenu')"><i class="tab-im t-publier"></i></button><button type="button" aria-label="${escapeHtml(i18nT('Messages'))}" onclick="reelGoTab('s-messages')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><em>${escapeHtml(n)}</em></button></span>`;
 }
-function reelGoTab(t) { if (CHAT_SPACE && t === 's-messages') closeConversation(); closeReel(); setTimeout(() => tabOf(t).click(), 150); }
+function reelGoTab(t) { if (CHAT_SPACE && t === 's-messages') closeConversation(); fsCloseAll(); setTimeout(() => tabOf(t).click(), 150); }
 function openReel(fromVideo) {
   if (!fromVideo || REEL) return;
   const list = collectReelVideos(fromVideo);
@@ -16470,15 +16734,8 @@ function openReel(fromVideo) {
   box.innerHTML = list.map((x, i) => `
     <div class="reel-slide" data-i="${i}" data-cid="${escapeHtml(x.id || '')}"${x.poster ? ` style="--flou:url('${escapeHtml(x.poster)}');"` : ''}>
       <video poster="${escapeHtml(x.poster || VIDE)}" playsinline controlsList="nodownload" oncontextmenu="return false" preload="${i === start ? 'auto' : Math.abs(i - start) === 1 ? (lightOn() ? 'metadata' : 'auto') : 'none'}" src="${escapeHtml(x.src)}"></video>
-      <div class="reel-info"><div class="reel-who">${x.creatorId ? `<span class="reel-av" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId)}')" ${x.photo ? `style="background-image:url('${escapeHtml(x.photo)}');color:transparent;"` : ''}>${escapeHtml((x.creator || '?')[0].toUpperCase())}</span>` : ''}<b translate="no" onclick="event.stopPropagation();reelOpenCreator('${escapeHtml(x.creatorId || '')}')">${escapeHtml(x.creator)}</b>${x.creatorId && !x.mine && CREATOR_ID !== x.creatorId ? `<span onclick="event.stopPropagation()"><button class="follow-btn add-btn reel-follow${followingSet.has(x.creatorId) ? ' following' : ''}" onclick="toggleFollow('${escapeHtml(x.creatorId)}', this)">${escapeHtml(i18nT(followingSet.has(x.creatorId) ? 'Suivi' : 'Ajouter'))}</button></span>` : ''}${reelGoHtml()}</div><span class="reel-cap" translate="no" onclick="event.stopPropagation();reelMore(this.nextElementSibling)">${escapeHtml(x.title)}</span><button class="reel-more" style="display:none;" onclick="event.stopPropagation();reelMore(this)">${escapeHtml(i18nT('Voir plus'))}</button>${x.repostId ? `<small>🔁 ${escapeHtml(i18nT('Republication'))}</small>` : ''}</div>
-      ${x.id ? `<div class="reel-actions">
-        <button class="reel-act${x.liked ? ' on' : ''}" data-kind="like" onclick="reelLike(${i}, this)"><span class="ic">❤</span><span class="n">${escapeHtml(kfmt(x.likes))}</span></button>
-        <button class="reel-act" data-kind="comment" onclick="reelComments(${i})"><span class="ic">💬</span><span class="n">${escapeHtml(kfmt(x.comments))}</span></button>
-        <button class="reel-act" data-kind="share" onclick="reelShare(${i})"><span class="ic">↗</span><span class="n">${escapeHtml(i18nT('Partager'))}</span></button>
-        ${x.dl ? `<button class="reel-act" data-kind="download" onclick="reelDownload(${i})"><span class="ic">⬇</span><span class="n">${escapeHtml(i18nT('Télécharger'))}</span></button>` : ''}
-        <button class="reel-act${x.fav ? ' on' : ''}" data-kind="favori" onclick="toggleSave('${escapeHtml(x.id)}', 'favori', this)"><span class="ic">⭐</span><span class="n">${escapeHtml(i18nT('Favori'))}</span></button>
-        <button class="reel-act${x.later ? ' on' : ''}" data-kind="plus_tard" onclick="toggleSave('${escapeHtml(x.id)}', 'plus_tard', this)"><span class="ic">🕒</span><span class="n">${escapeHtml(i18nT('Plus tard'))}</span></button>
-      </div>` : ''}
+      <div class="reel-info">${fsWhoHtml(x)}<span class="reel-cap" translate="no" onclick="event.stopPropagation();reelMore(this.nextElementSibling)">${escapeHtml(x.title)}</span><button class="reel-more" style="display:none;" onclick="event.stopPropagation();reelMore(this)">${escapeHtml(i18nT('Voir plus'))}</button>${x.repostId ? `<small>🔁 ${escapeHtml(i18nT('Republication'))}</small>` : ''}</div>
+      ${fsPartHtml(x, 'reelPart')}${x.id ? `<div class="reel-actions fs-acts" data-cid="${escapeHtml(x.id)}">${fsActsHtml(x, x.dl ? `reelDownload(${i})` : '')}</div>` : ''}
     </div>`).join('');
   REEL = { list, index: -1, viewed: new Set() };
   const reel = document.getElementById('reel');
@@ -16580,30 +16837,7 @@ function closeReel(fromHistory) {
 function reelLeaveNativeFullscreen() {
   // Le plein écran du navigateur cache tout le reste : on le quitte (l'écran Eaji reste en plein écran).
   const fs = document.fullscreenElement || document.webkitFullscreenElement;
-  if (fs && REEL) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
-}
-async function reelLike(i, btn) {
-  if (!REEL || !REEL.list[i]) return;
-  const x = REEL.list[i];
-  if (!CREATOR_TOKEN) return showToast(i18nT('Connecte-toi pour aimer un contenu.'));
-  const was = likedSet.has(x.id);
-  x.likes = Math.max(0, x.likes + (was ? -1 : 1));
-  btn.classList.toggle('on', !was); btn.querySelector('.n').textContent = kfmt(x.likes);
-  was ? likedSet.delete(x.id) : likedSet.add(x.id);
-  const sync = () => document.querySelectorAll(`.feed-card[data-id="${x.id}"] .feed-action .like-count`).forEach((c) => {
-    nbSet(c, x.likes); c.closest('.feed-action').classList.toggle('liked', likedSet.has(x.id));
-  });
-  sync();
-  try { await apiCall(`/api/content/${x.id}/like`, { method: was ? 'DELETE' : 'POST' }); }
-  catch (e) {
-    x.likes = Math.max(0, x.likes + (was ? 1 : -1)); btn.classList.toggle('on', was); btn.querySelector('.n').textContent = kfmt(x.likes);
-    was ? likedSet.add(x.id) : likedSet.delete(x.id); sync(); showToast(e.message);
-  }
-}
-function reelShare(i) {
-  if (!REEL || !REEL.list[i]) return;
-  const x = REEL.list[i];
-  shareContent(x.id, x.title, x.mine);
+  if (fs && (REEL || DV.open)) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
 }
 // Bouton « retour » du téléphone : ferme le plein écran au lieu de quitter Eaji.
 window.addEventListener('popstate', () => { if (REEL) closeReel(true); });
@@ -16634,6 +16868,7 @@ function eajiBack() {
   if (typeof CAM !== 'undefined' && CAM && backById('cam-overlay')) { closeCamera(); return true; }
   if (typeof EDITOR !== 'undefined' && EDITOR && backById('ed-overlay')) { closeEditor(); return true; }
   if (backById('cl-overlay') && typeof closeCollage === 'function') { closeCollage(); return true; }
+  if (backById('fs-sup')) { fsSupClose(); return true; }
   if (backById('reel-cm')) { cmBack(); return true; }
   if (backById('st-view') && typeof closeStatusViewer === 'function') { closeStatusViewer(); return true; }
   const cp = document.getElementById('cpick'); if (cp && cp.classList.contains('open')) { closeCountryPicker(); return true; }
@@ -16681,7 +16916,7 @@ function backArm() { try { if (!(history.state && history.state.eajiGuard)) hist
 window.addEventListener('popstate', (e) => {
   const st = e.state || {};
   // Retour depuis le plein écran, un document ou une photo : déjà géré par eux (on retombe sur la garde).
-  if (st.eajiGuard || st.reel || st.dv || st.pv) return;
+  if (st.eajiGuard || st.reel || st.dv || st.pv || st.tv) return;
   if (eajiBack()) { BACK_EXIT_AT = 0; backArm(); return; }
   if (Date.now() - BACK_EXIT_AT < 2500) return; // deuxième appui : on laisse Eaji se fermer
   BACK_EXIT_AT = Date.now();
@@ -16977,11 +17212,26 @@ function nudityModel() {
   }
   return NSFW_PROMISE;
 }
-// Parties intimes, poitrine nue, sexe, rapport sexuel → bloqué.
-function isExplicit(preds) {
+// Premier tri sur le téléphone. Il regarde l'image entière : une robe moulante ou un maillot de bain peut l'inquiéter.
+// Il ne bloque donc plus rien tout seul : les images douteuses passent au deuxième regard.
+function nudityDoubt(preds) {
   const p = {}; (preds || []).forEach((x) => { p[x.className] = x.probability; });
-  const porn = p.Porn || 0, hentai = p.Hentai || 0, sexy = p.Sexy || 0;
-  return porn >= 0.6 || hentai >= 0.6 || porn + hentai >= 0.7 || sexy >= 0.9;
+  const porn = (p.Porn || 0) + (p.Hentai || 0);
+  return { doute: porn >= 0.45 || (p.Sexy || 0) >= 0.6, fort: porn >= 0.9 };
+}
+// Deuxième regard, partie du corps par partie du corps : true = seins nus ou parties génitales visibles, false = non, null = pas de réponse.
+async function nudityLook(list) {
+  try {
+    const images = [];
+    for (const x of list) {
+      const w = x.el.naturalWidth || x.el.width, h = x.el.naturalHeight || x.el.height, k = Math.min(1, 320 / Math.max(w, h)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(x.el, 0, 0, c.width, c.height);
+      images.push(c.toDataURL('image/jpeg', 0.9).split(',')[1]);
+    }
+    const r = await withTimeout(apiCall('/api/safety/nudite', { method: 'POST', body: { images, doute: list.map((x) => x.fort) } }), 30000);
+    return r && r.pret ? r.nu === true : null;
+  } catch (e) { return null; }
 }
 function withTimeout(promise, ms) {
   return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error('délai dépassé')), ms))]);
@@ -17019,12 +17269,15 @@ async function checkNudity(file, onStatus) {
   if (!isImg && !isVid) return 'ok';
   try {
     onStatus && onStatus('Vérification du contenu…');
-    const model = await withTimeout(nudityModel(), 60000);
-    const targets = isImg ? [await loadImageFrom(file)] : await videoFrames(file, 6);
-    for (const t of targets) {
-      if (isExplicit(await model.classify(t))) return 'bloque';
-    }
-    return 'ok';
+    const targets = (isImg ? [await loadImageFrom(file)] : await videoFrames(file, 6)).map((el) => ({ el, doute: true, fort: false }));
+    // Réseau lent : si le premier tri n'est pas encore chargé, toutes les images passent au deuxième regard (il en reçoit de très petites).
+    const model = await withTimeout(nudityModel(), 15000).catch(() => null);
+    if (model) for (const t of targets) Object.assign(t, nudityDoubt(await model.classify(t.el)));
+    const doubts = targets.filter((t) => t.doute);
+    if (!doubts.length) return 'ok';
+    const nu = await nudityLook(doubts);
+    if (nu !== null) return nu ? 'bloque' : 'ok';
+    return !model || doubts.some((t) => t.fort) ? 'non_verifie' : 'ok'; // pas de réponse : l'équipe regarde seulement les cas presque sûrs
   } catch (e) {
     return 'non_verifie';
   }
@@ -17223,6 +17476,14 @@ function rowActs(id, name, writeToo, space = '') {
 let CP_ITEMS = [], CP_KIND = 'tout';
 const CP_VIDEO = ['video_courte', 'video_longue', 'film', 'telechargement'];
 const cpKind = (c) => (CP_VIDEO.includes(c.content_type) ? 'video' : c.content_type === 'photo' ? 'photo' : 'autre');
+const cpLikeText = (c) => Number(c.like_count) > 0 ? '❤️ ' + kfmt(Number(c.like_count)) : ''; // comme ailleurs : jamais de 0
+// Un j'aime donné ou retiré pendant qu'on regarde ce compte : la case et le total suivent.
+function cpLike(id, delta) {
+  const c = delta && CP_ITEMS.find((x) => x.id === id); if (!c) return;
+  c.like_count = Math.max(0, (Number(c.like_count) || 0) + delta);
+  document.querySelectorAll(`#cp-grid .cp-cell[data-id="${id}"] .cp-l`).forEach((e) => { e.textContent = cpLikeText(c); });
+  const t = document.querySelector('#cp-nb > div:last-child b'); if (t) { t.dataset.n = Math.max(0, Number(t.dataset.n) + delta); t.textContent = kfmt(Number(t.dataset.n)); }
+}
 function cpGrid(kind) {
   if (kind) CP_KIND = kind;
   const box = document.getElementById('cp-grid'), tabs = document.getElementById('cp-tabs');
@@ -17235,7 +17496,7 @@ function cpGrid(kind) {
     const k = cpKind(c), img = c.thumbUrl || (c.content_type === 'photo' || c.content_type === 'publication' ? c.fileUrl : null), bg = !img && c.text_only ? textBgAttrs(c.text_bg) : null;
     const txt = img ? '' : c.text_only ? `<span class="cp-txt" translate="no">${escapeHtml(String(c.title || '').slice(0, 120))}</span>` : `<span class="cp-txt big">${IC[c.content_type] || (k === 'video' ? '🎬' : '📷')}</span>`;
     return `<button class="cp-cell ${bg ? bg.cls : ''}" data-id="${escapeHtml(c.id)}" style="${img ? `background-image:url('${escapeHtml(img)}');` : bg ? bg.style : ''}" aria-label="${escapeHtml(String(c.title || '').slice(0, 80))}" onclick="cpOpen(this.dataset.id)">${txt}
-      ${c.locked ? '<span class="cp-k">🔒</span>' : k === 'video' ? '<span class="cp-k">▶</span>' : IC[c.content_type] && img ? `<span class="cp-k">${IC[c.content_type]}</span>` : ''}<span class="cp-v" translate="no">👁 ${escapeHtml(kfmt(Number(c.view_count) || 0))}</span></button>`;
+      ${c.locked ? '<span class="cp-k">🔒</span>' : k === 'video' ? '<span class="cp-k">▶</span>' : IC[c.content_type] && img ? `<span class="cp-k">${IC[c.content_type]}</span>` : ''}<span class="cp-v" translate="no"><i>👁 ${escapeHtml(kfmt(Number(c.view_count) || 0))}</i><i class="cp-l">${cpLikeText(c)}</i></span></button>`;
   }).join('') || '<p class="feed-empty" style="grid-column:1/-1;">Aucune publication visible.</p>';
 }
 function cpOpen(id) {
@@ -17267,7 +17528,7 @@ async function saveDraft() {
   const g = (id) => document.getElementById(id), file = (EDITED && EDITED.file) || g('up-file').files[0] || null, title = g('up-title').value;
   if (!title.trim() && !file) return showToast(i18nT('Écris un texte ou choisis un fichier avant d\'enregistrer le brouillon.'));
   const d = { id: DRAFT_CUR || newClientRef(), owner: CREATOR_ID, at: Date.now(), type: g('up-type').value, title, visibility: g('up-visibility').value, bg: UP_TEXT_BG, price: g('up-price').value, lyrics: g('up-lyrics').value,
-    allowDl: g('up-allow-dl').checked, blob: file, name: file ? file.name : null, mime: file ? file.type : null, sound: EDITED ? EDITED.soundId : null, duration: EDITED ? EDITED.duration : null, imported: IMPORTED ? IMPORTED.url : null, aiMarker: EDITED ? EDITED.aiMarker || null : null };
+    allowDl: g('up-allow-dl').checked, more: PUB_MORE.map((f) => ({ blob: f, name: f.name, mime: f.type })), blob: file, name: file ? file.name : null, mime: file ? file.type : null, sound: EDITED ? EDITED.soundId : null, duration: EDITED ? EDITED.duration : null, imported: IMPORTED ? IMPORTED.url : null, aiMarker: EDITED ? EDITED.aiMarker || null : null };
   try { await draftDb('readwrite', (s) => s.put(d)); }
   catch (e) { return showToast(i18nT('Le téléphone n\'a plus assez de place pour garder ce brouillon.')); }
   DRAFT_CUR = null; resetUploadForm(); pubBack(); showToast(i18nT('📝 Brouillon enregistré sur ce téléphone.')); loadDrafts();
@@ -17291,6 +17552,7 @@ async function openDraft(id) {
   g('up-visibility').value = d.visibility || 'public'; g('up-price').value = d.price || ''; g('up-lyrics').value = d.lyrics || ''; g('up-allow-dl').checked = d.allowDl !== false;
   if (d.type === 'publication') { UP_TEXT_BG = d.bg || ''; g('up-bg-row').innerHTML = bgSwatchesHtml(UP_TEXT_BG, 'pickUpTextBg'); }
   if (d.blob) { const f = new File([d.blob], d.name || 'fichier', { type: d.mime || d.blob.type }); if (putFileInInput(g('up-file'), f)) await onUploadFileChange();
+    PUB_MORE = (d.more || []).map((m) => new File([m.blob], m.name || 'fichier', { type: m.mime || '' })); if (PUB_MORE.length) pubRenderReady();
     if (d.sound || d.aiMarker) { EDITED = { file: f, duration: d.duration, soundId: d.sound, aiMarker: d.aiMarker, summary: 'brouillon' }; refreshEditButton(); } }
   if (d.imported) IMPORTED = { url: d.imported };
   g('up-title').value = d.title || ''; growTa(g('up-title')); paintTextArea(); DRAFT_CUR = d.id;
@@ -18446,13 +18708,14 @@ if (/Android/i.test(navigator.userAgent)) {
 </div>
 <!-- Lecteur de musique : disque qui tourne, effets façon DJ, paroles -->
 <div class="mp" id="mp" role="dialog" aria-label="Lecteur de musique">
-  <div class="mp-top"><button class="mp-x" onclick="mpClose()" aria-label="Réduire">⌄</button><b>Eaji Music</b><span id="mp-pos"></span></div>
+  <div class="mp-top"><button class="mp-x" onclick="mpClose()" aria-label="Réduire">⌄</button><b>Eaji Music</b><span id="mp-pos"></span><span id="mp-go"></span></div>
   <div class="mp-stage">
     <canvas class="mp-viz" id="mp-viz" width="400" height="400"></canvas>
     <div class="mp-disc" id="mp-disc"><div class="mp-label" id="mp-label"></div><div class="mp-hole"></div></div>
     <svg class="mp-arm" id="mp-arm" viewBox="0 0 100 160" aria-hidden="true"><circle cx="78" cy="14" r="11" fill="#cfcfd4"/><circle cx="78" cy="14" r="5" fill="#6b6b75"/><path d="M78 14 L60 120 L40 146" stroke="#d9d9de" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="28" y="138" width="22" height="14" rx="3" transform="rotate(-35 39 145)" fill="#e4ae3a"/></svg>
   </div>
   <div class="mp-meta"><h3 id="mp-title" translate="no"></h3><button id="mp-artist" translate="no" onclick="mpArtist()"></button></div>
+  <div class="fs-acts fs-row" id="mp-fs"></div>
   <div class="mp-lyrics"><div class="mp-lyrics-in" id="mp-lyrics-in"></div></div>
   <div class="mp-src" id="mp-lyr-src"></div>
   <div class="mp-prog"><input type="range" id="mp-seek" min="0" max="1000" value="0" oninput="mpSeek(this.value)" aria-label="Position"><div class="mp-times"><span id="mp-time">0:00</span><span id="mp-dur">0:00</span></div></div>
@@ -18472,14 +18735,34 @@ if (/Android/i.test(navigator.userAgent)) {
   <div class="dv-top"><button class="dv-ic" onclick="closeDoc()" aria-label="Fermer">✕</button>
     <div class="dv-ttl"><b id="dv-title" translate="no"></b><span id="dv-sub" translate="no"></span></div><div class="dv-acts" id="dv-acts"></div></div>
   <div class="dv-body" id="dv-body"></div>
+  <div class="dv-part" id="dv-part"></div>
+  <div class="dv-fs" id="dv-fs"></div>
   <div class="dv-bar" id="dv-bar"></div>
   <div class="dv-panel" id="dv-panel"></div>
+</div>
+<!-- Publication texte en plein écran -->
+<div class="tv" id="tv" role="dialog" aria-label="Texte en plein écran">
+  <div class="tv-in" id="tv-in"><div id="tv-txt" translate="no"></div></div>
+  <button class="reel-close" title="Fermer" onclick="closeTexte()">✕</button>
+  <div class="fs-acts reel-actions" id="tv-acts"></div>
+  <div class="reel-info" id="tv-who"></div>
+</div>
+<!-- Soutenir une publication depuis un plein écran -->
+<div class="sheet" id="fs-sup" onclick="if (event.target === this) fsSupClose()">
+  <div class="sheet-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><b>Soutenir</b><button class="mini-btn" onclick="fsSupClose()">Fermer ✕</button></div>
+    <p class="support-note">💛 Soutiens cette publication : l'argent va dans le solde de son auteur.</p>
+    <div class="chip-row" id="fs-sup-chips"></div>
+    <div class="gift-custom"><input class="field" id="fs-sup-amount" inputmode="decimal" placeholder="Autre montant en $ (ex : 3,50)"><button class="mini-btn" onclick="fsSupPay()">Soutenir</button></div>
+  </div>
 </div>
 <!-- Visionneuse de photos -->
 <div class="pv" id="pv" role="dialog" aria-label="Photo en plein écran">
   <div class="pv-top"><button class="dv-ic" onclick="closePhoto()" aria-label="Fermer">✕</button><span id="pv-count"></span>
-    <div class="pv-acts"><button class="dv-ic" id="pv-like" onclick="pvLike()" aria-label="J'aime">❤</button><button class="dv-ic" id="pv-share" onclick="pvShare()" aria-label="Partager">↗</button><button class="dv-ic" id="pv-dl" onclick="pvDownload()" aria-label="Télécharger">⬇</button></div></div>
+    <div class="pv-acts" id="pv-old"><button class="dv-ic" id="pv-like" onclick="pvLike()" aria-label="J'aime">❤</button><button class="dv-ic" id="pv-share" onclick="pvShare()" aria-label="Partager">↗</button><button class="dv-ic" id="pv-dl" onclick="pvDownload()" aria-label="Télécharger">⬇</button></div></div>
   <div class="pv-track" id="pv-track"></div>
+  <div class="fs-acts reel-actions" id="pv-fs"></div>
+  <div class="pv-who" id="pv-who"></div>
   <div class="pv-cap" id="pv-cap"></div>
   <div class="pv-tools"><button class="dv-ic" onclick="pvGo(-1)" aria-label="Photo précédente">‹</button><button class="dv-ic" onclick="pvZoom(-0.5)" aria-label="Réduire">−</button><span id="pv-zl">100 %</span>
     <button class="dv-ic" onclick="pvZoom(0.5)" aria-label="Agrandir">+</button><button class="dv-ic" onclick="pvRotate()" aria-label="Tourner">⟳</button><button class="dv-ic" onclick="pvGo(1)" aria-label="Photo suivante">›</button></div>

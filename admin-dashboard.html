@@ -1510,7 +1510,7 @@ function renderInspector() {
   } else if (INSP.tab === 'publications') {
     b.innerHTML = d.publications.map((p) => `<div class="flag-card${p.status === 'actif' ? '' : ' done'}" style="border-left-color:${p.ai_generated ? 'var(--coral)' : 'var(--teal)'};">
       <div class="small">${escapeHtml(p.content_type)} · ${escapeHtml(p.status)} · ${escapeHtml(p.visibility_scope)} · ${kfmt(p.view_count)} vues · ${when(p.created_at)}${p.ai_generated ? ' · 🤖 IA (' + escapeHtml(p.ai_source || '') + ')' : ''}</div>
-      <div class="flag-text"><b>${highlight(p.title)}</b></div>${mediaPreview(p.url, p.content_type)}
+      <div class="flag-text"><b>${highlight(p.title)}</b></div>${(p.media || [p.url]).map((u) => mediaPreview(u, p.content_type)).join('')}
       <button class="btn pause" onclick="setAi('${escapeHtml(p.id)}', ${!p.ai_generated}, () => inspectCreator(INSP.id, INSP.name))">${p.ai_generated ? 'Ce n\'est pas de l\'IA' : '🤖 Marquer créé par IA'}</button>
       ${p.status === 'actif' ? `<button class="btn remove" onclick="removeFlaggedContent('${escapeHtml(p.id)}', this)">Retirer</button>` : ''}</div>`).join('') || '<p class="empty">Aucune publication.</p>';
   } else if (INSP.tab === 'messages') {
