@@ -521,6 +521,14 @@ mark.watch{background:#FFD43B;color:#1A1206;border-radius:3px;padding:0 2px;font
       </div>
       <p class="login-hint" id="nr-msg" style="margin:8px 0 0;text-align:left;"></p>
     </div>
+    <div id="gp-box" style="max-width:640px;border:1px solid rgba(62,146,255,.45);border-radius:12px;padding:12px;margin:0 0 18px;">
+      <div class="section-title" style="margin:0 0 6px;">Paiement Google Play (application Android)</div>
+      <p class="login-hint" id="gp-state" style="margin:0 0 8px;text-align:left;">Chargement&hellip;</p>
+      <div id="gp-prices" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;"></div>
+      <button class="btn approve" id="gp-create" style="display:none;" onclick="gpCreate()">Créer les prix manquants chez Google</button>
+      <button class="btn" id="gp-again" onclick="loadGooglePlay()">Vérifier à nouveau</button>
+      <p class="login-hint" id="gp-msg" style="margin:8px 0 0;text-align:left;"></p>
+    </div>
     <div class="section-title">Retirer de l'argent</div>
     <div style="max-width:560px;">
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;">
@@ -1715,7 +1723,31 @@ function finMethodChanged() {
   document.getElementById('mon-mm').style.display = m === 'mobile_money' ? '' : 'none';
   document.getElementById('mon-bank').style.display = m === 'banque' ? '' : 'none';
 }
+// Paiement Google Play : la clé, les autorisations et les 13 prix. « Créer » les fait un par un chez Google.
+let GP_PRICES = [];
+async function loadGooglePlay() {
+  const st = document.getElementById('gp-state'), list = document.getElementById('gp-prices'), mk = document.getElementById('gp-create');
+  st.textContent = 'Vérification auprès de Google…'; list.innerHTML = ''; mk.style.display = 'none';
+  let d; try { d = await adminApi('/api/admin/google-play'); } catch (e) { st.textContent = e.message; return; }
+  if (!d.configured) { st.textContent = '⚪ Pas encore branché : la variable GOOGLE_PLAY_SERVICE_ACCOUNT manque sur le serveur.'; return; }
+  if (d.error) { st.textContent = '🟠 ' + d.error + ' (compte : ' + d.account + ')'; return; }
+  GP_PRICES = d.prices; const ok = d.prices.filter((p) => p.state === 'actif').length;
+  st.textContent = (ok === d.prices.length ? '✅ Tout est prêt : Google est branché et les ' + ok + ' prix sont actifs.' : '🟠 Google est branché. Prix actifs : ' + ok + ' sur ' + d.prices.length + '.') + ' Part de Google comptée : ' + Math.round(d.fee * 100) + ' %.';
+  for (const p of d.prices) { const s = document.createElement('span'); s.id = 'gp-' + p.id; s.style.cssText = 'border:1px solid rgba(127,127,127,.4);border-radius:99px;padding:3px 10px;font-size:12px;'; s.textContent = (p.state === 'actif' ? '✅ ' : p.state === 'inactif' ? '🟠 ' : '⚪ ') + String(p.usd).replace('.', ',') + ' $'; list.appendChild(s); }
+  mk.style.display = ok === d.prices.length ? 'none' : '';
+}
+async function gpCreate() {
+  const mk = document.getElementById('gp-create'), msg = document.getElementById('gp-msg'), todo = GP_PRICES.filter((p) => p.state !== 'actif');
+  mk.disabled = true;
+  for (const [i, p] of todo.entries()) {
+    msg.textContent = 'Création chez Google : ' + (i + 1) + ' sur ' + todo.length + '…';
+    try { await adminApi('/api/admin/google-play/prices', { method: 'POST', body: { usd: p.usd } }); document.getElementById('gp-' + p.id).textContent = '✅ ' + String(p.usd).replace('.', ',') + ' $'; }
+    catch (e) { msg.textContent = '❌ ' + String(p.usd).replace('.', ',') + ' $ : ' + e.message; mk.disabled = false; return; }
+  }
+  mk.disabled = false; msg.textContent = '✅ Les prix sont créés. Google les rend visibles dans l\'application en quelques minutes à quelques heures.'; loadGooglePlay();
+}
 async function loadFinance() {
+  loadGooglePlay();
   try {
     const f = await adminApi('/api/admin/finance');
     const usd = (n) => money(n, 'USD');

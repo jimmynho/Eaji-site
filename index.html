@@ -1641,7 +1641,7 @@ if (I18N.lang !== 'fr') {
   const fail = setTimeout(i18nShow, 4000); // sans réseau : on affiche quand même (en français)
   // Fichier des traductions : « lang-en.js » à côté de index.html (tous les fichiers du site au même niveau,
   // comme ils sont envoyés sur GitHub), sinon l'ancien emplacement « i18n/en.js ».
-  const tries = [`lang-${I18N.lang}.js?v=2027.01.01.5`, `i18n/${I18N.lang}.js?v=2027.01.01.5`];
+  const tries = [`lang-${I18N.lang}.js?v=2027.01.02.1`, `i18n/${I18N.lang}.js?v=2027.01.02.1`];
   const load = (k) => {
     const s = document.createElement('script');
     s.src = tries[k];
@@ -2795,6 +2795,7 @@ window.eajiLoader = (function () {
         <button class="mini-btn" id="delacc-cancel" style="display:none;" onclick="cancelAccountDeletion()">Annuler la suppression</button>
       </div>
           <p class="feed-type" style="text-align:center;margin:18px 0 6px;">Version de l'application : <b id="app-version"></b></p>
+          <div id="appli-maj" style="display:none;text-align:center;margin:0 0 10px;"><p class="feed-type" style="margin:0 0 8px;">Application Android : <b id="appli-version" translate="no"></b></p><button class="mini-btn" onclick="appliMaj()">🔄 Vérifier les mises à jour</button></div>
     </section>
 
   </div>
@@ -2844,9 +2845,20 @@ if (PLAY_APP) document.documentElement.classList.add('play-store');
 const EAJI_STORE = 'https://play.google.com/store/apps/details?id=org.eaji.app';
 const DANS_APPLI = PLAY_APP || Boolean(window.EajiNative) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 if (DANS_APPLI) document.documentElement.classList.add('dans-appli');
+if (window.EajiNative) {
+  // « Partager » ouvre la liste des applications du téléphone (WhatsApp, Facebook…). Avant la 3.2.0 : le lien est copié.
+  if (!navigator.share && typeof EajiNative.share === 'function') {
+    try { navigator.share = (d) => { EajiNative.share(String((d && d.title) || ''), String((d && d.text) || ''), String((d && d.url) || '')); return Promise.resolve(); }; } catch (e) { /* le lien sera copié */ }
+  }
+  // Fichier fabriqué par la page (code QR, épisode de podcast, photo qui parle) : enregistré par l'application.
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest && e.target.closest('a[download]');
+    if (a && /^(blob|data):/.test(a.href)) { e.preventDefault(); nativeSave(a.href, a.download || 'eaji'); }
+  }, true);
+}
 const EST_IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // pas de Play Store
 // Numéro de version affiché dans le Profil (pour vérifier que le téléphone a bien la dernière version).
-const APP_VERSION = '2027.01.01.5';
+const APP_VERSION = '2027.01.02.1';
 
 // Logo « Eaji » : chaque lettre change de couleur au hasard pendant que l'appli est utilisée.
 const BRAND_COLORS = ['#E8304F', '#F07C1A', '#E0A100', '#7BC21F', '#1FAF8C', '#1E88E5', '#6C4CE0', '#C2187A', '#2B1D03', '#8A3F00'];
@@ -8450,7 +8462,12 @@ async function showPaymentSheet(p, numbers, methods) {
       <button class="mini-btn" style="margin-top:6px;" onclick="unlockForPayment()">${escapeHtml(i18nT('Ouvrir mon portefeuille'))}</button>`;
   }
   PAY_METHODS = methods;
-  if (GPAY && methods.googlePlay && !['depot', 'don'].includes(p.purpose)) return gpaySheet(p); // achats numériques dans l'application : règle de Google
+  if (GPAY && methods.googlePlay && p.purpose !== 'depot') return gpaySheet(p); // achats numériques dans l'application : règle de Google
+  // Application Android d'avant la 3.2.0 : elle ne sait pas payer avec Google.
+  if (window.EajiNative && !GPAY && methods.googlePlay && p.purpose !== 'depot') {
+    status.innerHTML = `${escapeHtml(i18nT('Pour payer, mets d\'abord à jour Eaji dans le Play Store : c\'est gratuit et ton compte reste connecté.'))}<button class="primary-btn" style="margin-top:10px;" onclick="appliStore()">${escapeHtml(i18nT('Mettre à jour Eaji'))}</button>`;
+    return;
+  }
   const mm = methods.mobileMoney;
   document.getElementById('pay-mm-box').style.display = mm ? 'block' : 'none';
   if (mm) {
@@ -16081,7 +16098,7 @@ window.addEventListener('popstate', () => { if (DV.open) closeDoc(true); if (PV.
 function dvActions(extra) {
   const it = DV.item;
   dvEl('dv-acts').innerHTML = (extra || '')
-    + `<button class="dv-ic" title="${escapeHtml(i18nT('Plein écran'))}" onclick="dvFullscreen(document.getElementById('dv'))">⛶</button>`
+    + (document.fullscreenEnabled || document.webkitFullscreenEnabled ? `<button class="dv-ic" title="${escapeHtml(i18nT('Plein écran'))}" onclick="dvFullscreen(document.getElementById('dv'))">⛶</button>` : '')
     + (it.id && !fsData(it.el) ? `<button class="dv-ic" title="${escapeHtml(i18nT('Partager'))}" onclick="shareContent('${escapeHtml(it.id)}', ${escapeHtml(JSON.stringify(it.title || ''))})">↗</button>` : '')
     + (it.dl ? `<button class="dv-ic" title="${escapeHtml(i18nT('Télécharger'))}" onclick="eajiDownload(DV.item.id, DV.item.src, DV.item.title, '${escapeHtml(dvExt(it.src) || (DV.kind === 'ppt' ? 'pptx' : 'pdf'))}', DV.item.part)">⬇</button>` : '');
 }
@@ -17664,6 +17681,22 @@ async function deleteDraft(id, ask) {
 }
 document.querySelector('.tab[data-target="s-contenu"]')?.addEventListener('click', () => loadDrafts());
 
+// ---- Mise à jour de l'application Android ----
+const appliStore = () => { location.href = EAJI_STORE; };
+function appliMaj() { if (window.EajiNative && typeof EajiNative.updateCheck === 'function') EajiNative.updateCheck(); else appliStore(); }
+window.addEventListener('eaji-update', (e) => {
+  const st = (e.detail || {}).state;
+  if (st === 'ajour') showToast(i18nT('✅ Tu as déjà la dernière version d\'Eaji.'));
+  else if (st === 'telechargement') showToast(i18nT('⬇ La nouvelle version se télécharge. Eaji te préviendra quand elle est prête.'));
+  else if (st === 'erreur') showToast(i18nT('La mise à jour n\'a pas abouti. Réessaie, ou ouvre le Play Store.'));
+  else if (st === 'boutique') appliStore();
+});
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.EajiNative) return;
+  let v = ''; try { v = String(EajiNative.version() || ''); } catch (e) { /* ancienne application */ }
+  document.getElementById('appli-version').textContent = v; document.getElementById('appli-maj').style.display = v ? '' : 'none';
+});
+
 // ---- Paiement Google Play (application Android 3.2.0 et plus) ----
 const GPAY = Boolean(window.EajiNative && typeof EajiNative.billingBuy === 'function');
 let GP_SENT = new Set(), GP_OFFER = null;
@@ -17671,11 +17704,13 @@ async function gpaySheet(p) {
   ['pay-mm-box', 'pay-cp-box', 'pay-card-box', 'pay-balance-box', 'pay-none'].forEach((id) => { document.getElementById(id).style.display = 'none'; });
   const box = document.getElementById('pay-gp-box'), btn = document.getElementById('pay-gp-btn'), info = document.getElementById('pay-gp-info');
   box.style.display = 'block'; btn.disabled = true; info.textContent = ''; GP_OFFER = null;
+  if (MY_BALANCE >= p.amountUsd || (PAY_METHODS && PAY_METHODS.walletLocked)) document.getElementById('pay-balance-box').style.display = 'block';
   try {
     const d = await apiCall(`/api/payments/${p.id}/google`, { method: 'POST' });
     if (!CURRENT_PAYMENT || CURRENT_PAYMENT.id !== p.id) return;
-    GP_OFFER = d; btn.disabled = false;
+    GP_OFFER = d; GP_OFFER.same = Math.abs(d.priceUsd - p.amountUsd) <= 0.001; btn.disabled = false;
     info.textContent = Math.abs(d.priceUsd - p.amountUsd) > 0.001 ? i18nF('Dans l\'application, cet achat coûte {0} (prix Google le plus proche).', formatMoney(d.priceUsd, 'USD')) : i18nT('Paiement sécurisé par Google.');
+    if (typeof EajiNative.billingPrice === 'function') EajiNative.billingPrice(d.productId); // prix exact dans le pays de la personne, taxes comprises
   } catch (e) { info.textContent = e.message; }
 }
 function payWithGoogle() {
@@ -17685,9 +17720,14 @@ function payWithGoogle() {
 }
 window.addEventListener('eaji-billing', async (e) => {
   const d = e.detail || {}, st = document.getElementById('pay-status'), btn = document.getElementById('pay-gp-btn');
+  if (d.state === 'prix') {
+    if (GP_OFFER && GP_OFFER.productId === d.product) document.getElementById('pay-gp-info').textContent = i18nF(GP_OFFER.same ? 'À payer avec Google : {0}.' : 'Dans l\'application, cet achat coûte {0} (prix Google le plus proche).', d.price);
+    return;
+  }
   if (btn) btn.disabled = false;
   if (d.state === 'annule') return;
-  if (d.state === 'erreur') { st.style.color = 'var(--coral)'; st.textContent = i18nT('Google Play n\'a pas pu ouvrir le paiement. Réessaie dans un instant.'); return; }
+  if (d.state === 'erreur') { st.style.color = 'var(--coral)'; st.textContent = i18nT(d.code === 3 ? 'Google Play ne peut pas payer sur ce téléphone : ouvre le Play Store, connecte ton compte Google, puis réessaie.'
+    : d.code === 4 ? 'Ce prix n\'est pas encore disponible dans ton pays.' : d.code === 12 || d.code === 2 || d.code === -1 ? 'Internet est trop faible pour joindre Google. Réessaie.' : 'Google Play n\'a pas pu ouvrir le paiement. Réessaie dans un instant.'); return; }
   if (d.state === 'attente') { st.style.color = ''; st.textContent = i18nT('⏳ Google attend ton paiement. Ton achat s\'activera tout seul après.'); return; }
   if (!d.token || GP_SENT.has(d.token) || !CREATOR_TOKEN) return;
   GP_SENT.add(d.token);
